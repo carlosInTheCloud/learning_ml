@@ -167,7 +167,21 @@ $$
 
 This is **set-builder notation**. Read the braces as "*the set of*" and the colon as "*where*": "*the set of all c z, where c is any real number*".
 
-Now look down the last two columns of the table. Every entry there is $0$, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
+Now look at the third and fourth entries of every $c\,z$ in the table. Each one is $0$, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
+
+### Recap: the house, step by step
+
+| Step | Do | Get | Term |
+|---|---|---|---|
+| 1 | Write the house as numbers | $x = [1850,\; 3,\; 1974,\; 0.8] \in \mathbb{R}^{4}$ | **vector**; each entry $x_j$ is a **feature** |
+| 2 | Write the extension the same way | $z = [250,\; 1,\; 0,\; 0]$ | a vector that is a *change*, not a house |
+| 3 | Add them, slot by slot | $x + z = [2100,\; 4,\; 1974,\; 0.8]$ | **vector addition**, **componentwise** |
+| 4 | Add them the other way round | $z + x$ — the same vector | addition **commutes**, one of the **vector space axioms** |
+| 5 | Double the extension | $2z = [500,\; 2,\; 0,\; 0]$ | $2$ is a **scalar**; this is **scalar multiplication** |
+| 6 | Add the house and the doubled extension | $x + 2z = [2350,\; 5,\; 1974,\; 0.8]$ | **linear combination**, with **coefficients** $1$ and $2$ |
+| 7 | Scale $z$ by every number $c$ | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | the **span** of $z$ — and $[0,\; 0,\; 1,\; 0]$ is not in it |
+
+Two operations, steps 3 and 5. Everything after them is built from them.
 
 ### 2.1 The inner product
 
