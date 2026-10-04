@@ -58,7 +58,9 @@ $$
 x = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_d \end{bmatrix} \in \mathbb{R}^{d}
 $$
 
-Two readings of the same object, and you need both:
+Here $\mathbb{R}^{d}$ is the whole space — every possible list of $d$ numbers — and $x$ is one vector in it. Its entries are written as symbols, $x_1$ through $x_d$, because $x$ stands for any vector; a concrete one comes shortly.
+
+That single column, $x$, can be read in two ways, and you need both:
 
 - **As a point.** $x$ is a location in $d$-dimensional space. This reading makes distance, angle, and projection meaningful — the content of 1.1.2 and 1.1.3.
 - **As data.** $x$ is one example — one house, one email, one patient — and $x_j$, say "*x jay*", is one **feature** of it: a single number recorded about that example. How many features there are is $d$.
