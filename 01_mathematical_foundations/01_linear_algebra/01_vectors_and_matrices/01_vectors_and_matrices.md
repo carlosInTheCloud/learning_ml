@@ -97,6 +97,16 @@ $$
 (x + z)_j = x_j + z_j
 $$
 
+Take the house from above and suppose it gets an extension: 250 more square feet, containing one new bedroom. That change is itself a vector $z$, laid out in the same four slots as the house, with $0$ wherever nothing changes:
+
+$$
+x + z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2100 \\ 4 \\ 1974 \\ 0.8 \end{bmatrix}
+$$
+
+Slot by slot: $1850 + 250 = 2100$ square feet, $3 + 1 = 4$ bedrooms, and the year built and the distance to the school are untouched, because $z$ holds $0$ in those slots. The result is the same house after the extension.
+
+What made that sum meaningful is that $z$ is a *change* to a house, not a second house. Adding two houses entry by entry is perfectly legal arithmetic, but the third entry of the result would be two construction years added together — a number that means nothing. The operation never checks meaning; you do.
+
 **Scalar multiplication**, written $c\,x$ — multiply every entry by the same single number:
 
 $$
@@ -104,6 +114,14 @@ $$
 $$
 
 Here $c \in \mathbb{R}$, say "*c is in are*": $c$ is an ordinary number. A single number is called a **scalar**, the word used whenever it needs distinguishing from a vector or a matrix.
+
+If the owner builds that same extension twice, the total change is $2z$, with $c = 2$:
+
+$$
+2z = 2 \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix}
+$$
+
+Every entry is doubled — 500 square feet, two bedrooms — and the zeros stay zero, because twice nothing is still nothing.
 
 Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behaviour is described in every error message and manual page you will read.
 
@@ -117,7 +135,21 @@ $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k
 $$
 
+You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients $1$ and $2$:
+
+$$
+x + 2z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2350 \\ 5 \\ 1974 \\ 0.8 \end{bmatrix}
+$$
+
 The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, written $\mathrm{span}\lbrace v_1, \ldots, v_k \rbrace$. Hold on to the word: when we ask in part 4 which prediction vectors a linear model can possibly produce, the answer will be "the span of the columns of $X$," and nothing more needs to be said.
+
+For a concrete span, take the extension $z$ on its own. Its span is every scalar multiple of it:
+
+$$
+\mathrm{span}\lbrace z \rbrace = \left\lbrace\, c \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} \;:\; c \in \mathbb{R} \,\right\rbrace
+$$
+
+— every extension of $250c$ square feet carrying $c$ bedrooms. (As arithmetic, $c$ need not be a whole number, or positive.) Notice what is *not* in this span: anything that touches the third or fourth slot, such as a change to the year built. No choice of $c$ reaches it. That is the first, smallest case of a question part 4 asks in earnest — which vectors can be reached at all?
 
 ### 2.1 The inner product
 
@@ -130,6 +162,14 @@ $$
 Read the left side as "*x transpose z*", and the whole line as "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The raised $\top$ is the **transpose**, defined properly in section 6; for now read it as the mark that turns a column on its side. The result is a single number, which is what $\in \mathbb{R}$ is asserting.
 
 A column times a column is not defined; $x^\top z$ works because transposing $x$ makes it a $1 \times d$ row, and a $1 \times d$ times a $d \times 1$ is $1 \times 1$. The bookkeeping is not pedantry — it is what makes every later shape check mechanical.
+
+For a concrete inner product, pair the house $x$ with a list of weights $\theta$ — one price per unit of each feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school:
+
+$$
+x^\top \theta = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
+$$
+
+Four products, one sum, one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example, and section 4 does it for every house at once.
 
 The inner product is **symmetric** ($x^\top z = z^\top x$) and **linear in each argument**:
 
