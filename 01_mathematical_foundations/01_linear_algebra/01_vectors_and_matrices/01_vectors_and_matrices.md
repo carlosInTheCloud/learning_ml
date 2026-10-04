@@ -16,6 +16,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $d$ | "dee" | number of features — the columns |
 | $\mathbb{R}^{d}$ | "are dee" | the space of lists of $d$ real numbers |
 | $x \in \mathbb{R}^{d}$ | "x is in are dee" | $x$ is a list of $d$ real numbers |
+| $x, z \in \mathbb{R}^{d}$ | "x and z are both in are dee" | shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$ |
 | $x_j$ | "x jay" | feature $j$ of a generic example |
 | $c$ | "see" | a scalar — a single number, as opposed to a vector |
 | $(x + z)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
@@ -185,7 +186,7 @@ Two operations, steps 3 and 5. Everything after them is built from them.
 
 ### 2.1 The inner product
 
-For $x, z \in \mathbb{R}^{d}$,
+Take two vectors of the same length. Written $x, z \in \mathbb{R}^{d}$ — say "*x and z are both in are dee*" — the comma is shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$: both are vectors, and both have $d$ entries. Then
 
 $$
 x^\top z = \sum_{j=1}^{d} x_j z_j \in \mathbb{R}
