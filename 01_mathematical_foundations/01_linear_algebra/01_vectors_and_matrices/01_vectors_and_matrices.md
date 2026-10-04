@@ -19,6 +19,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $x_j$ | "x jay" | feature $j$ of a generic example |
 | $c$ | "see" | a scalar — a single number, as opposed to a vector |
 | $(x + z)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
+| $c_1 v_1 + \cdots + c_k v_k$ | "c one v one plus … plus c kay v kay" | a linear combination of $k$ vectors $v_1, \ldots, v_k$ with coefficients $c_1, \ldots, c_k$ |
 | $x^{(i)}$ | "x i" | the $i$-th example — parentheses mark an index, not a power |
 | $X$ | "capital X" | the design matrix — the whole table of data |
 | $\theta$ | "theta" | the parameter vector — one weight per feature |
@@ -131,11 +132,13 @@ These two operations obey a handful of rules you would expect of them. Addition 
 
 The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognised* rather than memorised: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
-Everything else in linear algebra is built from these two. Combining them gives the **linear combination**, the single most important expression in the subject:
+Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**, the single most important expression in the subject:
 
 $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k
 $$
+
+Say it "*c one v one plus c two v two, and so on up to c kay v kay*". Here $v_1, \ldots, v_k$ are any $k$ vectors of the same length, $c_1, \ldots, c_k$ are scalars called the **coefficients**, and $k$ is simply how many vectors are being combined. Scale each vector by its coefficient, then add the results.
 
 You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients $1$ and $2$:
 

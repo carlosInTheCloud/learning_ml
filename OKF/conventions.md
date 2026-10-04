@@ -52,6 +52,7 @@ Fixed for the whole program. A subtopic that needs a symbol not listed here defi
 5. **Indices.** Example index is a parenthesized superscript, $x^{(i)}$. Feature and component indices are subscripts, $x_j$, $\theta_j$. Iteration/step index is a bracketed superscript, $\theta^{[t]}$.
 6. **Transpose is `^\top`**, rendering $\theta^{\top}$ — not `^T`.
 7. **Estimates and predictions take hats:** $\hat{\theta}$, $\hat{y}$.
+8. **Generic sizes follow linear algebra usage.** In statements about arbitrary vectors and matrices — not about data — the letters $m, n, k, p$ name sizes and counts the way linear algebra texts and numerical libraries do: $A \in \mathbb{R}^{m \times k}$ times $B \in \mathbb{R}^{k \times p}$, a linear combination of $k$ vectors. That is what the reader will meet in every other resource, so the program matches it rather than inventing letters of its own. These meanings are local to the statement they appear in and are glossed there; the reserved meanings in the table above apply whenever the symbol refers to data. When a generic letter and its reserved meaning appear close together — $A \in \mathbb{R}^{m \times n}$ in the same section as $X \in \mathbb{R}^{n \times d}$ — say explicitly which is which.
 
 ### Reading notation aloud
 
