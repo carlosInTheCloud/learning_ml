@@ -1,0 +1,89 @@
+---
+type: Guideline
+title: Status
+description: Where the work currently stands, what is provisional, and what has not been decided yet.
+tags: [status, progress, review, in-flight]
+status: living
+generated: { by: human:carlos.espinosa, at: 2026-10-04T00:00:00Z }
+trigger: always_on
+---
+
+# Status
+
+Where the work stands right now. **This file is updated whenever the position changes** — when a subtopic is finished, when a review closes, when an open question is settled. Read it before doing anything, because it is the only record of what is still provisional.
+
+Everything else in `OKF/` describes how the work is done. This file describes what has been done and what is in flight.
+
+---
+
+## Active branch
+
+Work lands on **`v1`**. `main` does not yet contain the curriculum — it has the OKF rules only. A clone that lands on `main` will appear to have no lessons at all.
+
+```bash
+git checkout v1
+```
+
+`v1` is merged into `main` by the reader, deliberately, when a lesson is finished and the next one is about to start. Do not merge it automatically.
+
+---
+
+## Position in the program
+
+| | |
+|---|---|
+| **Complete** | 1.1.1 Vectors and matrices — *genned, under review* |
+| **In review** | 1.1.1 |
+| **Next** | 1.1.2 Matrix operations and norms — **not started, and not to be started until the 1.1.1 review closes** |
+
+Progress against the whole program is tracked in [README.md](../README.md).
+
+---
+
+## 1.1.1 is a pilot
+
+This matters more than anything else in this file.
+
+1.1.1 was written first **to test the format**, not because the format was known to be right. Its length, its depth, the balance of prose to derivation, the shape of its exercises, and the stub-and-solution split are all **provisional**. It is being read closely, and it is being changed as it is read.
+
+**Do not treat 1.1.1 as a template to imitate.** Not yet. Copying its shape into 1.1.2 would propagate whatever is still wrong with it, which is precisely what writing it first was meant to prevent.
+
+When the review closes, three things happen in order:
+
+1. What was learned is written into [conventions.md](conventions.md) and [agent_teaching_method.md](agent_teaching_method.md) as rules.
+2. 1.1.1 is revised to match those rules.
+3. This section is replaced by a line saying the format is settled, and 1.1.1 becomes the reference.
+
+---
+
+## Review progress
+
+The reader has read **through section 2** of the theory file. Sections 3 onward — the matrix product, transpose, the design matrix, cost, implementation, failure modes — have **never been read by anyone**. Neither have the exercises, the solutions, or the code.
+
+So: the early sections have been through five rounds of correction and the later ones through none. Do not infer from the polish of section 2 that section 8 is in the same condition.
+
+---
+
+## Open questions
+
+Raised during the pilot, not yet decided. They are listed here so they are not quietly forgotten and silently answered by default.
+
+1. **Subtopic length.** The 1.1.1 theory file runs to roughly 3,200 words. Across 178 subtopics that is a very long document. Is this the right size, or should subtopics be tighter?
+2. **Forward references.** The text points ahead often — the Gram matrix "reappears in 4.1.1", non-negativity "is why least squares has a minimum". This serves the Cumulative Construction principle in [goal.md](goal.md), but it is a bet that motivation-from-the-future helps more than it distracts. Unverified.
+3. **The source-inspection test.** `test_matmul_is_constructed_rather_than_called` parses the reader's source to reject `@`, `np.dot`, `np.matmul` and `np.einsum`. It is the only test that passes vacuously against an unimplemented stub. Keep it, or is it too clever?
+
+---
+
+## How feedback becomes a rule
+
+The loop that has produced every change to 1.1.1 so far, and the one to keep using:
+
+1. The reader flags something that did not land.
+2. Fix it in the file.
+3. **Ask whether it generalizes.** Almost always it does — the same mistake is waiting in 177 other subtopics.
+4. If it generalizes, write it into [conventions.md](conventions.md) as a rule, so every future subtopic inherits the fix rather than repeating the mistake.
+5. Commit the fix and the rule together, with the reasoning in the commit message.
+
+Five rules have come out of this loop so far: glossing every symbol on first use, the pronunciation reference, naming anything that has a standard name, carrying every named example through, and marking deferrals explicitly.
+
+**A pattern worth watching for directly.** Most of the feedback so far has been one failure repeated in different clothes: *material arriving before the reader has what they need to receive it.* Symbols used before they were named. A term used before it was defined. A constraint on a collection stated while only one example had been shown. It reads perfectly well to someone who already knows the subject, which is exactly why it survives writing and only a first reader catches it. Check for it before shipping rather than waiting to be told.

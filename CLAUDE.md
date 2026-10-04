@@ -11,6 +11,7 @@ The `OKF/` folder holds the standing rules and context for this project. Read **
 - [OKF/agent_teaching_method.md](OKF/agent_teaching_method.md) — the part/topic/subtopic structure, required and supporting files, and authoring discipline.
 - [OKF/conventions.md](OKF/conventions.md) — the notation contract, math rendering rules, derivation policy, and code standards.
 - [OKF/postponed.md](OKF/postponed.md) — subjects deliberately kept out of the current program, and the seed of a follow-up one.
+- [OKF/status.md](OKF/status.md) — where the work currently stands, which branch it lands on, what is still provisional, and what has not been decided. **Read this one first.**
 
 If new files are added to `OKF/`, read them too and apply them the same way.
 
