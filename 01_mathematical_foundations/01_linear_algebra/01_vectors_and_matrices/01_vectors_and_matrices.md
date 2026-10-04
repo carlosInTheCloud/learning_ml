@@ -127,7 +127,9 @@ Both operations are **componentwise**, also called **elementwise**: the rule is 
 
 One piece of notation, since it recurs: read $(x + z)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesised expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $(Ax)_i$ in section 4.
 
-A set carrying these two operations, and obeying the handful of rules you would expect of them — addition commutes, scalar multiplication distributes over addition, and so on — is called a **vector space**. $\mathbb{R}^{d}$ is the only vector space this program needs, and none of the axioms are ever invoked by name, so the term is here to be recognised rather than memorised.
+These two operations obey a handful of rules you would expect of them. Addition **commutes** — order does not matter, $x + z = z + x$. Scalar multiplication **distributes** over addition — $c(x + z) = cx + cz$. And so on. Check the first on the house: $z + x = [250 + 1850,\; 1 + 3,\; 0 + 1974,\; 0 + 0.8] = [2100,\; 4,\; 1974,\; 0.8]$, the same vector as $x + z$ above.
+
+The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognised* rather than memorised: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
 Everything else in linear algebra is built from these two. Combining them gives the **linear combination**, the single most important expression in the subject:
 
