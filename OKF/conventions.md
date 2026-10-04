@@ -183,6 +183,7 @@ Every implementation ships with `test_{subtopic_name}.py`:
 
 ## 6. Prose
 
+- **The theory file starts with a linked contents list**, right after the header and before the symbol table: every `##` and `###` heading, subsections indented under their section, each one a link to its heading. A reader working through a subtopic over several sittings needs to get back to where they stopped in one click. Links use GitHub's heading anchors — lowercase, punctuation dropped (including dashes like the en dash in "matrix–vector"), spaces turned to hyphens, and `-1`, `-2` appended to repeated headings. **Whenever a heading is added, removed, or renamed, the contents list is updated in the same change**; a stale link is worse than none.
 - The theory file opens with a **symbol table** — every symbol the subtopic uses, how it is spoken, and what it is called — and then with **why the problem exists**, before any formalism.
 - **Every symbol is glossed at its first appearance in prose**, giving how it is said aloud and the name a person would use for it out loud: "the product $X\theta$ — say *X theta*, the design matrix times the parameter vector". Only the first appearance, and only for symbols new to the subtopic. A reader who cannot pronounce an expression cannot rehearse it, and cannot ask anyone about it.
 - One idea per section; heading levels do not skip.

@@ -6,6 +6,35 @@
 
 ---
 
+## Contents
+
+- [Symbols in this subtopic](#symbols-in-this-subtopic)
+- [1. Why this comes first](#1-why-this-comes-first)
+- [2. Vectors](#2-vectors)
+  - [Recap: the house, step by step](#recap-the-house-step-by-step)
+  - [2.1 The inner product](#21-the-inner-product)
+  - [Recap: pricing the house](#recap-pricing-the-house)
+- [3. Matrices](#3-matrices)
+- [4. The matrix–vector product](#4-the-matrixvector-product)
+  - [4.1 The row reading](#41-the-row-reading)
+  - [4.2 The column reading](#42-the-column-reading)
+- [5. The matrix–matrix product](#5-the-matrixmatrix-product)
+  - [5.1 Associative, distributive, not commutative](#51-associative-distributive-not-commutative)
+- [6. Transpose](#6-transpose)
+- [7. Matrices worth naming](#7-matrices-worth-naming)
+- [8. The design matrix](#8-the-design-matrix)
+  - [8.1 Column and row, and why they swap](#81-column-and-row-and-why-they-swap)
+  - [8.2 The third requirement, at last](#82-the-third-requirement-at-last)
+  - [8.3 The intercept](#83-the-intercept)
+  - [8.4 Three objects you will meet constantly](#84-three-objects-you-will-meet-constantly)
+- [9. What it costs](#9-what-it-costs)
+- [10. Implementation](#10-implementation)
+- [11. Where this breaks](#11-where-this-breaks)
+- [12. Check yourself](#12-check-yourself)
+- [13. What comes next](#13-what-comes-next)
+
+---
+
 ## Symbols in this subtopic
 
 Every symbol used below, how to say it, and what to call it out loud. Skim it now; the text glosses each one again where it first appears.
