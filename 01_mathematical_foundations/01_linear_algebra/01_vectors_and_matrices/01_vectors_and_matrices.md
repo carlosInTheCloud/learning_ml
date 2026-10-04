@@ -257,7 +257,23 @@ $$
 x^\top (\theta + w) = 203{,}500 + 15{,}000 + 98{,}700 - 8{,}000 = 309{,}200
 $$
 
-and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Same number, either order of operations. The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
+and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Same number, either order of operations.
+
+The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
+
+### Recap: pricing the house
+
+| Step | Do | Get | Term |
+|---|---|---|---|
+| 1 | Pair the house with a price list | $x, \theta \in \mathbb{R}^{4}$ | two vectors of the same length |
+| 2 | Turn the house on its side | $x^\top = [1850 \;\; 3 \;\; 1974 \;\; 0.8]$, shape $1 \times 4$ | **transpose** — a flip, no arithmetic |
+| 3 | Multiply row by column, pair by pair, and add | $x^\top \theta = 290{,}700$; shapes $(1 \times 4)(4 \times 1) \to 1 \times 1$ | **inner product** |
+| 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers $1$ and $4$ do not match | not defined |
+| 5 | Try column times row | $(4 \times 1)(1 \times 4) \to 4 \times 4$ | **outer product**, section 5 |
+| 6 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
+| 7 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
+
+One rule — a row times a column — and one shape check that says when it applies.
 
 ---
 
