@@ -20,6 +20,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $c$ | "see" | a scalar — a single number, as opposed to a vector |
 | $(x + z)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
 | $c_1 v_1 + \cdots + c_k v_k$ | "c one v one plus … plus c kay v kay" | a linear combination of $k$ vectors $v_1, \ldots, v_k$ with coefficients $c_1, \ldots, c_k$ |
+| $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | "the set of all c z, where c is any real number" | set-builder notation — braces are "the set of", the colon is "where" |
 | $x^{(i)}$ | "x i" | the $i$-th example — parentheses mark an index, not a power |
 | $X$ | "capital X" | the design matrix — the whole table of data |
 | $\theta$ | "theta" | the parameter vector — one weight per feature |
@@ -148,13 +149,25 @@ $$
 
 The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, written $\mathrm{span}\lbrace v_1, \ldots, v_k \rbrace$. Hold on to the word: when we ask in part 4 which prediction vectors a linear model can possibly produce, the answer will be "the span of the columns of $X$," and nothing more needs to be said.
 
-For a concrete span, take the extension $z$ on its own. Its span is every scalar multiple of it:
+For a concrete span, take the smallest case: a single vector, the extension $z$. A linear combination of one vector has one term, so $k = 1$ and the expression $c_1 v_1 + \cdots + c_k v_k$ shrinks to $c_1 z$. With only one coefficient there is nothing to number, so drop the subscript and write it $c\,z$. The span of $z$ is every vector you get by choosing a value for $c$:
+
+| Choose $c =$ | $c\,z$ | Read as |
+|---|---|---|
+| $1$ | $[250,\; 1,\; 0,\; 0]$ | the extension itself |
+| $2$ | $[500,\; 2,\; 0,\; 0]$ | the extension built twice |
+| $0.5$ | $[125,\; 0.5,\; 0,\; 0]$ | half of it — fine as arithmetic, even if half a bedroom is not a house |
+| $-1$ | $[-250,\; -1,\; 0,\; 0]$ | the extension taken away |
+| $0$ | $[0,\; 0,\; 0,\; 0]$ | no change at all |
+
+Every row is in $\mathrm{span}\lbrace z \rbrace$, and so is the row for every other real number $c$. Written as a single set:
 
 $$
-\mathrm{span}\lbrace z \rbrace = \left\lbrace\, c \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} \;:\; c \in \mathbb{R} \,\right\rbrace
+\mathrm{span}\lbrace z \rbrace = \left\lbrace\, c\,z \;:\; c \in \mathbb{R} \,\right\rbrace
 $$
 
-— every extension of $250c$ square feet carrying $c$ bedrooms. (As arithmetic, $c$ need not be a whole number, or positive.) Notice what is *not* in this span: anything that touches the third or fourth slot, such as a change to the year built. No choice of $c$ reaches it. That is the first, smallest case of a question part 4 asks in earnest — which vectors can be reached at all?
+This is **set-builder notation**. Read the braces as "*the set of*" and the colon as "*where*": "*the set of all c z, where c is any real number*".
+
+Now look down the last two columns of the table. Every entry there is $0$, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
 
 ### 2.1 The inner product
 
