@@ -221,13 +221,43 @@ $$
 
 The row on the left is $x^\top$ — the house, turned on its side. Shapes: $(1 \times 4)\,(4 \times 1) \to 1 \times 1$. Four products, one sum, one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example, and section 4 does it for every house at once.
 
-The inner product is **symmetric** ($x^\top z = z^\top x$) and **linear in each argument**:
+The inner product has two properties that get used constantly.
+
+**Symmetric: order does not matter.** $x^\top z = z^\top x$. Write out both sides and compare them term by term:
+
+$$
+x^\top z = \sum_{j=1}^{d} x_j z_j = \sum_{j=1}^{d} z_j x_j = z^\top x
+$$
+
+Each term $x_j z_j$ is two ordinary numbers multiplied, and $x_j z_j = z_j x_j$, so the two sums are the same sum. On the house: $\theta^\top x = 100 \cdot 1850 + 5000 \cdot 3 + 50 \cdot 1974 - 10000 \cdot 0.8 = 290{,}700$, the same number as $x^\top \theta$.
+
+**Linear in each argument.** The two vectors going into an inner product are its **arguments**, as with the inputs to a function. Being **linear** in an argument means you can form a linear combination first and take the inner product after, or take the inner products first and form the same linear combination after — the answer is the same. For any $z, w \in \mathbb{R}^{d}$ and any scalars $a$ and $b$:
 
 $$
 x^\top (a z + b w) = a\, x^\top z + b\, x^\top w
 $$
 
-Both follow immediately from the definition by splitting the sum. The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
+Step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
+
+$$
+\begin{aligned}
+x^\top (a z + b w) &= \sum_{j=1}^{d} x_j \left( a z_j + b w_j \right) && \text{definition of the inner product} \\
+&= \sum_{j=1}^{d} \left( a\, x_j z_j + b\, x_j w_j \right) && \text{multiply out each term} \\
+&= \sum_{j=1}^{d} a\, x_j z_j + \sum_{j=1}^{d} b\, x_j w_j && \text{split the sum in two} \\
+&= a \sum_{j=1}^{d} x_j z_j + b \sum_{j=1}^{d} x_j w_j && \text{pull out the constants } a \text{ and } b \\
+&= a\, x^\top z + b\, x^\top w
+\end{aligned}
+$$
+
+The third line is the step that does the work: a sum whose every term has two pieces equals two separate sums, one for each piece, added. That is linearity in the second argument; linearity in the first then follows from symmetry.
+
+On the house: add a second price list, $w = [10,\; 0,\; 0,\; 0]$ — a premium of \$10 per square foot — so $x^\top w = 1850 \cdot 10 = 18{,}500$. Take $a = b = 1$. Pricing the house under the combined list $\theta + w = [110,\; 5000,\; 50,\; -10000]$ gives
+
+$$
+x^\top (\theta + w) = 203{,}500 + 15{,}000 + 98{,}700 - 8{,}000 = 309{,}200
+$$
+
+and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Same number, either order of operations. The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
 
 ---
 
