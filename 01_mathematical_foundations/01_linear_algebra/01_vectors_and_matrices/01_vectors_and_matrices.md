@@ -43,7 +43,8 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 |---|---|---|
 | $n$ | "en" | number of examples — the rows of your data |
 | $d$ | "dee" | number of features — the columns |
-| $\mathbb{R}^{d}$ | "are dee" | the space of lists of $d$ real numbers |
+| $\mathbb{R}$ | "are" | the set of all real numbers |
+| $\mathbb{R}^{d}$ | "are dee" | the space of lists of $d$ real numbers — $d$ is the length of each list, not a set |
 | $x \in \mathbb{R}^{d}$ | "x is in are dee" | $x$ is a list of $d$ real numbers |
 | $x, z \in \mathbb{R}^{d}$ | "x and z are both in are dee" | shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$ |
 | $x_j$ | "x jay" | feature $j$ of a generic example |
@@ -85,7 +86,23 @@ So the first job is to write the table, the weights and the predictions as vecto
 
 ## 2. Vectors
 
-A **vector** in $\mathbb{R}^{d}$ — say "*are dee*", the space of all lists of $d$ real numbers — is an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*": it announces the type of $x$ the way a signature announces the type of a function argument. Throughout this program a vector is a **column**:
+Start with $\mathbb{R}$, said "*are*": the set of all real numbers, such as 3, $-0.5$, 1974 and $\pi$. Put a whole number $d$, said "*dee*", in the superscript, and $\mathbb{R}^{d}$, said "*are dee*", is the set of all ordered lists of exactly $d$ real numbers. Here $d$ is a count, not a set. It says how long each list is.
+
+Some members of these sets, for small $d$:
+
+- $\mathbb{R}^{2}$ holds pairs: $(3,\; -0.5)$, $(0,\; 0)$, $(1974,\; \pi)$.
+- $\mathbb{R}^{3}$ holds triples: $(1,\; 2,\; 3)$, $(-1,\; 0,\; 0.8)$.
+- $\mathbb{R}^{4}$ holds lists of four numbers, such as the house described below.
+
+The superscript works like an exponent, applied to sets instead of numbers. Just as $a^{3} = a \times a \times a$ for any number $a$, we have $\mathbb{R}^{3} = \mathbb{R} \times \mathbb{R} \times \mathbb{R}$: choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.
+
+A **vector** in $\mathbb{R}^{d}$ is one of these lists: an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*". The symbol $\in$, said "is in", means $x$ is one **element** of the set $\mathbb{R}^{d}$, a single list among all the possible ones. Three different things are in play here, at three different levels:
+
+- each entry of $x$ is a single number, an element of $\mathbb{R}$;
+- $x$ as a whole is an element of $\mathbb{R}^{d}$;
+- $d$ is neither of these. It is the length of $x$.
+
+The statement $x \in \mathbb{R}^{d}$ announces the type of $x$ the way a signature announces the type of a function argument. Throughout this program a vector is a **column**:
 
 $$
 x = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_d \end{bmatrix} \in \mathbb{R}^{d}
@@ -103,10 +120,10 @@ The example and its features always come as a pair. Naming one without the other
 | One example, $x$ | Its features, $x_1, x_2, x_3, x_4$ |
 |---|---|
 | a house | floor area in square feet · number of bedrooms · year built · miles to the nearest school |
-| an email | number of words · number of links · how many times the word "free" appears · whether the sender is already in your contacts, as $1$ or $0$ |
-| a patient | age in years · resting heart rate · systolic blood pressure · whether a particular gene variant is present, as $1$ or $0$ |
+| an email | number of words · number of links · how many times the word "free" appears · whether the sender is already in your contacts, as 1 or 0 |
+| a patient | age in years · resting heart rate · systolic blood pressure · whether a particular gene variant is present, as 1 or 0 |
 
-Each row is one example type; each cell to its right is $d = 4$ numbers describing it. Notice that the features are not all the same kind of thing — some are continuous quantities, some are counts, and some are yes-or-no facts written as $1$ and $0$. All three are features, because all three are numbers.
+Each row is one example type; each cell to its right is $d = 4$ numbers describing it. Notice that the features are not all the same kind of thing — some are continuous quantities, some are counts, and some are yes-or-no facts written as 1 and 0. All three are features, because all three are numbers.
 
 Take the house. It *is* the vector
 
@@ -116,7 +133,7 @@ $$
 
 so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. The same house, written as one object.
 
-Two things are already visible from this single vector. A feature is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number $3$ says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
+Two things are already visible from this single vector. A feature is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number 3 says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
 
 There is a third requirement, and it is easy to overlook — but it is a statement about a *collection* of examples rather than about any one of them, and so far you have seen exactly one. It waits for **section 8**, where the examples get stacked into a table and the requirement has something to constrain.
 
@@ -130,13 +147,13 @@ $$
 (x + z)_j = x_j + z_j
 $$
 
-Take the house from above and suppose it gets an extension: 250 more square feet, containing one new bedroom. That change is itself a vector $z$, laid out in the same four slots as the house, with $0$ wherever nothing changes:
+Take the house from above and suppose it gets an extension: 250 more square feet, containing one new bedroom. That change is itself a vector $z$, laid out in the same four slots as the house, with 0 wherever nothing changes:
 
 $$
 x + z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2100 \\ 4 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-Slot by slot: $1850 + 250 = 2100$ square feet, $3 + 1 = 4$ bedrooms, and the year built and the distance to the school are untouched, because $z$ holds $0$ in those slots. The result is the same house after the extension.
+Slot by slot: $1850 + 250 = 2100$ square feet, $3 + 1 = 4$ bedrooms, and the year built and the distance to the school are untouched, because $z$ holds 0 in those slots. The result is the same house after the extension.
 
 What made that sum meaningful is that $z$ is a *change* to a house, not a second house. Adding two houses entry by entry is perfectly legal arithmetic, but the third entry of the result would be two construction years added together — a number that means nothing. The operation never checks meaning; you do.
 
@@ -148,7 +165,7 @@ $$
 
 Here $c \in \mathbb{R}$, say "*c is in are*": $c$ is an ordinary number. A single number is called a **scalar**, the word used whenever it needs distinguishing from a vector or a matrix.
 
-If the owner builds that same extension twice, the total change is $2z$, with $c = 2$:
+If the owner builds that same extension twice, the total change is $2{}z$, with $c = 2$:
 
 $$
 2z = 2 \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix}
@@ -172,7 +189,7 @@ $$
 
 Say it "*c one v one plus c two v two, and so on up to c kay v kay*". Here $v_1, \ldots, v_k$ are any $k$ vectors of the same length, $c_1, \ldots, c_k$ are scalars called the **coefficients**, and $k$ is simply how many vectors are being combined. Scale each vector by its coefficient, then add the results.
 
-You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients $1$ and $2$:
+You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients 1 and 2:
 
 $$
 x + 2z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2350 \\ 5 \\ 1974 \\ 0.8 \end{bmatrix}
@@ -184,11 +201,11 @@ For a concrete span, take the smallest case: a single vector, the extension $z$.
 
 | Choose $c =$ | $c\,z$ | Read as |
 |---|---|---|
-| $1$ | $[250,\; 1,\; 0,\; 0]$ | the extension itself |
-| $2$ | $[500,\; 2,\; 0,\; 0]$ | the extension built twice |
-| $0.5$ | $[125,\; 0.5,\; 0,\; 0]$ | half of it — fine as arithmetic, even if half a bedroom is not a house |
+| 1 | $[250,\; 1,\; 0,\; 0]$ | the extension itself |
+| 2 | $[500,\; 2,\; 0,\; 0]$ | the extension built twice |
+| 0.5 | $[125,\; 0.5,\; 0,\; 0]$ | half of it — fine as arithmetic, even if half a bedroom is not a house |
 | $-1$ | $[-250,\; -1,\; 0,\; 0]$ | the extension taken away |
-| $0$ | $[0,\; 0,\; 0,\; 0]$ | no change at all |
+| 0 | $[0,\; 0,\; 0,\; 0]$ | no change at all |
 
 Every row is in $\mathrm{span}\lbrace z \rbrace$, and so is the row for every other real number $c$. Written as a single set:
 
@@ -198,7 +215,7 @@ $$
 
 This is **set-builder notation**. Read the braces as "*the set of*" and the colon as "*where*": "*the set of all c z, where c is any real number*".
 
-Now look at the third and fourth entries of every $c\,z$ in the table. Each one is $0$, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
+Now look at the third and fourth entries of every $c\,z$ in the table. Each one is 0, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
 
 ### Recap: the house, step by step
 
@@ -208,8 +225,8 @@ Now look at the third and fourth entries of every $c\,z$ in the table. Each one 
 | 2 | Write the extension the same way | $z = [250,\; 1,\; 0,\; 0]$ | a vector that is a *change*, not a house |
 | 3 | Add them, slot by slot | $x + z = [2100,\; 4,\; 1974,\; 0.8]$ | **vector addition**, **componentwise** |
 | 4 | Add them the other way round | $z + x$ — the same vector | addition **commutes**, one of the **vector space axioms** |
-| 5 | Double the extension | $2z = [500,\; 2,\; 0,\; 0]$ | $2$ is a **scalar**; this is **scalar multiplication** |
-| 6 | Add the house and the doubled extension | $x + 2z = [2350,\; 5,\; 1974,\; 0.8]$ | **linear combination**, with **coefficients** $1$ and $2$ |
+| 5 | Double the extension | $2z = [500,\; 2,\; 0,\; 0]$ | 2 is a **scalar**; this is **scalar multiplication** |
+| 6 | Add the house and the doubled extension | $x + 2z = [2350,\; 5,\; 1974,\; 0.8]$ | **linear combination**, with **coefficients** 1 and 2 |
 | 7 | Scale $z$ by every number $c$ | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | the **span** of $z$ — and $[0,\; 0,\; 1,\; 0]$ is not in it |
 
 Two operations, steps 3 and 5. Everything after them is built from them.
@@ -224,7 +241,7 @@ $$
 
 Read the left side as "*x transpose z*", and the whole line as "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The raised $\top$ is the **transpose**, defined properly in section 6; for now read it as the mark that turns a column on its side. It does no arithmetic; it only changes which way the vector is written. The result of the whole expression is a single number, which is what $\in \mathbb{R}$ is asserting.
 
-**Why the transpose is there.** So far you have multiplied a vector only by a scalar, as in $2z$. Multiplying two vectors together is new, and it needs a rule. Here is a quick preview of the one linear algebra uses — section 5 defines it in full.
+**Why the transpose is there.** So far you have multiplied a vector only by a scalar, as in $2{}z$. Multiplying two vectors together is new, and it needs a rule. Here is a quick preview of the one linear algebra uses — section 5 defines it in full.
 
 - **Shapes.** A shape is written *rows* $\times$ *columns*, said "*by*". A column of $d$ entries is $d \times 1$, "*dee by one*": $d$ rows, one column. A row of $d$ entries is $1 \times d$.
 - **The rule: a row times a column.** Pair the row's first entry with the column's first entry, the second with the second, and so on; multiply each pair; add the products. The row goes on the left, the column on the right, and they must be the same length.
@@ -236,7 +253,7 @@ $$
 
 The inner $d$ and $d$ match and vanish, leaving $1 \times 1$ — a single number. That is the inner product.
 
-Now try two columns: $(d \times 1)\,(d \times 1)$. The inner numbers are $1$ and $d$, which do not match, so there is nothing to pair: **a column times a column is not defined**. That is the whole reason for the transpose. It turns $x$ into a row so that the one multiplication rule applies.
+Now try two columns: $(d \times 1)\,(d \times 1)$. The inner numbers are 1 and $d$, which do not match, so there is nothing to pair: **a column times a column is not defined**. That is the whole reason for the transpose. It turns $x$ into a row so that the one multiplication rule applies.
 
 Put them the other way round — column first, row second — and the rule gives something quite different: $(d \times 1)\,(1 \times d) \to d \times d$, a full table of $d^2$ numbers. The same rule is at work — each row of the left meets each column of the right — but now every row and every column holds a single entry, so each of the $d^2$ results is just one entry of one vector times one entry of the other. That one is called the **outer product**, and it returns in section 5. Order matters.
 
@@ -297,7 +314,7 @@ The geometric meaning — that $x^\top z$ measures how much of $x$ points along 
 | 1 | Pair the house with a price list | $x, \theta \in \mathbb{R}^{4}$ | two vectors of the same length |
 | 2 | Turn the house on its side | $x^\top = [1850 \;\; 3 \;\; 1974 \;\; 0.8]$, shape $1 \times 4$ | **transpose** — a flip, no arithmetic |
 | 3 | Multiply row by column, pair by pair, and add | $x^\top \theta = 290{,}700$; shapes $(1 \times 4)(4 \times 1) \to 1 \times 1$ | **inner product** |
-| 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers $1$ and $4$ do not match | not defined |
+| 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers 1 and 4 do not match | not defined |
 | 5 | Try column times row | $(4 \times 1)(1 \times 4) \to 4 \times 4$ | **outer product**, section 5 |
 | 6 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
 | 7 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
@@ -381,7 +398,7 @@ $$
 
 **$Ax$ is a linear combination of the columns of $A$, with the entries of $x$ as coefficients.**
 
-On the houses: $A\theta$ is $100$ times the floor-area column, plus $5000$ times the bedroom column, plus $50$ times the year column, minus $10000$ times the distance column:
+On the houses: $A\theta$ is 100 times the floor-area column, plus 5000 times the bedroom column, plus 50 times the year column, minus 10000 times the distance column:
 
 $$
 A\theta = 100 \begin{bmatrix} 1850 \\ 1200 \\ 2400 \end{bmatrix} + 5000 \begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} + 50 \begin{bmatrix} 1974 \\ 1990 \\ 2005 \end{bmatrix} - 10000 \begin{bmatrix} 0.8 \\ 2.5 \\ 1.2 \end{bmatrix} = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
@@ -515,7 +532,7 @@ The order has to reverse for the shapes to work. $A$ is $m \times k$ and $B$ is 
 
 | Name | Definition | Where it shows up |
 |---|---|---|
-| Identity $I_n$ | $1$ on the diagonal ($i = j$), $0$ everywhere else | $AI = A$ and $IA = A$: multiplying by $I$ changes nothing |
+| Identity $I_n$ | 1 on the diagonal ($i = j$), 0 everywhere else | $AI = A$ and $IA = A$: multiplying by $I$ changes nothing |
 | Diagonal | $A_{ij} = 0$ whenever $i \neq j$ | Scaling each feature by its own factor; the eigendecomposition in 1.1.5 |
 | Symmetric | $A^\top = A$ | The Gram matrix (section 8.4); covariance matrices (topic 1.3) and matrices of second derivatives (topic 1.2) |
 | Orthogonal | $Q^\top Q = I$ | Rotations; the SVD in 1.1.6 |

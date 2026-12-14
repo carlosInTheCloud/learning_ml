@@ -42,7 +42,7 @@ Identify which of the four readings of the matrix product in section 5 you are u
 
 &nbsp;&nbsp;(a) Give explicit $2 \times 2$ matrices $A$ and $B$ with $AB \neq BA$, different from the pair in section 5.1 of the theory. Show both products.
 &nbsp;&nbsp;(b) Prove that any two diagonal matrices of the same size commute.
-&nbsp;&nbsp;(c) $\star$ Suppose $A \in \mathbb{R}^{n \times n}$ satisfies $AM = MA$ for **every** $M \in \mathbb{R}^{n \times n}$. Prove that $A = cI$ for some scalar $c$. *Hint: test $A$ against the matrices $E^{(rs)}$ that have a single $1$ in position $(r, s)$ and zeros elsewhere.*
+&nbsp;&nbsp;(c) $\star$ Suppose $A \in \mathbb{R}^{n \times n}$ satisfies $AM = MA$ for **every** $M \in \mathbb{R}^{n \times n}$. Prove that $A = cI$ for some scalar $c$. *Hint: test $A$ against the matrices $E^{(rs)}$ that have a single 1 in position $(r, s)$ and zeros elsewhere.*
 
 **6. Rank-one structure.**
 Let $u \in \mathbb{R}^{m}$ and $v \in \mathbb{R}^{p}$ be nonzero, and let $M = u v^\top$.

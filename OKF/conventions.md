@@ -94,7 +94,7 @@ Greek letters, in the order the program meets them:
 
 ## 2. Math rendering
 
-Files must render in **GitHub** (MathJax) and **MarkText** (KaTeX). The two engines overlap but are not identical, so material is written to their intersection. Neither is the binding constraint on its own — each rejects things the other accepts — so the rules below come from testing both, not from either engine's documentation.
+Files must render in **GitHub** (MathJax), **MarkText** (KaTeX), and the **Claude app's file preview** (KaTeX), which is where the reader actually reads them. The engines overlap but are not identical, so material is written to their intersection. None is the binding constraint on its own — each rejects things another accepts — so the rules below come from testing all three, not from any engine's documentation.
 
 - **Inline math:** `$ ... $`
 - **Display math:** `$$ ... $$`, each delimiter on its own line, with a blank line before the opening one.
@@ -114,6 +114,8 @@ Files must render in **GitHub** (MathJax) and **MarkText** (KaTeX). The two engi
 | bare `\begin{align}` | `aligned` inside `$$` | `align` is unsupported |
 | `\newcommand`, `\DeclareMathOperator` | write the expression out | GitHub renders each block independently — macros do not carry across blocks or files |
 | `\label`, `\ref` | number equations in prose | Unsupported in both |
+| `$3$`, `$0.5$`, `$2z$` — inline math holding only a number, or a number followed by letters | plain text for a bare number (`as 1 or 0`); `$2{}z$` for a number times a variable | The Claude app preview reads these as dollar amounts and shows the dollar signs. Anything else after the number keeps it math: `$1 \times d$`, `$10^{10}$`, `$0^2 = 0$` all render |
+| `${}...$` — inline math starting with a brace | start with the symbol itself | The Claude app preview does not render it |
 
 ### Verified working in both
 
@@ -134,7 +136,7 @@ Fixed so that identical expressions are written identically everywhere:
 
 `\arg\min_{\theta}` also renders in both and is acceptable inline, where `\underset` sets awkwardly. In display math use `\underset`.
 
-> Verified in GitHub and MarkText, September 2026. Re-test if either renderer changes.
+> Verified in GitHub and MarkText, September 2026; the Claude app preview rows added December 2026. Re-test if any renderer changes.
 
 ## 3. Derivation policy
 

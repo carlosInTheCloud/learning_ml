@@ -119,7 +119,7 @@ AB = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
 BA = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}
 $$
 
-These differ in every diagonal entry. In fact, no entry is nonzero in both: $AB$ has its $1$ in the top-left corner and $BA$ in the bottom-right.
+These differ in every diagonal entry. In fact, no entry is nonzero in both: $AB$ has its 1 in the top-left corner and $BA$ in the bottom-right.
 
 **(b)** Let $D$ and $E$ be diagonal, so $D_{it} = 0$ unless $t = i$. Then
 
@@ -129,7 +129,7 @@ $$
 
 since only $t = i$ contributes. As $E$ is diagonal, $E_{ij} = 0$ unless $i = j$, so $DE$ is diagonal with $(DE)_{ii} = D_{ii} E_{ii}$. Running the identical argument for $ED$ gives $(ED)_{ii} = E_{ii} D_{ii}$. Real multiplication commutes, so the two agree entry by entry. $\blacksquare$
 
-**(c)** $\star$ Let $E^{(rs)}$ denote the matrix with a $1$ in position $(r, s)$ and zeros elsewhere, so $E^{(rs)}_{tu} = \mathbf{1}[t = r]\,\mathbf{1}[u = s]$. Here $\mathbf{1}[t = r]$, the **indicator**, is $1$ when $t = r$ and $0$ otherwise. Compute both products:
+**(c)** $\star$ Let $E^{(rs)}$ denote the matrix with a 1 in position $(r, s)$ and zeros elsewhere, so $E^{(rs)}_{tu} = \mathbf{1}[t = r]\,\mathbf{1}[u = s]$. Here $\mathbf{1}[t = r]$, the **indicator**, is 1 when $t = r$ and 0 otherwise. Compute both products:
 
 $$
 \left( A E^{(rs)} \right)_{ij} = \sum_{t} A_{it} E^{(rs)}_{tj} = A_{ir}\, \mathbf{1}[j = s]
@@ -207,9 +207,9 @@ $\blacksquare$
 
 **(b)** Each term is the square of a real number, hence non-negative; a finite sum of non-negative reals is non-negative. $\blacksquare$
 
-**(c)** ($\Leftarrow$) If $X\theta = 0$ then every term of the sum is $0^2 = 0$, so the total is $0$.
+**(c)** ($\Leftarrow$) If $X\theta = 0$ then every term of the sum is $0^2 = 0$, so the total is 0.
 
-($\Rightarrow$) Suppose the sum is $0$. Every term is non-negative, so a single strictly positive term would make the total strictly positive. Hence every term is zero, so $(X\theta)_i = 0$ for all $i$, so $X\theta = 0$. $\blacksquare$
+($\Rightarrow$) Suppose the sum is 0. Every term is non-negative, so a single strictly positive term would make the total strictly positive. Hence every term is zero, so $(X\theta)_i = 0$ for all $i$, so $X\theta = 0$. $\blacksquare$
 
 So $X^\top X$ is positive semi-definite — its quadratic form is never negative — but the quadratic form can still equal zero at a nonzero $\theta$: exactly when $X\theta = 0$. A matrix whose quadratic form is zero only at $\theta = 0$ is called **positive definite**. By (c), $X^\top X$ is positive definite exactly when no nonzero $\theta$ gives $X\theta = 0$. Topic 1.1.4 develops both ideas.
 
