@@ -9,7 +9,7 @@
 ## Contents
 
 - [Symbols in this subtopic](#symbols-in-this-subtopic)
-- [1. Why this comes first](#1-why-this-comes-first)
+- [1. From a loop to a matrix product](#1-from-a-loop-to-a-matrix-product)
 - [2. Vectors](#2-vectors)
   - [Recap: the house, step by step](#recap-the-house-step-by-step)
   - [2.1 The inner product](#21-the-inner-product)
@@ -67,7 +67,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 
 ---
 
-## 1. Why this comes first
+## 1. From a loop to a matrix product
 
 A learning algorithm is handed a table. Rows are things that happened — a house that sold, an email that arrived, a patient who was scanned. Columns are the **features**: the individual numbers recorded about each one. Somewhere there is also a column of outcomes, and the job is to find a rule that turns a row into its outcome.
 
