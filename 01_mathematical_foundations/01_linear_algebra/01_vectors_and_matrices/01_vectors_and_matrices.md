@@ -127,7 +127,7 @@ That single column, $x$, can be read in two ways, and you need both:
 - **As a point.** $x$ is a location in $d$-dimensional space. This reading makes distance, angle, and projection meaningful — the content of 1.1.2 and 1.1.3.
 - **As data.** $x$ is one example — one house, one email, one patient — and $x_j$, say "*x jay*", is one **feature** of it: a single number recorded about that example. How many features there are is $d$.
 
-The example and its features always come as a pair. Naming one without the other is what makes this definition feel slippery, so here are all three:
+A feature is always a feature *of* something: “number of bedrooms” means nothing until you know it describes a house. So the table below shows three kinds of example — a house, an email and a patient — each with its four features:
 
 | One example, $x$ | Its features, $x_1, x_2, x_3, x_4$ |
 |---|---|
