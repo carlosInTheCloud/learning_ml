@@ -16,7 +16,7 @@ from mlfs import make_linear_data
 from vectors_and_matrices import add_intercept, gram, matmul, matmul_outer, predict
 
 RNG_SEED = 0
-TOL = 1e-12  # float64 matmul of well-scaled data; far above rounding, far below error
+TOL = 1e-12  # float64 products of well-scaled data: well above rounding error, well below any real mistake
 
 
 # --------------------------------------------------------------------------
@@ -186,8 +186,8 @@ def test_gram_is_the_sum_of_outer_products_over_examples():
 def test_gram_quadratic_form_is_never_negative():
     """theta^T X^T X theta = (X theta)^T (X theta) >= 0, for any theta.
 
-    The Gram matrix is positive semi-definite, which is why the normal equations
-    have a minimum rather than a saddle. Proved properly in 1.1.4.
+    The Gram matrix is positive semi-definite, which is why the least squares
+    cost has a lowest point. Developed in full in 1.1.4.
     """
     rng = np.random.default_rng(RNG_SEED)
     X, _, _ = make_linear_data(n=40, d=6, rng=rng)
@@ -198,7 +198,7 @@ def test_gram_quadratic_form_is_never_negative():
 
 
 def test_gram_of_collinear_data_is_singular():
-    """A duplicated feature makes X rank-deficient, so X^T X cannot be inverted.
+    """A duplicated feature makes the columns of X linearly dependent, so X^T X has no inverse.
 
     This is the failure that motivates regularization in part 4.
     """

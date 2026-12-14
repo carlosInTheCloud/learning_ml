@@ -4,13 +4,15 @@
 
 ## Scope
 
-The language the rest of the program is written in. A learning problem arrives as a table of numbers, and almost every operation performed on that table — predicting, fitting, projecting, compressing, decomposing — is a statement about matrices. This topic builds those objects and the operations on them, then develops the two structural results that later parts lean on hardest: the eigendecomposition of a symmetric matrix, and the singular value decomposition.
+A dataset is a table of numbers: one row per example (a house), one column per measured feature (its size, its age). A model's parameters are a list of numbers too, and a prediction is made by combining each row of the table with that list. Linear algebra is the mathematics of these tables and lists — called **matrices** and **vectors** — and of the rules for combining them.
 
-The treatment is a refresher aimed forward. Each subtopic exists because something later needs it, and the connection is stated rather than left implicit.
+This topic first builds vectors and matrices and the operations on them. It then develops two ways of breaking a matrix into simpler pieces, the **eigendecomposition** and the **singular value decomposition** (SVD). Later parts use both to find the directions along which a dataset varies most, which is the basis of principal component analysis in Part 7. Each is explained when we reach it.
+
+Each subtopic is included because a later part uses it, and each one says which part and what for. The section "Where it is used" below lists those connections.
 
 ## Objective
 
-By the end of this topic you should be able to:
+By the end of this topic you should be able to do the following. Several terms here are new; each is defined in the subtopic that teaches it.
 
 - Read a matrix expression and know the shape of every intermediate without computing it.
 - Move fluently between the readings of a matrix product — inner products, columns, rows, and sums of outer products — and choose the one that makes a given argument short.
@@ -36,7 +38,7 @@ None. This topic opens the program.
 
 ## Where it is used
 
-- **1.1.1** fixes the design matrix convention used by every subtopic in the program, and introduces the Gram matrix $X^\top X$ that reappears in the normal equations of 4.1.1.
-- **1.1.3** makes least squares a projection, which is the geometric content of 4.1.1.
-- **1.1.4** supplies the positive semi-definiteness that guarantees the least squares objective has a minimum, and the convexity results of 1.4.1 depend on it.
-- **1.1.5** and **1.1.6** are the machinery behind principal component analysis in 7.3.1 and 7.3.2.
+- **1.1.1** sets how a dataset is stored as a matrix — one row per example, one column per feature, called the design matrix — and every later subtopic uses that layout. It also introduces the Gram matrix $X^\top X$, which appears again in 4.1.1 in the equations that give the best-fitting line (the normal equations).
+- **1.1.3** shows that fitting a line by least squares amounts to dropping a perpendicular onto a flat surface (a projection). Linear regression in 4.1.1 uses that picture to explain what the fit is doing.
+- **1.1.4** proves a property of matrices, positive semi-definiteness, which is what guarantees that the least squares error has a lowest point. The results on convex functions in 1.4.1 rely on the same property.
+- **1.1.5** and **1.1.6** develop the eigendecomposition and the SVD, which principal component analysis in 7.3.1 and 7.3.2 uses to find the directions along which a dataset varies most.

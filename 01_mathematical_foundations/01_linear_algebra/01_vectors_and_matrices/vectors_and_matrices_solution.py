@@ -42,8 +42,8 @@ def matmul_outer(A: np.ndarray, B: np.ndarray) -> np.ndarray:
 
     Column t of A and row t of B form a rank-one matrix, and the product is the
     sum of those k rank-one pieces. This reading is what makes the Gram matrix a
-    sum over examples, and is the shape of every low-rank factorization later in
-    the program.
+    sum over examples, and is how later parts approximate a large matrix by a
+    sum of a few rank-one pieces.
 
     Args:
         A: (m, k)
@@ -90,8 +90,8 @@ def predict(X: np.ndarray, theta: np.ndarray) -> np.ndarray:
     """Evaluate the linear model at every example at once.
 
     Entry i of the result is theta^T x^(i). Read column-wise, the whole vector
-    is a linear combination of the columns of X with weights theta, which is
-    exactly the statement that predictions live in the column space of X.
+    is a linear combination of the columns of X with weights theta, so every
+    prediction vector the model can produce lies in the span of those columns.
 
     Args:
         X: (n, d) design matrix, one example per row.

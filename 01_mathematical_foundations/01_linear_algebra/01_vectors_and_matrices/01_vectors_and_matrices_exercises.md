@@ -1,6 +1,6 @@
 # 1.1.1 Vectors and Matrices — Exercises
 
-Attempt every problem before opening [the solutions](01_vectors_and_matrices_solutions.md). A worked solution you have read is not a problem you have solved.
+Attempt every problem before opening [the solutions](01_vectors_and_matrices_solutions.md). The exercises are practice in producing the work yourself; reading a solution first removes that practice.
 
 Notation follows [conventions.md](../../../OKF/conventions.md): vectors are columns, $X \in \mathbb{R}^{n \times d}$ has examples as rows, and $x^{(i)} \in \mathbb{R}^{d}$ is the $i$-th example. If a symbol is unfamiliar, the [symbol table](01_vectors_and_matrices.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
 
@@ -13,7 +13,7 @@ Problems marked $\star$ are harder than the rest. They are not optional, but the
 **1. Associativity.**
 Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \mathbb{R}^{p \times q}$. Prove that $(AB)C = A(BC)$ by expanding entry $(i, j)$ of each side into a double sum and justifying the exchange of summation order. State the shape of the result.
 
-**2. Transposes of products and of symmetric sandwiches.**
+**2. Transposes of products, and of $B^\top S B$.**
 
 &nbsp;&nbsp;(a) Prove $(A^\top)^\top = A$ directly from the definition.
 &nbsp;&nbsp;(b) Using $(AB)^\top = B^\top A^\top$ from the theory, prove $(ABC)^\top = C^\top B^\top A^\top$.
@@ -40,7 +40,7 @@ Identify which of the four readings of the matrix product in section 5 you are u
 
 **5. Commutativity.**
 
-&nbsp;&nbsp;(a) Give explicit $2 \times 2$ matrices $A$ and $B$ with $AB \neq BA$. Show both products.
+&nbsp;&nbsp;(a) Give explicit $2 \times 2$ matrices $A$ and $B$ with $AB \neq BA$, different from the pair in section 5.1 of the theory. Show both products.
 &nbsp;&nbsp;(b) Prove that any two diagonal matrices of the same size commute.
 &nbsp;&nbsp;(c) $\star$ Suppose $A \in \mathbb{R}^{n \times n}$ satisfies $AM = MA$ for **every** $M \in \mathbb{R}^{n \times n}$. Prove that $A = cI$ for some scalar $c$. *Hint: test $A$ against the matrices $E^{(rs)}$ that have a single $1$ in position $(r, s)$ and zeros elsewhere.*
 
@@ -53,7 +53,7 @@ Let $u \in \mathbb{R}^{m}$ and $v \in \mathbb{R}^{p}$ be nonzero, and let $M = u
 &nbsp;&nbsp;(d) In one sentence, explain why reading 4 of section 5 is therefore called "a sum of rank-one pieces."
 
 **7. What the intercept column does.**
-Let $\tilde{X} \in \mathbb{R}^{n \times (d-1)}$ hold raw features and let $X = [\mathbf{1} \;\; \tilde{X}] \in \mathbb{R}^{n \times d}$ prepend a column of ones.
+Let $\tilde{X} \in \mathbb{R}^{n \times (d-1)}$ — say "*X tilde*" — hold the raw features, with rows $\tilde{x}^{(i)}$. Let $\mathbf{1} \in \mathbb{R}^{n}$ be the column of $n$ ones, and let $X = [\mathbf{1} \;\; \tilde{X}] \in \mathbb{R}^{n \times d}$ be $\tilde{X}$ with that column added on the left, as in section 8.3 of the theory.
 
 &nbsp;&nbsp;(a) Show that for $\theta = (b, w_1, \ldots, w_{d-1})^\top$, the $i$-th entry of $X\theta$ equals $b + w^\top \tilde{x}^{(i)}$.
 &nbsp;&nbsp;(b) Compute the entry $(X^\top X)_{11}$ (the top-left entry, in 1-based indexing) in terms of $n$.
@@ -84,7 +84,7 @@ Implement matrix multiplication using only elementwise multiplication and summat
 Implement the same product as a sum of $k$ rank-one matrices. A loop over the shared dimension $t$ is expected; a loop over rows or columns of the result is not. The same prohibitions apply.
 
 **11. `add_intercept`, `predict`, `gram`.**
-Implement the three ML-facing functions. These may use `@` freely. Match the shapes and the error conditions in the docstrings exactly.
+Implement the three functions from section 8 of the theory. These may use `@` freely. Match the shapes and the error conditions in the docstrings exactly.
 
 **12. Cost of the grouping.**
 Write a short script (not part of the shipped module) that, for $X \in \mathbb{R}^{n \times d}$ with $n = 200{,}000$ and $d = 200$, times both groupings of $X^\top X \theta$:

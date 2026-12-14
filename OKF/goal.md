@@ -52,6 +52,7 @@ Reading a lesson is not completing it. The exercises are the assessment, and the
 
 ### 3. Graduate-Level Academic Pedagogy
 - **Role & Expectations**: Treat every topic with the academic seriousness of a top-tier university course. Hold high expectations for mathematical precision while structuring explanations into clear, logical steps.
+- **Seriousness means precision, not grandeur**: The writing is plain and expository — every sentence must teach something. A lofty or literary tone is not rigor and often hides its absence. See "Prose: writing to explain" in [conventions.md](conventions.md).
 - **Problem Sets & Analytical Derivations**: Accompany conceptual lessons with rigorous exercises: proofs, algebraic derivations, parameter updates, and edge-case analyses.
 - **Rigorous Verification**: Provide self-assessment questions, dimensional checks, sanity checks on synthetic datasets, and unit tests verifying equivalence between manual implementations and analytical ground truths.
 

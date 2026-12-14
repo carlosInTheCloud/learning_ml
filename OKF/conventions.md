@@ -181,7 +181,32 @@ Every implementation ships with `test_{subtopic_name}.py`:
 - Tests state what they verify. A test named `test_gradient` that asserts a number is not a verification.
 - Tests are written against the stub's signature and must fail cleanly — `NotImplementedError`, not an import error — before the reader has implemented anything.
 
-## 6. Prose
+## 6. Prose: writing to explain
+
+### The principle
+
+**The writing is expository: its only job is to explain.** Every sentence defines something, shows it, justifies a step, or connects one idea to another. Write the way a good tutor explains things to one person at a whiteboard, not the way an essay, a textbook preface, or a book blurb reads. Rhythm, mood and a sense of occasion are not reasons to keep a sentence.
+
+**The sentence test.** After each sentence, ask what the reader now knows or understands that they did not before. If the answer is "nothing", rewrite the sentence until it says something, or cut it.
+
+Four ways a sentence fails the test while sounding good:
+
+- **A metaphor or aphorism standing in for the claim.** "The language the rest of the program is written in" sounds like insight but does not say how the subject is used or why it is needed. A comparison is allowed only when it is immediately followed by the literal statement it stands for, and only if it helps the reader hold that statement.
+- **A list of terms the reader has not met.** "Predicting, fitting, projecting, compressing, decomposing" teaches nothing to someone who does not yet know four of those words. Name a term when it can be explained in the same breath or is about to be defined; otherwise describe what it does in plain words.
+- **A conclusion before its content.** Telling the reader what to think of the material ("the most important result in the program", "the two structural results later parts lean on hardest") before they have the material to judge it. Give the content first; the weight can be stated once it can be understood.
+- **The impressive word where a plain one says the same.** "Structural", "machinery", "fundamental", "powerful" usually add tone and no information. If the plain word carries the same meaning, use it.
+
+**Worked example.** Before — every phrase sounds meaningful, but the reader learns almost nothing:
+
+> The language the rest of the program is written in. A learning problem arrives as a table of numbers, and almost every operation performed on that table — predicting, fitting, projecting, compressing, decomposing — is a statement about matrices.
+
+After — each sentence names a thing, gives a concrete case, or says what comes next:
+
+> A dataset is a table of numbers: one row per example (a house), one column per measured feature (its size, its age). A model's parameters are a list of numbers too, and a prediction is made by combining each row of the table with that list. Linear algebra is the mathematics of these tables and lists — called matrices and vectors — and of the rules for combining them.
+
+The rules below are specific cases of this principle, each learned from a passage that failed it. When a new passage fails in a way no rule covers, the principle still applies.
+
+### The rules
 
 - **The theory file starts with a linked contents list**, right after the header and before the symbol table: every `##` and `###` heading, subsections indented under their section, each one a link to its heading. A reader working through a subtopic over several sittings needs to get back to where they stopped in one click. Links use GitHub's heading anchors — lowercase, punctuation dropped (including dashes like the en dash in "matrix–vector"), spaces turned to hyphens, and `-1`, `-2` appended to repeated headings. **Whenever a heading is added, removed, or renamed, the contents list is updated in the same change**; a stale link is worse than none.
 - The theory file opens with a **symbol table** — every symbol the subtopic uses, how it is spoken, and what it is called — and then with **why the problem exists**, before any formalism.

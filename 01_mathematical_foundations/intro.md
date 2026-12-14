@@ -1,10 +1,10 @@
 # Part 1 — Mathematical Foundations
 
-The prerequisites for everything that follows, covered only where a later part consumes them, and to full depth where it does.
+This part covers the mathematics the rest of the program uses: linear algebra, calculus, probability and statistics, and optimization. It is a refresher for someone who learned these subjects once and has grown rusty, not a full mathematics course.
 
-This part is a refresher, not a mathematics degree. A result earns its place here by being used later: eigendecomposition because PCA and optimization landscapes need it, matrix calculus because backpropagation is unforgiving without it, maximum likelihood because four later parts are built on it. Results that nothing downstream uses are marked as extensions.
+A result is included only if a later part uses it, and when it is included it is derived in full. For example, the program later trains neural networks by computing how the error changes as each parameter changes; that computation is a chain of derivatives of matrix expressions, so this part develops those derivatives, called **matrix calculus**, in their own subtopic. Results that no later part uses are listed as extensions, which can be skipped without losing the thread.
 
-Nothing outside this part assumes mathematics that this part did not establish.
+Nothing outside this part relies on mathematics that is not developed here.
 
 ## Topics
 

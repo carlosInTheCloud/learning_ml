@@ -62,7 +62,7 @@ $$
 (B^\top S B)^\top = B^\top S^\top (B^\top)^\top = B^\top S B
 $$
 
-$\blacksquare$ This is the fact that makes symmetry survive a change of basis, which is why covariance matrices and Hessians stay symmetric under every transformation applied to them later in the program.
+$\blacksquare$ Later in the program, symmetric matrices such as covariance matrices (topic 1.3) are often multiplied on both sides in exactly this pattern, $B^\top S B$, when the data is transformed. This result is why they stay symmetric when that happens.
 
 ### 3. The column reading
 
@@ -80,7 +80,7 @@ $$
 
 True for every $i$, so the vectors are equal. $\blacksquare$
 
-**Consequence.** As $\theta$ ranges over all of $\mathbb{R}^{d}$, the vector $X\theta$ ranges over exactly the set of linear combinations of the columns of $X$ — their span, a subspace of $\mathbb{R}^{n}$ of dimension at most $d$. When $d < n$, most vectors in $\mathbb{R}^{n}$ are unreachable by any choice of parameters, which is why fitting is approximation rather than solution.
+**Consequence.** As $\theta$ ranges over all of $\mathbb{R}^{d}$, the vector $X\theta$ ranges over exactly the linear combinations of the $d$ columns of $X$ — their span. When $d < n$, most vectors in $\mathbb{R}^{n}$ cannot be produced by any choice of parameters, so a model usually cannot match the true labels $y$ exactly and fitting means finding the closest vector it can produce.
 
 ### 4. The Gram matrix as a sum over examples
 
@@ -119,7 +119,7 @@ AB = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
 BA = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}
 $$
 
-These differ in every diagonal entry. (They are not even close: the products have disjoint supports.)
+These differ in every diagonal entry. In fact, no entry is nonzero in both: $AB$ has its $1$ in the top-left corner and $BA$ in the bottom-right.
 
 **(b)** Let $D$ and $E$ be diagonal, so $D_{it} = 0$ unless $t = i$. Then
 
@@ -129,7 +129,7 @@ $$
 
 since only $t = i$ contributes. As $E$ is diagonal, $E_{ij} = 0$ unless $i = j$, so $DE$ is diagonal with $(DE)_{ii} = D_{ii} E_{ii}$. Running the identical argument for $ED$ gives $(ED)_{ii} = E_{ii} D_{ii}$. Real multiplication commutes, so the two agree entry by entry. $\blacksquare$
 
-**(c)** $\star$ Let $E^{(rs)}$ denote the matrix with a $1$ in position $(r, s)$ and zeros elsewhere, so $E^{(rs)}_{tu} = \mathbf{1}[t = r]\,\mathbf{1}[u = s]$. Compute both products:
+**(c)** $\star$ Let $E^{(rs)}$ denote the matrix with a $1$ in position $(r, s)$ and zeros elsewhere, so $E^{(rs)}_{tu} = \mathbf{1}[t = r]\,\mathbf{1}[u = s]$. Here $\mathbf{1}[t = r]$, the **indicator**, is $1$ when $t = r$ and $0$ otherwise. Compute both products:
 
 $$
 \left( A E^{(rs)} \right)_{ij} = \sum_{t} A_{it} E^{(rs)}_{tj} = A_{ir}\, \mathbf{1}[j = s]
@@ -145,7 +145,7 @@ By hypothesis these are equal for all $i, j, r, s$. Two choices finish it.
 
 *Diagonal entries are all equal.* Take $i = r$ and $j = s$. The left side is $A_{rr}$ and the right side is $A_{ss}$, so $A_{rr} = A_{ss}$ for every $r$ and $s$.
 
-So $A$ is diagonal with a single repeated value $c$, that is, $A = cI$. The converse is immediate, since $cI$ commutes with everything. $\blacksquare$
+So $A$ is diagonal with a single repeated value $c$, that is, $A = cI$. Conversely, $(cI)M = cM = M(cI)$ for every $M$, so $cI$ does commute with every matrix. $\blacksquare$
 
 ### 6. Rank-one structure
 
@@ -161,7 +161,7 @@ $$
 
 The middle step is legitimate because $v^\top x$ is $1 \times 1$, a scalar, and scalars commute with everything. So $Mx$ is always a multiple of $u$, with coefficient $v^\top x$. $\blacksquare$
 
-**(d)** By (c) the image of $M$ is contained in $\mathrm{span}\lbrace u \rbrace$, which is one-dimensional when $u \neq 0$ — the defining property of a rank-one matrix. Reading 4 therefore writes any product as a sum of $k$ such pieces, each of which collapses its input onto a single direction.
+**(d)** By (c), every output $Mx$ is a multiple of $u$: whatever $x$ is, $Mx$ lies in $\mathrm{span}\lbrace u \rbrace$, the single line of vectors $c\,u$. A matrix whose outputs all lie along one line like this is what **rank one** means. Each term $A_{:,t} B_{t,:}$ of reading 4 is a column times a row, so it is a matrix of exactly this kind, and reading 4 writes the product as a sum of $k$ of them.
 
 ### 7. What the intercept column does
 
@@ -185,7 +185,7 @@ $$
 
 where $\bar{\tilde{x}}_{j-1}$ is the mean of raw feature $j-1$ across the data. The first row of the Gram matrix is $n$ times the vector of column means, with $n$ itself in the leading position.
 
-**(d)** $(X^\top X)_{1j} = 0$ for all $j > 1$ exactly when every raw feature has mean zero — the data is **centered**. Centering therefore decouples the intercept from the other parameters in the Gram matrix, and this is the reason centering is a standard preprocessing step rather than a cosmetic one. Part 3 returns to it.
+**(d)** $(X^\top X)_{1j} = 0$ for all $j > 1$ exactly when every raw feature has mean zero — the data is **centered**. In that case the first row and first column of the Gram matrix are zero except for the corner entry $n$, so the intercept can be fitted separately from the other weights. That is one reason centering is a standard preprocessing step. Part 3 returns to it.
 
 ### 8. Non-negativity of the quadratic form
 
@@ -211,7 +211,7 @@ $\blacksquare$
 
 ($\Rightarrow$) Suppose the sum is $0$. Every term is non-negative, so a single strictly positive term would make the total strictly positive. Hence every term is zero, so $(X\theta)_i = 0$ for all $i$, so $X\theta = 0$. $\blacksquare$
 
-The quadratic form is therefore positive semi-definite but **not** positive definite in general: it vanishes on any $\theta$ that the columns of $X$ annihilate.
+So $X^\top X$ is positive semi-definite — its quadratic form is never negative — but the quadratic form can still equal zero at a nonzero $\theta$: exactly when $X\theta = 0$. A matrix whose quadratic form is zero only at $\theta = 0$ is called **positive definite**. By (c), $X^\top X$ is positive definite exactly when no nonzero $\theta$ gives $X\theta = 0$. Topic 1.1.4 develops both ideas.
 
 **(d)** $\star$ Take
 
@@ -221,9 +221,9 @@ X = \begin{bmatrix} 1 & 1 \\ 2 & 2 \\ 3 & 3 \end{bmatrix} \in \mathbb{R}^{3 \tim
 \theta = \begin{bmatrix} 1 \\ -1 \end{bmatrix}
 $$
 
-Then $X\theta = 0$ with $\theta \neq 0$ and $n = 3 > 2 = d$. The two columns of $X$ are identical, hence linearly dependent; by the column reading, $X\theta$ is the combination $1 \cdot A_{:,1} + (-1) \cdot A_{:,2}$, which cancels exactly.
+Then $X\theta = 0$ with $\theta \neq 0$ and $n = 3 > 2 = d$. The two columns of $X$ are identical. Columns where one is a linear combination of the others are called **linearly dependent**. By the column reading, $X\theta$ is the combination $1 \cdot X_{:,1} + (-1) \cdot X_{:,2}$, which cancels exactly.
 
-More is true, and it matters in part 4: whenever the columns are linearly dependent there is a nonzero $\theta$ with $X\theta = 0$, so $X^\top X$ is singular and the least squares solution is not unique — adding any multiple of such a $\theta$ changes the parameters without changing a single prediction. The test `test_gram_of_collinear_data_is_singular` exhibits exactly this.
+Part 4 depends on the general version of this: whenever the columns are linearly dependent there is a nonzero $\theta$ with $X\theta = 0$, so $X^\top X$ is singular and the least squares solution is not unique — adding any multiple of such a $\theta$ changes the parameters without changing a single prediction. The test `test_gram_of_collinear_data_is_singular` exhibits exactly this.
 
 ---
 
@@ -272,7 +272,7 @@ def gram(X):
     return X.T @ X
 ```
 
-Three points worth noticing. `predict` returns shape $(n,)$, not $(n, 1)$ — a one-dimensional array, matching the convention that a vector of predictions is a vector. `gram` uses `X.T`, which in NumPy is a **view** rather than a copy, so no data is moved. And `add_intercept` on an $(n, 0)$ array correctly yields the $(n, 1)$ all-ones matrix, the model with no features but an intercept, which is the constant predictor — the baseline every model in part 2 is measured against.
+Three points worth noticing. `predict` returns shape $(n,)$, not $(n, 1)$ — a one-dimensional array, matching the convention that a vector of predictions is a vector. `gram` uses `X.T`, which in NumPy is a **view** — a second way of reading the same memory — rather than a copy, so no data is moved. And `add_intercept` on an $(n, 0)$ array correctly yields the $(n, 1)$ all-ones matrix, the model with no features but an intercept, which is the constant predictor — the baseline every model in part 2 is measured against.
 
 ### 12. Cost of the grouping
 
@@ -303,7 +303,7 @@ The two results agree to floating-point tolerance — they are the same quantity
 
 **Measured ratio.** You will typically observe something smaller — often 20× to 60×. The measurement is not wrong and neither is the analysis; they count different things.
 
-The reason is *arithmetic intensity*. $X^\top X$ is a matrix–matrix product, which performs $O(nd^2)$ operations on $O(nd)$ data, so each element loaded from memory is reused $O(d)$ times. A tuned BLAS keeps those reused blocks in cache and runs near the processor's peak floating-point rate. $X\theta$ is a matrix–vector product: $O(nd)$ operations on $O(nd)$ data, each element used once. It is limited by memory bandwidth, not arithmetic, and runs at a small fraction of peak.
+The reason is **arithmetic intensity**: how many operations are performed for each number read from memory. $X^\top X$ is a matrix–matrix product, which performs $O(nd^2)$ operations on $O(nd)$ data, so each element loaded from memory is reused $O(d)$ times. A tuned BLAS keeps those reused blocks in cache and runs near the processor's peak floating-point rate. $X\theta$ is a matrix–vector product: $O(nd)$ operations on $O(nd)$ data, each element used once. It is limited by memory bandwidth, not arithmetic, and runs at a small fraction of peak.
 
 So grouping (b) does a hundred times less arithmetic but does it far less efficiently per operation. It still wins decisively — just by less than a naive count suggests. The general lesson holds for the rest of the program: **operation counts predict scaling, not wall-clock time.** When $n$ grows by 10, both the prediction and the measurement grow by 10; the constant between them is a property of the machine.
 
@@ -323,7 +323,7 @@ Square test data hides all of it. If $n = d$ then $X$ and $X^\top$ have the same
 
 **When it is right:** whenever you will solve with the same $X$ many times. Ridge regression over a grid of twenty values of $\lambda$ needs $X^\top X + \lambda I$ for each; forming the $O(nd^2)$ Gram matrix once and reusing it costs far less than twenty passes over the data. The same applies to any direct solver used repeatedly with different right-hand sides. The resource being conserved is **time**, and the saving comes from amortizing one expensive pass over many cheap solves.
 
-**When it is wrong despite reuse:** forming $X^\top X$ squares the condition number of $X$. Roughly, if $X$ carries $\kappa$ as a measure of how nearly dependent its columns are, then $X^\top X$ carries $\kappa^2$, and you lose about half of your available significant digits before the solve even begins. On borderline data this converts a merely difficult problem into a numerically hopeless one, and methods that factor $X$ directly — QR, or the SVD of 1.1.6 — avoid the squaring entirely. The resource that runs out here is **precision**: the answer is not slow, it is wrong.
+**When it is wrong despite reuse:** every matrix has a **condition number**, written $\kappa$ (\"*kappa*\"), which measures how close its columns are to being linearly dependent; the larger it is, the more correct digits are lost when solving equations with that matrix. Forming $X^\top X$ squares it: if $X$ has condition number $\kappa$, then $X^\top X$ has $\kappa^2$, so roughly twice as many digits are lost before the solve even begins. On data whose columns are nearly dependent, that can leave too few correct digits for the answer to be usable. Methods that factor $X$ itself — the QR factorization, or the SVD of 1.1.6 — avoid the squaring. The resource that runs out here is **precision**: the answer is not slow, it is wrong.
 
 A third case is worth naming: when $d$ is very large, $X^\top X$ has $d^2$ entries and simply may not fit. There the resource is **memory**, and iterative methods that only ever compute $X^\top(Xv)$ are the only option.
 
@@ -341,4 +341,4 @@ The inputs and the output together occupy about 24 MB. The temporary is more tha
 
 **(c)** `matmul_outer` makes the same trade in miniature: it accumulates into the $(m, p)$ output one rank-one contribution at a time, so only one $(m, p)$ temporary exists at any moment. What it gives up is doing everything in a single fused operation. It pays $k$ separate passes over the output array, each incurring Python-level loop overhead and re-traversing $mp$ elements, where the broadcast version traverses everything once. For small $k$ that cost is negligible; the broadcast version is preferable only while the $(m, k, p)$ temporary still fits comfortably in memory, which for realistic sizes it does not.
 
-This is the general shape of the trade-off, and it recurs: **batch everything for speed, stream for memory.** Mini-batch gradient descent in part 1.4 is the same decision made about data instead of about intermediates.
+The same trade-off comes up repeatedly: computing everything in one operation is fastest but needs memory for all of it at once, while processing one piece at a time needs little memory but runs more slowly. Mini-batch gradient descent in topic 1.4 makes the same decision about the training data instead of about intermediate arrays.

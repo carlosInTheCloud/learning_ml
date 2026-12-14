@@ -76,10 +76,10 @@ You could write that rule as a loop. For each of the $n$ rows, multiply each of 
 It is also the wrong level of abstraction, for three reasons that will not go away:
 
 1. **It is slow.** A Python loop over a million rows is thousands of times slower than the same arithmetic dispatched to a linear algebra library, which uses cache blocking and vector instructions you are not going to write yourself.
-2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter, the standard name for a model's parameters) — it is a single object with properties — and one of those properties, that every achievable prediction vector lies in the column space of $X$, is the entire geometric content of least squares.
-3. **It does not survive differentiation.** In part 1.2 you will differentiate a cost with respect to $\theta$. Differentiating $X\theta$ is a one-line matrix calculus rule. Differentiating a loop is not a thing you can do.
+2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter, the standard name for a model's parameters) — it is a single object you can reason about. For example, sections 2 and 4 show that every prediction vector a linear model can produce is a linear combination of the columns of $X$, and part 4 uses exactly that fact to explain how least squares picks its fit.
+3. **It does not survive differentiation.** In part 1.2 you will differentiate a cost with respect to $\theta$. Differentiating $X\theta$ takes one line, using a rule from **matrix calculus** (derivatives of matrix expressions). A loop has no such rule: you would first have to rewrite it as a formula, which is the matrix expression again.
 
-So the first job is to build the language in which the rest of the program is written. This subtopic covers exactly that: what vectors and matrices are, what multiplying them means, and why the design matrix is laid out the way it is. Norms and distances are 1.1.2; subspaces and projections are 1.1.3. Here we build the objects and the product.
+So the first job is to write the table, the weights and the predictions as vectors and matrices. This subtopic covers what vectors and matrices are, what multiplying them means, and why the table of data — the design matrix — is laid out the way it is. Norms and distances are 1.1.2; subspaces and projections are 1.1.3. Here we build the objects and the product.
 
 ---
 
@@ -118,7 +118,7 @@ so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the
 
 Two things are already visible from this single vector. A feature is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number $3$ says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
 
-There is a third requirement, and it is the one people underestimate — but it is a statement about a *collection* of examples rather than about any one of them, and so far you have seen exactly one. It waits for **section 8**, where the examples get stacked into a table and the requirement has something to constrain.
+There is a third requirement, and it is easy to overlook — but it is a statement about a *collection* of examples rather than about any one of them, and so far you have seen exactly one. It waits for **section 8**, where the examples get stacked into a table and the requirement has something to constrain.
 
 > **Deferred to part 3.** Deciding *which* features to record, and turning raw records into numbers that satisfy those requirements, is a subject in its own right — missing values, categories that are words rather than numbers, quantities on wildly different scales. All of it is treated properly in **part 3, Data Processing and Feature Engineering**. For the whole of part 1 you may assume the features are already chosen and already numeric.
 
@@ -164,7 +164,7 @@ These two operations obey a handful of rules you would expect of them. Addition 
 
 The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognised* rather than memorised: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
-Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**, the single most important expression in the subject:
+Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**:
 
 $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k
@@ -308,30 +308,40 @@ One rule — a row times a column — and one shape check that says when it appl
 
 ## 3. Matrices
 
-A **matrix** $A \in \mathbb{R}^{m \times n}$ — say "*A is in are, em by en*" — is a rectangular array with $m$ rows and $n$ columns, with $A_{ij}$ — "*A i jay*" — the entry in row $i$, column $j$. Rows first, always.
+A **matrix** $A \in \mathbb{R}^{m \times n}$ — say "*A is in are, em by en*" — is a rectangular table of real numbers with $m$ rows and $n$ columns. $A_{ij}$ — "*A i jay*" — is the entry in row $i$, column $j$. The row index always comes first.
 
-Like vectors, matrices carry two readings, and confusing them is the single most common source of transposed-shape bugs:
+For a concrete one, take the house from section 2 and add two more houses, one row each:
 
-- **As data.** A table. Row $i$ is the $i$-th example; column $j$ holds feature $j$ across all examples. This is what the design matrix is.
-- **As a linear map.** $A$ is a function that eats a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$, and it is precisely a function satisfying
+$$
+A = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \\ 1200 & 2 & 1990 & 2.5 \\ 2400 & 4 & 2005 & 1.2 \end{bmatrix} \in \mathbb{R}^{3 \times 4}
+$$
+
+Three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, column 2: the first house's bedroom count. $A_{31} = 2400$ is row 3, column 1: the third house's floor area.
+
+A matrix is used in two ways in this program. Mixing the two up is a common cause of bugs in which shapes come out transposed.
+
+- **As data.** A table, as above. Row $i$ is the $i$-th example; column $j$ holds feature $j$ for every example. The design matrix of section 8 is used this way.
+- **As a function on vectors.** Multiplying $A$ by a vector $x$ with $n$ entries gives a new vector $Ax$ with $m$ entries; section 4 defines how. So $A$ can be treated as a function that takes a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$. A function of this kind is called a **linear map**, because it satisfies
 
 $$
 A(a x + b z) = a\,(Ax) + b\,(Az)
 $$
 
-The second reading is the deeper one. Every linear map from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ is a matrix, and every matrix is such a map — the two notions are the same notion. This is why "linear model" and "matrix" turn out to be the same word.
+In words: forming a linear combination of $x$ and $z$ and then applying $A$ gives the same result as applying $A$ to each and then forming the same combination. This is the same property the inner product has in section 2.1.
+
+The two uses are linked by a theorem: every function from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ that satisfies this property can be written as multiplication by some $m \times n$ matrix, and multiplying by any matrix satisfies it. That is why a linear model, whatever form it is first written in, can always be computed as a matrix product.
 
 ---
 
 ## 4. The matrix–vector product
 
-For $A \in \mathbb{R}^{m \times n}$ and $x \in \mathbb{R}^{n}$, the product $Ax \in \mathbb{R}^{m}$ is defined entry-wise by
+For $A \in \mathbb{R}^{m \times n}$ and $x \in \mathbb{R}^{n}$, the product $Ax \in \mathbb{R}^{m}$ is defined entry by entry:
 
 $$
 (Ax)_i = \sum_{j=1}^{n} A_{ij} x_j
 $$
 
-One definition, two readings. Learn both; different arguments need different ones.
+The terms of this sum can be grouped in two ways: by the rows of $A$ or by its columns. Each grouping answers a different question about $Ax$, so both are worth knowing.
 
 ### 4.1 The row reading
 
@@ -344,11 +354,26 @@ Ax = \begin{bmatrix}
 \qquad \text{where } a_i^\top \text{ is row } i \text{ of } A
 $$
 
-This is the reading that makes $X\theta$ mean *"score every example."* Row $i$ of $X$ is the example $x^{(i)}$, so entry $i$ of $X\theta$ is $\theta^\top x^{(i)}$ — the model's prediction for example $i$. One product, all $n$ predictions.
+Use the three houses of section 3 as $A$, and the price list $\theta = [100,\; 5000,\; 50,\; -10000]$ of section 2.1 as the vector. Each entry of $A\theta$ prices one house:
+
+$$
+A\theta =
+\begin{bmatrix}
+1850 \cdot 100 + 3 \cdot 5000 + 1974 \cdot 50 - 0.8 \cdot 10000 \\
+1200 \cdot 100 + 2 \cdot 5000 + 1990 \cdot 50 - 2.5 \cdot 10000 \\
+2400 \cdot 100 + 4 \cdot 5000 + 2005 \cdot 50 - 1.2 \cdot 10000
+\end{bmatrix}
+=
+\begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
+$$
+
+Shapes: $(3 \times 4)\,(4 \times 1) \to 3 \times 1$. The first entry is the price of the first house, the same $290{,}700$ as in section 2.1.
+
+This is what $X\theta$ means for a data matrix $X$: row $i$ of $X$ is the example $x^{(i)}$, so entry $i$ of $X\theta$ is $\theta^\top x^{(i)}$, the model's prediction for example $i$. One product gives all $n$ predictions.
 
 ### 4.2 The column reading
 
-Group the same double sum the other way. Writing $A_{:,j}$ — say "*column jay of A*"; the colon means "all rows", borrowed from array-slicing notation — for column $j$ of $A$,
+Now group the same terms by column. Write $A_{:,j}$ — say "*column jay of A*"; the colon means "all rows", borrowed from array-slicing notation — for column $j$ of $A$. Then
 
 $$
 Ax = x_1 A_{:,1} + x_2 A_{:,2} + \cdots + x_n A_{:,n}
@@ -356,9 +381,15 @@ $$
 
 **$Ax$ is a linear combination of the columns of $A$, with the entries of $x$ as coefficients.**
 
-Verify that these agree by expanding the right-hand side at coordinate $i$. The $j$-th term contributes $x_j (A_{:,j})_i = x_j A_{ij}$, so the sum at coordinate $i$ is $\sum_j A_{ij} x_j$, which is the definition.
+On the houses: $A\theta$ is $100$ times the floor-area column, plus $5000$ times the bedroom column, plus $50$ times the year column, minus $10000$ times the distance column:
 
-The column reading is the one that answers *"what can this model produce?"* As $\theta$ ranges over all of $\mathbb{R}^{d}$, $X\theta$ ranges over the span of the columns of $X$ — a subspace of $\mathbb{R}^{n}$ of dimension at most $d$. When $d < n$, which is the usual case, most vectors $y \in \mathbb{R}^{n}$ are **not** reachable. Least squares is the problem of finding the reachable vector closest to $y$, and 1.1.3 makes that precise.
+$$
+A\theta = 100 \begin{bmatrix} 1850 \\ 1200 \\ 2400 \end{bmatrix} + 5000 \begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} + 50 \begin{bmatrix} 1974 \\ 1990 \\ 2005 \end{bmatrix} - 10000 \begin{bmatrix} 0.8 \\ 2.5 \\ 1.2 \end{bmatrix} = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
+$$
+
+The same vector as the row reading gave. In general, entry $i$ of the right-hand side collects $x_j A_{ij}$ from each column $j$, which adds up to $\sum_j A_{ij} x_j$, the definition.
+
+The column reading answers the question *"which prediction vectors can this model produce?"* As $\theta$ ranges over every vector in $\mathbb{R}^{d}$, $X\theta$ ranges over every linear combination of the $d$ columns of $X$ — their span, from section 2. A prediction vector has $n$ entries, one per example, but it is built from only $d$ columns. When there are more examples than features, $d < n$, which is the usual case, most vectors with $n$ entries cannot be built this way. In particular, the vector $y$ of true prices usually cannot be produced exactly by any choice of $\theta$. Least squares, in part 4, chooses the producible vector closest to $y$; 1.1.3 shows how to find it.
 
 ---
 
@@ -370,31 +401,49 @@ $$
 (AB)_{ij} = \sum_{t=1}^{k} A_{it} B_{tj}
 $$
 
-The shared dimension $k$ is summed away; it must match, and it disappears. $(m \times k)(k \times p) \to (m \times p)$.
+This is the shape check of section 2.1 again: the inner numbers $k$ and $k$ must match, and they disappear from the result. $(m \times k)(k \times p) \to (m \times p)$.
 
-The definition admits four groupings of the same triple sum. Each is a genuine tool.
+The examples below use two small matrices, so every step can be checked by hand:
 
-**Reading 1 — entries as inner products.** $(AB)_{ij}$ is row $i$ of $A$ dotted with column $j$ of $B$. This is the definition read literally, and the one used to prove identities entry by entry.
+$$
+A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
+B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}, \qquad
+AB = \begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 & 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 & 3 \cdot 6 + 4 \cdot 8 \end{bmatrix} = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}
+$$
 
-**Reading 2 — columns.** Column $j$ of $AB$ is $A$ applied to column $j$ of $B$:
+As with the matrix–vector product, the terms can be grouped in different ways. There are four useful groupings, and each one makes a different kind of argument short.
+
+**Reading 1 — entries as inner products.** $(AB)_{ij}$ is the inner product of row $i$ of $A$ with column $j$ of $B$. This is the definition read directly. For example, $(AB)_{12}$ is row 1 of $A$, $[1,\; 2]$, with column 2 of $B$, $[6,\; 8]$: $1 \cdot 6 + 2 \cdot 8 = 22$. Proofs that compare two matrices one entry at a time, like the one in section 6, use this reading.
+
+**Reading 2 — columns.** Column $j$ of $AB$ is $A$ times column $j$ of $B$:
 
 $$
 (AB)_{:,j} = A\,B_{:,j}
 $$
 
-So a matrix product is just the matrix–vector product done to every column at once. This makes $AB$ the *composition* of the two maps: apply $B$, then apply $A$.
+For example, $A$ times column 1 of $B$ is $\begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 \\ 3 \cdot 5 + 4 \cdot 7 \end{bmatrix} = \begin{bmatrix} 19 \\ 43 \end{bmatrix}$, column 1 of $AB$. So a matrix product is the matrix–vector product of section 4, done once for each column of $B$.
 
-**Reading 3 — rows.** Symmetrically, row $i$ of $AB$ is row $i$ of $A$ applied to $B$ from the left.
+This reading also shows what $AB$ does as a function (section 3). Multiplying a vector $v$ by $AB$ gives the same result as multiplying it by $B$ first and then by $A$: $(AB)v = A(Bv)$. Applying one function to the output of another is called **composition**, so $AB$ is the composition of the two linear maps, with $B$ applied first.
 
-**Reading 4 — sum of outer products.** Group the sum over the shared index $t$ last instead of first:
+**Reading 3 — rows.** In the same way, row $i$ of $AB$ is row $i$ of $A$ times the whole of $B$. Row 1 of $A$ is $[1,\; 2]$, and $[1,\; 2]\,B = [1 \cdot 5 + 2 \cdot 7,\;\; 1 \cdot 6 + 2 \cdot 8] = [19,\; 22]$, row 1 of $AB$.
+
+**Reading 4 — sum of outer products.** Take each column of $A$ together with the matching row of $B$:
 
 $$
 AB = \sum_{t=1}^{k} A_{:,t}\, B_{t,:}
 $$
 
-Each term is a column times a row — an $m \times p$ matrix of **rank one**. The product is a sum of $k$ rank-one pieces.
+Each term is a column times a row, the **outer product** of section 2.1, and is a full $m \times p$ matrix. On $A$ and $B$:
 
-This fourth reading is the one people meet last and use most. It is why the Gram matrix is a sum over examples (section 8), it is the shape of every low-rank factorization in 1.1.7 and part 7, and it is how a gradient accumulates contributions example by example in part 4. The implementation builds the product twice, once by reading 1 and once by reading 4, precisely so that both are in your hands.
+$$
+\begin{bmatrix} 1 \\ 3 \end{bmatrix} \begin{bmatrix} 5 & 6 \end{bmatrix} + \begin{bmatrix} 2 \\ 4 \end{bmatrix} \begin{bmatrix} 7 & 8 \end{bmatrix}
+= \begin{bmatrix} 5 & 6 \\ 15 & 18 \end{bmatrix} + \begin{bmatrix} 14 & 16 \\ 28 & 32 \end{bmatrix}
+= \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}
+$$
+
+A matrix made from one column times one row is said to have **rank one**: every row of it is a multiple of the same row, as $[5,\; 6]$ and $[15,\; 18]$ are above. Rank in general is defined later in this topic. Reading 4 says that $AB$ is a sum of $k$ rank-one matrices.
+
+Later parts use reading 4 often. Section 8.4 uses it to write the Gram matrix as a sum with one term per example. 1.1.7 and part 7 use it to approximate a large matrix by a sum of a few rank-one pieces. Part 4 uses it to build a gradient by adding up one contribution from each example. The implementation builds the product twice, once by reading 1 and once by reading 4, so that you have written both.
 
 ### 5.1 Associative, distributive, not commutative
 
@@ -406,15 +455,23 @@ A(B + C) = AB + AC
 AB \neq BA \text{ in general}
 $$
 
-Associativity is proved by expanding both sides into the same double sum over the two shared indices and exchanging the order of finite summation — an exercise. Non-commutativity is not a defect; it is the content. $AB$ means "do $B$, then $A$," and composing operations in the other order is a different operation. Even when both products are defined and square, they generally differ.
+The first rule says the product is **associative**: when three matrices are multiplied, it does not matter which pair is multiplied first. It is proved by writing both sides as the same double sum over the two shared indices and swapping the order of the two sums; the proof is an exercise. The second says the product is **distributive**: it multiplies out over a sum, as ordinary numbers do.
 
-Associativity has teeth. It is a mathematical identity, so both orders give the same answer — but they need not cost the same, and section 9 shows a case where the difference is a factor of thousands.
+The third says the product is **not commutative**: the order of the two matrices matters. By reading 2, $AB$ means "apply $B$, then $A$", and doing two operations in the opposite order generally gives a different result. With $A$ and $B$ from above:
+
+$$
+BA = \begin{bmatrix} 5 \cdot 1 + 6 \cdot 3 & 5 \cdot 2 + 6 \cdot 4 \\ 7 \cdot 1 + 8 \cdot 3 & 7 \cdot 2 + 8 \cdot 4 \end{bmatrix} = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix} \neq \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix} = AB
+$$
+
+Both matrices are square and both products are defined, and still they differ.
+
+Associativity says the two groupings give the same answer. It does not say they take the same amount of work, and section 9 shows a common case where one grouping is a hundred times faster than the other.
 
 ---
 
 ## 6. Transpose
 
-The **transpose** $A^\top$ reflects a matrix across its diagonal:
+The **transpose** $A^\top$ reflects a matrix across its diagonal: row $i$ of $A$ becomes column $i$ of $A^\top$.
 
 $$
 (A^\top)_{ij} = A_{ji}
@@ -422,7 +479,9 @@ $$
 A \in \mathbb{R}^{m \times n} \implies A^\top \in \mathbb{R}^{n \times m}
 $$
 
-The rule that matters:
+With $A$ from section 5, $A^\top = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$: the first row of $A$, $[1,\; 2]$, is now the first column.
+
+The rule used most often is that transposing a product reverses its order:
 
 $$
 (AB)^\top = B^\top A^\top
@@ -442,7 +501,13 @@ $$
 
 Since $i$ and $j$ were arbitrary, the matrices are equal. $\blacksquare$
 
-The order reverses, and it must: $A$ is $m \times k$ and $B$ is $k \times p$, so $A^\top B^\top$ would be $k \times m$ times $p \times k$, which is not even defined unless $m = p$. The shapes tell you the rule before the algebra does.
+Check it on $A$ and $B$ from section 5. Transposing $AB$ gives $\begin{bmatrix} 19 & 43 \\ 22 & 50 \end{bmatrix}$, and
+
+$$
+B^\top A^\top = \begin{bmatrix} 5 & 7 \\ 6 & 8 \end{bmatrix} \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix} = \begin{bmatrix} 5 + 14 & 15 + 28 \\ 6 + 16 & 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 & 43 \\ 22 & 50 \end{bmatrix}
+$$
+
+The order has to reverse for the shapes to work. $A$ is $m \times k$ and $B$ is $k \times p$, so $A^\top B^\top$ would be $(k \times m)(p \times k)$, which is not defined unless $m = p$. The shapes alone tell you the order must reverse; the proof shows the entries agree.
 
 ---
 
@@ -450,12 +515,14 @@ The order reverses, and it must: $A$ is $m \times k$ and $B$ is $k \times p$, so
 
 | Name | Definition | Where it shows up |
 |---|---|---|
-| Identity $I_n$ | $I_{ij} = \mathbf{1}[i = j]$ | $AI = A$, $IA = A$; the map that does nothing |
-| Diagonal | $A_{ij} = 0$ for $i \neq j$ | Per-feature scaling; eigenvalue matrices in 1.1.5 |
-| Symmetric | $A^\top = A$ | Gram matrices, covariance, Hessians — everything with a spectral theorem |
-| Orthogonal | $Q^\top Q = I$ | Rotations; the factors of the SVD in 1.1.6 |
+| Identity $I_n$ | $1$ on the diagonal ($i = j$), $0$ everywhere else | $AI = A$ and $IA = A$: multiplying by $I$ changes nothing |
+| Diagonal | $A_{ij} = 0$ whenever $i \neq j$ | Scaling each feature by its own factor; the eigendecomposition in 1.1.5 |
+| Symmetric | $A^\top = A$ | The Gram matrix (section 8.4); covariance matrices (topic 1.3) and matrices of second derivatives (topic 1.2) |
+| Orthogonal | $Q^\top Q = I$ | Rotations; the SVD in 1.1.6 |
 
-Symmetric matrices deserve the emphasis. Nearly every matrix this program actually optimizes over is symmetric, and symmetry is what buys real eigenvalues, orthogonal eigenvectors, and the whole spectral apparatus of 1.1.5.
+For example, $I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, and $\begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$ is diagonal: multiplying a vector by it doubles the first entry and triples the second. $\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$ is symmetric, because transposing it gives the same matrix.
+
+Symmetric matrices get the most attention later in the program. The Gram matrix and the covariance matrix are both symmetric, and 1.1.5 shows that every symmetric matrix can be broken down by the eigendecomposition into real numbers and directions that are perpendicular to each other. Principal component analysis in part 7 depends on exactly that.
 
 ---
 
@@ -470,35 +537,41 @@ $$
 
 Say it as "*capital X is in are, en by dee; row i of X is x i transpose*". The symbol $x^{(i)}$ is read "*x i*" — the parentheses around the index are there precisely so it is not mistaken for a power, since $x^2$ and $x^{(2)}$ mean entirely different things: the square of $x$, and the second example.
 
-$n$ examples down, $d$ features across. Examples are **rows**. This matches NumPy, pandas, and scikit-learn, so the mathematics and the code agree without a transpose sitting between them. A good deal of the literature uses the opposite convention; mixing the two is the most common way to produce a program that runs, returns the wrong shape, and gives no error.
+$n$ examples down, $d$ features across. Examples are **rows**. The three houses of section 3 are a design matrix with $n = 3$ and $d = 4$. NumPy, pandas, and scikit-learn use the same layout, so the mathematics and the code agree without a transpose between them. Some textbooks and papers use the opposite layout, with examples as columns; code written for one layout and run on data in the other can run without any error and return wrong results, as section 11 shows.
 
 ### 8.1 Column and row, and why they swap
 
-This clash of readings is worth pausing on, because by now you have probably built the other picture. A lone example $x^{(i)}$ is a **column** vector in $\mathbb{R}^{d}$ — that is how it was drawn in section 2, and it is what "vectors are columns" means. But when examples are stacked into $X$, each one is laid on its side and becomes a **row**. That is exactly what the transpose in the line above is doing: $\left( x^{(i)} \right)^\top$ is the example, turned from a column into a row so it can be a row of the table.
+This can look like it contradicts section 2. A single example $x^{(i)}$ is a **column** vector in $\mathbb{R}^{d}$ — that is how it was drawn in section 2, and it is what "vectors are columns" means. But when examples are stacked into $X$, each one is laid on its side and becomes a **row**. That is exactly what the transpose in the line above is doing: $\left( x^{(i)} \right)^\top$ is the example, turned from a column into a row so it can be a row of the table.
 
 So inside $X$, **rows are examples and columns are features**, which is the reverse of the standalone picture. Both are correct, and both are needed. The swap between them is the reason $X^\top$ appears as often as it does throughout this program.
 
 ### 8.2 The third requirement, at last
 
-Section 2 left one requirement unstated because a single example could not make it visible. Here it can.
+Section 2 left one requirement unstated because a single example could not show it. With several examples in a table, it can be stated:
 
-A **column** of $X$ is one feature across every example: column 2 holds the bedroom count of house 1, then house 2, then house 3, all the way down $n$ rows. That is only a meaningful thing to read if slot 2 means "bedrooms" for **every single row**.
+**Every example puts the same feature in the same slot.**
 
-Suppose one record put bathrooms in slot 2 instead. Nothing breaks. There is no error — $X$ is still a perfectly good rectangle of numbers, every product below is still defined, every shape still conforms. But column 2 has stopped being a feature. It is now a blend of two unrelated quantities, and every number computed from it, all the way to the model's final predictions, is quietly meaningless.
+A **column** of $X$ is one feature across every example: column 2 holds the bedroom count of house 1, then house 2, then house 3, all the way down $n$ rows. That column only means something if slot 2 holds the bedroom count in **every** row.
 
-That is why the requirement belongs to the collection rather than to any one example, and why it is worth stating carefully: it is invisible to the computer and invisible to the mathematics, and only a person checking the data can catch it.
+Suppose one record put bathrooms in slot 2 instead. Nothing breaks. There is no error — $X$ is still a rectangle of numbers, every product below is still defined, every shape still matches. But column 2 no longer holds one feature. It mixes two unrelated quantities, and every number computed from it, up to the model's final predictions, is wrong without any sign that it is.
+
+That is why the requirement is about the collection rather than about any one example, and why it needs stating: the computer cannot detect a violation and the mathematics cannot either. Only a person checking the data can catch it.
 
 ### 8.3 The intercept
 
-A linear model should be able to represent $h(x) = b + w^\top x$ with an offset $b$. Rather than carry $b$ separately, prepend a constant coordinate $x_0 = 1$ to every example. Then with $\theta = (b, w_1, \ldots)^\top$,
+The price list $\theta$ of section 2.1 prices a house whose features are all zero at \$0. Real prices need a starting amount that does not depend on any feature — a base price $b$. So the model we actually want is $b + w^\top x$, where $w$ is the list of per-feature weights. The constant $b$ is called the **intercept**, or the **bias**.
+
+Rather than carry $b$ separately, add a constant first feature $x_0 = 1$ to every example, and put $b$ first in $\theta$: $\theta = (b, w_1, \ldots, w_d)^\top$. Then the inner product picks up $b$ automatically:
 
 $$
-\theta^\top x = b \cdot 1 + w_1 x_1 + \cdots = b + w^\top x
+\theta^\top x = b \cdot 1 + w_1 x_1 + \cdots + w_d x_d = b + w^\top x
 $$
 
-The affine model becomes linear, at the cost of one column of ones. Every $d$ in this program counts that column. `add_intercept` in the implementation is this one idea.
+On the house, with a base price of \$20,000: $x = [1,\; 1850,\; 3,\; 1974,\; 0.8]$ and $\theta = [20000,\; 100,\; 5000,\; 50,\; -10000]$, so $\theta^\top x = 20{,}000 + 290{,}700 = 310{,}700$.
 
-Part 9 drops the convention: neural network layers keep weights $W$ and biases $b$ apart, because a layer is applied to many different inputs and appending ones to each is wasteful and awkward. The convention is a convenience, not a law.
+A function of the form $b + w^\top x$ — linear plus a constant — is called **affine**. Adding the column of ones turns the affine model into a single inner product, at the cost of one extra column. From here on, $d$ includes that column of ones. `add_intercept` in the implementation adds it.
+
+Part 9 does not use this trick: neural network layers keep the weights $W$ and the biases $b$ separate, because a layer is applied to many different inputs and appending a one to each of them is wasteful.
 
 ### 8.4 Three objects you will meet constantly
 
@@ -512,33 +585,33 @@ X\theta - y \in \mathbb{R}^{n}
 X^\top X \in \mathbb{R}^{d \times d}
 $$
 
-The first is every prediction. The second is every residual. The third, $X^\top X$ — say "*X transpose X*" — is the **Gram matrix** (rhymes with "programme"), and it repays a close look.
+$X\theta$ is the vector of predictions, one per example. $X\theta - y$ is the vector of **residuals**: each entry is one prediction minus the true value, so it says how far off the model is on that example. $X^\top X$ — say "*X transpose X*" — is the **Gram matrix** (rhymes with "programme").
 
-Apply the outer-product reading of section 5 to $X^\top X$. The shared index runs over the $n$ examples, so
+Apply reading 4 of section 5 to $X^\top X$. The columns of $X^\top$ are the examples $x^{(i)}$ and the rows of $X$ are the same examples laid on their side, so the shared index runs over the $n$ examples:
 
 $$
 X^\top X = \sum_{i=1}^{n} x^{(i)} \left( x^{(i)} \right)^\top
 $$
 
-Three things follow, all of which matter later:
+Three things follow, all used later:
 
 - **It is symmetric.** $(X^\top X)^\top = X^\top (X^\top)^\top = X^\top X$, using section 6 twice.
-- **It is $d \times d$, not $n \times n$.** With a million examples and twenty features, it is a $20 \times 20$ matrix. The data size has been summed away, which is what makes the normal equations tractable in part 4.
-- **Its quadratic form is never negative.** For any $\theta$,
+- **It is $d \times d$, not $n \times n$.** With a million examples and twenty features, it is a $20 \times 20$ matrix. The examples have been summed away. The equations part 4 solves to fit a linear model, the **normal equations**, involve only this $d \times d$ matrix, however many examples there are.
+- **Its quadratic form is never negative.** The **quadratic form** of $X^\top X$ is the single number $\theta^\top X^\top X \theta$. For any $\theta$,
 
 $$
 \theta^\top X^\top X \theta = (X\theta)^\top (X\theta) = \sum_{i=1}^{n} \left( \theta^\top x^{(i)} \right)^2 \geq 0
 $$
 
-using $(X\theta)^\top = \theta^\top X^\top$ from section 6. That inequality is why the least squares cost has a minimum rather than a saddle. It is the definition of positive semi-definiteness, developed properly in 1.1.4.
+using $(X\theta)^\top = \theta^\top X^\top$ from section 6. The result is a sum of squares, so it cannot be negative. Part 4 uses this to show that the least squares cost has a lowest point. A matrix whose quadratic form is never negative is called **positive semi-definite**; 1.1.4 develops the idea in full.
 
 ---
 
 ## 9. What it costs
 
-Computing $AB$ for $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$ requires $mkp$ multiply-add operations: one per entry of the $m \times p$ result, times $k$ terms in each sum. Multiplying two $n \times n$ matrices by this definition is $O(n^3)$.
+Computing $AB$ for $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$ takes $mkp$ multiply-add operations: one sum for each of the $m \times p$ entries of the result, with $k$ terms in each sum. For two $n \times n$ matrices that is $n^3$ operations, written $O(n^3)$ and said "*order n cubed*": the work grows in proportion to $n^3$, so doubling $n$ multiplies it by eight.
 
-Associativity says $(AB)C$ and $A(BC)$ are equal. It says nothing about their cost. Take the extremely common case
+Associativity says $(AB)C$ and $A(BC)$ are equal. It says nothing about their cost. Take $X^\top X \theta$, a product that appears whenever a linear model is fitted:
 
 $$
 X^\top X \theta
@@ -546,51 +619,51 @@ X^\top X \theta
 X \in \mathbb{R}^{n \times d},\ \theta \in \mathbb{R}^{d}
 $$
 
-- **Left to right:** form $X^\top X$ at $O(nd^2)$, then apply it to $\theta$ at $O(d^2)$. Total $O(nd^2)$.
+- **Left to right:** form $X^\top X$ at $O(nd^2)$, then multiply it by $\theta$ at $O(d^2)$. Total $O(nd^2)$.
 - **Right to left:** form $X\theta$ at $O(nd)$, then $X^\top(X\theta)$ at $O(nd)$. Total $O(nd)$.
 
-With $n = 10^6$ and $d = 100$, that is $10^{10}$ operations against $10^{8}$ — a hundredfold difference from moving parentheses, with identical output. Iterative methods in part 1.4 and part 4 depend on the second grouping; forming the Gram matrix once and reusing it is right when you will solve repeatedly with the same $X$. Neither is universally correct, which is exactly why you have to know it is a choice.
+With $n = 10^6$ and $d = 100$, that is about $10^{10}$ operations against about $10^{8}$: a hundredfold difference from moving the parentheses, with identical output. Methods that improve $\theta$ one step at a time, such as gradient descent in topic 1.4 and part 4, need this product at every step and use the second grouping. Forming $X^\top X$ once and reusing it is better when you need the product many times with the same $X$ and different $\theta$ and $d$ is small. Which grouping is faster depends on how the product is used, so it is a decision to make deliberately, not one to leave to the order in which the formula happened to be written.
 
 ---
 
 ## 10. Implementation
 
-Five functions, in `vectors_and_matrices.py`. The two products must be built out of elementwise multiplication and summation — no `@`, no `np.dot`, no `np.einsum`. A test reads the source and enforces it, because the exercise is to construct the operation rather than to call it.
+Five functions, in `vectors_and_matrices.py`. The two products must be built out of elementwise multiplication and summation — no `@`, no `np.dot`, no `np.einsum`. A test reads the source and enforces it, because the exercise is to build the operation, not to call one that already exists.
 
-`matmul` is reading 1, made vectorized by broadcasting rather than by looping over entries:
+`matmul` is reading 1. It avoids a Python loop over entries by using **broadcasting**: NumPy's rule that an axis of length 1 is stretched to match the other array's length along that axis.
 
 ```python
 return (A[:, :, None] * B[None, :, :]).sum(axis=1)
 ```
 
-$A$ is viewed as $(m, k, 1)$ and $B$ as $(1, k, p)$; broadcasting stretches both to $(m, k, p)$, the elementwise product holds every term $A_{it}B_{tj}$, and summing over axis 1 collapses the shared index. Note the cost: that intermediate array holds $mkp$ floats. For $1000 \times 1000$ matrices it is eight gigabytes, whereas a real BLAS routine does the same arithmetic in fixed extra memory. Building the operation and using the library version are different activities, and this is why the second one exists.
+$A$ is viewed as shape $(m, k, 1)$ and $B$ as $(1, k, p)$. Broadcasting stretches both to $(m, k, p)$, so the elementwise product holds every term $A_{it}B_{tj}$, and summing over axis 1 adds up over the shared index $t$. The cost is memory: that intermediate array holds $mkp$ numbers. For two $1000 \times 1000$ matrices that is $10^9$ numbers, eight gigabytes. The routine NumPy calls for `@` (from a library called BLAS, Basic Linear Algebra Subprograms) does the same arithmetic using only a small fixed amount of extra memory. That is why you build the product here to understand it, and use `@` everywhere else.
 
-`matmul_outer` is reading 4, accumulating rank-one pieces:
+`matmul_outer` is reading 4, adding up the rank-one pieces one at a time:
 
 ```python
 for t in range(k):
     total += A[:, t, None] * B[None, t, :]
 ```
 
-The loop runs over the shared dimension, not over examples or entries, so each iteration is a full vectorized outer product. The memory is $O(mp)$ rather than $O(mkp)$ — the same trade a streaming algorithm makes when it accumulates over data it cannot hold at once.
+The loop runs over the shared index $t$, not over examples or entries, so each pass computes one whole outer product with NumPy. Only the running total is kept, so the memory used is $O(mp)$ rather than $O(mkp)$. This is the same approach used when data is too large to fit in memory: process one piece at a time and add its contribution to a running total.
 
-The remaining three are the ML shapes: `add_intercept` prepends the ones column of section 8.3, `predict` computes $X\theta$, and `gram` computes $X^\top X$.
+The remaining three functions compute the objects of section 8: `add_intercept` adds the column of ones from section 8.3, `predict` computes $X\theta$, and `gram` computes $X^\top X$.
 
 ---
 
 ## 11. Where this breaks
 
-- **Silent broadcasting.** NumPy will happily compute `A * B` elementwise when you meant `A @ B`, and if the shapes broadcast you get a wrong answer with no error. Shape assertions are not decoration.
-- **`(n,)` is not `(n, 1)`.** A one-dimensional array is neither a row nor a column, and NumPy's rules for it differ from both. `X @ theta` with `theta` of shape `(d,)` returns `(n,)`; with shape `(d, 1)` it returns `(n, 1)`. Mixing them produces `(n, n)` outer products where you expected a vector — often the real cause of a mysterious memory blow-up.
-- **Transposed conventions.** Code written against a $d \times n$ design matrix will run against an $n \times d$ one whenever $n = d$, and only then. Test on non-square data.
-- **Collinear columns.** If one feature is a copy or an exact linear combination of others, $X^\top X$ is singular and cannot be inverted. Nothing above breaks, but the model in part 4 will. The test suite includes this case so you see it now rather than later.
-- **Cost is not symmetry.** $(AB)C$ and $A(BC)$ agree in value and can differ by orders of magnitude in time. The compiler will not fix it for you.
+- **Silent broadcasting.** NumPy computes `A * B` elementwise. If you meant `A @ B` and the shapes happen to broadcast, you get a wrong answer and no error. Checking shapes with `assert` statements catches this.
+- **`(n,)` is not `(n, 1)`.** A one-dimensional array is neither a row nor a column, and NumPy treats it differently from both. `X @ theta` with `theta` of shape `(d,)` returns shape `(n,)`; with `theta` of shape `(d, 1)` it returns `(n, 1)`. Subtracting an `(n,)` array from an `(n, 1)` array broadcasts to an `(n, n)` array instead of a vector — wrong, and for large $n$ large enough to exhaust memory.
+- **Transposed conventions.** Code written for a $d \times n$ design matrix runs without error on an $n \times d$ one only when $n = d$. Test on data that is not square, so the mismatch shows up as an error.
+- **Collinear columns.** If one feature is a copy of another, or an exact linear combination of others, then $X^\top X$ has no inverse — it is **singular**, the matrix version of dividing by zero. Inverses are defined later in this topic. Nothing in this subtopic fails, but fitting the model in part 4 needs that inverse. The test suite includes this case so you see it now.
+- **Same value, different cost.** $(AB)C$ and $A(BC)$ give the same result and can differ in running time by orders of magnitude (section 9). NumPy evaluates a chain of `@` in the order written and will not regroup it for you.
 
 ---
 
 ## 12. Check yourself
 
-Answer without looking back. If any of these needs the text, the section it comes from has not landed yet.
+Answer without looking back. If one needs the text, reread the section it comes from.
 
 1. State the two readings of $Ax$, and say which one answers "what predictions can this model produce?"
 2. Why does $(AB)^\top = B^\top A^\top$ reverse the order? Give the shape argument, not the entry-wise proof.
@@ -604,4 +677,4 @@ Answer without looking back. If any of these needs the text, the section it come
 
 ## 13. What comes next
 
-**1.1.2 Matrix operations and norms** puts a size on these objects: vector and matrix norms, the geometry of the inner product, and the Cauchy–Schwarz inequality. Once vectors have lengths, "the closest reachable prediction" of section 4.2 becomes a well-posed question — and 1.1.3 answers it with projection.
+**1.1.2 Matrix operations and norms** defines the length of a vector, called its **norm**, and the size of a matrix. It explains what the inner product says about the angle between two vectors, and proves the **Cauchy–Schwarz inequality**, which bounds an inner product by the lengths of the two vectors. With lengths defined, "the producible prediction closest to $y$" from section 4.2 has a precise meaning, and 1.1.3 shows how to find it, by projection.
