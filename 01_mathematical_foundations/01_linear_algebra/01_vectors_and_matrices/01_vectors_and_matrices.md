@@ -90,8 +90,8 @@ Start with $\mathbb{R}$, said "*are*": the set of all real numbers, such as 3, $
 
 Some members of these sets, for small $d$:
 
-- $\mathbb{R}^{2}$ holds pairs: $(3,\; -0.5)$, $(0,\; 0)$, $(1974,\; \pi)$.
-- $\mathbb{R}^{3}$ holds triples: $(1,\; 2,\; 3)$, $(-1,\; 0,\; 0.8)$.
+- $\mathbb{R}^{2}$ holds pairs: $(3, -0.5)$, $(0, 0)$, $(1974, \pi)$.
+- $\mathbb{R}^{3}$ holds triples: $(1, 2, 3)$, $(-1, 0, 0.8)$.
 - $\mathbb{R}^{4}$ holds lists of four numbers, such as the house described below.
 
 The superscript works like an exponent, applied to sets instead of numbers. Just as $a^{3} = a \times a \times a$ for any number $a$, we have $\mathbb{R}^{3} = \mathbb{R} \times \mathbb{R} \times \mathbb{R}$: choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.

@@ -116,6 +116,7 @@ Files must render in **GitHub** (MathJax), **MarkText** (KaTeX), and the **Claud
 | `\label`, `\ref` | number equations in prose | Unsupported in both |
 | `$3$`, `$0.5$`, `$2z$` — inline math holding only a number, or a number followed by letters | plain text for a bare number (`as 1 or 0`); `$2{}z$` for a number times a variable | The Claude app preview reads these as dollar amounts and shows the dollar signs. Anything else after the number keeps it math: `$1 \times d$`, `$10^{10}$`, `$0^2 = 0$` all render |
 | `${}...$` — inline math starting with a brace | start with the symbol itself | The Claude app preview does not render it |
+| `$(3,\; -0.5)$`, `$(3,\ -0.5)$` — a parenthesized list of numbers with a spacing command | `$(3, -0.5)$` | The Claude app preview shows the dollar signs. The same list in square brackets, `$[3,\; -0.5]$`, renders, and so does one with a letter in it, `$(1974,\; \pi)$` |
 
 ### Verified working in both
 
