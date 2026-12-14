@@ -102,11 +102,17 @@ $$
 
 To pick a member of $\mathbb{R}^{3}$, choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.
 
-A **vector** in $\mathbb{R}^{d}$ is one of these lists: an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*". The symbol $\in$, said "is in", means $x$ is one **element** of the set $\mathbb{R}^{d}$, a single list among all the possible ones. Three different things are in play here, at three different levels:
+A **vector** in $\mathbb{R}^{d}$ is one of these lists: an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*". The symbol $\in$, said "is in", means $x$ is one of the things the set $\mathbb{R}^{d}$ contains: one list among all the possible lists of $d$ numbers.
 
-- each entry of $x$ is a single number, an element of $\mathbb{R}$;
-- $x$ as a whole is an element of $\mathbb{R}^{d}$;
-- $d$ is neither of these. It is the length of $x$.
+The standard word for one of the things a set contains is an **element** of the set. In everyday use "element" suggests a single, indivisible piece, but in mathematics it means only "a member of this set", and what the members are depends on the set. $\mathbb{R}$ is a set of numbers, so its elements are numbers. $\mathbb{R}^{d}$ is a set of lists, so its elements are lists.
+
+Take the pair $(3, -0.5)$ from above, where $d = 2$:
+
+- $\mathbb{R}$ contains every real number, and the entry 3 is one of them: $3 \in \mathbb{R}$.
+- $\mathbb{R}^{2}$ contains every list of two real numbers, and the whole pair is one of them: $(3, -0.5) \in \mathbb{R}^{2}$.
+- $d = 2$ is not a member of either set. It is the length of the list.
+
+So saying $x \in \mathbb{R}^{d}$ is the same as saying “$x$ is a list of $d$ entries, each of them in $\mathbb{R}$”. That is how $\mathbb{R}^{d}$ was defined.
 
 The statement $x \in \mathbb{R}^{d}$ announces the type of $x$ the way a signature announces the type of a function argument. Throughout this program a vector is a **column**:
 

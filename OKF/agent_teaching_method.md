@@ -102,3 +102,11 @@ Weighting shifts across the program: **derivation-heavy** through the mathematic
 
 - The agent generates content for a topic or subtopic **only when explicitly requested**. It does not run ahead of the reader.
 - The agent does not skip a required file. Exercises without solutions, a stub without a solution, or an implementation without tests, is an incomplete subtopic.
+- **A first-reader check runs before a subtopic is shown to the reader.** The author cannot do it alone: every failure caught so far read correctly to someone who already knew the subject. The check is run by a separate agent that is given only the subtopics before this one and told to flag every place where it had to assume something. For every new term, symbol and definition it answers:
+  1. Was the meaning given in plain words before the name?
+  2. Could the term's everyday meaning mislead?
+  3. Is the example one already on the page, worked with actual numbers?
+  4. Where several kinds of object are in play, is the kind of each stated?
+  5. Is anything used before it is defined or glossed?
+
+  Fix what it flags, then run `python tools/check_math.py`. The reader's own review remains the final check; this one exists so that it catches less.

@@ -227,6 +227,30 @@ After — each sentence names a thing, gives a concrete case, or says what comes
 
 > A dataset is a table of numbers: one row per example (a house), one column per measured feature (its size, its age). A model's parameters are a list of numbers too, and a prediction is made by combining each row of the table with that list. Linear algebra is the mathematics of these tables and lists — called matrices and vectors — and of the rules for combining them.
 
+**Worked example: introducing a term.** Before — every statement is true, and a reader who already knows the subject sees nothing wrong:
+
+> The symbol $\in$, said "is in", means $x$ is one element of the set $\mathbb{R}^{d}$, a single list among all the possible ones. Three different things are in play here, at three different levels:
+>
+> - each entry of $x$ is a single number, an element of $\mathbb{R}$;
+> - $x$ as a whole is an element of $\mathbb{R}^{d}$;
+> - $d$ is neither of these. It is the length of $x$.
+
+A first reader stopped here: if "element" is a single number, how can a whole list be one? The term arrived before its meaning, its everyday sense ("one indivisible piece") pointed the wrong way, and the example was the abstract $x$.
+
+After — meaning first, then the name, then the clash, then a pair already on the page, then the link back to the definition:
+
+> The symbol $\in$, said "is in", means $x$ is one of the things the set $\mathbb{R}^{d}$ contains: one list among all the possible lists of $d$ numbers.
+>
+> The standard word for one of the things a set contains is an **element** of the set. In everyday use "element" suggests a single, indivisible piece, but in mathematics it means only "a member of this set", and what the members are depends on the set. $\mathbb{R}$ is a set of numbers, so its elements are numbers. $\mathbb{R}^{d}$ is a set of lists, so its elements are lists.
+>
+> Take the pair $(3, -0.5)$ from above, where $d = 2$:
+>
+> - $\mathbb{R}$ contains every real number, and the entry 3 is one of them: $3 \in \mathbb{R}$.
+> - $\mathbb{R}^{2}$ contains every list of two real numbers, and the whole pair is one of them: $(3, -0.5) \in \mathbb{R}^{2}$.
+> - $d = 2$ is not a member of either set. It is the length of the list.
+>
+> So saying $x \in \mathbb{R}^{d}$ is the same as saying “$x$ is a list of $d$ entries, each of them in $\mathbb{R}$”. That is how $\mathbb{R}^{d}$ was defined.
+
 The rules below are specific cases of this principle, each learned from a passage that failed it. When a new passage fails in a way no rule covers, the principle still applies.
 
 ### The rules
@@ -242,4 +266,7 @@ The rules below are specific cases of this principle, each learned from a passag
 - **A back-reference names what it refers to whenever more than one thing is in view.** "The same object", "this", "it", "the result" read unambiguously to the author, who knows what was meant, and ambiguously to a reader looking at a display that holds both $x$ and $\mathbb{R}^{d}$. Refer back by symbol or by name — “that column, $x$” — not by a generic noun or pronoun. Check especially when the intended referent is *not* the nearest candidate: a reader attaches "the term" to the last noun before it, so "… is called a vector space. $\mathbb{R}^{d}$ is the only one we need, so the term is …" reads as being about $\mathbb{R}^{d}$.
 - Derivations show intermediate steps. A step justified by a non-obvious identity names the identity. **"Follows immediately", "clearly", "it is easy to see" and "by splitting the sum" are not derivations** — they are a promise that a derivation exists. Write it out, one step per line, with each line's reason beside it. If it truly is short, writing it costs three lines; if it is not, the phrase was hiding something.
 - **Anything with a standard name is given its name.** Operations, objects, matrices, theorems, inequalities, and the notational patterns themselves. A reader who knows something only by its formula cannot look it up, cannot search for it, and cannot ask another person about it. Name it where it is defined, even when the name contributes nothing to the mathematics — especially then, because that is exactly when it is easiest to leave out.
+- **Say what a term means in plain words before giving the term.** “$x$ is one of the things the set contains” comes first; “the standard word for that is *element*” comes second. A term given first makes the reader work out its meaning from what follows, and a term the reader cannot yet unpack is noise.
+- **When a term's everyday meaning would mislead, say so where the term is introduced.** "Element" suggests one indivisible piece; "normal" suggests ordinary, not perpendicular; "bias" suggests prejudice; "kernel" means different things in linear algebra and in SVMs. State the everyday sense, say it does not apply, and give the technical meaning in plain words. The author no longer hears the everyday sense, which is exactly why it has to be checked for.
+- **When several kinds of object are in play, state the kind of each.** A number, a list of numbers, a set of lists, a count: when a sentence involves more than one, say for each which kind it is and which set it belongs to — "the entry 3 is a number, in $\mathbb{R}$; the whole pair is a list, in $\mathbb{R}^{2}$; $d$ is a length, in neither". Confusion between levels does not announce itself; it shows up later as a question that seems to come from nowhere.
 - British/American spelling is not policed; be consistent within a file.
