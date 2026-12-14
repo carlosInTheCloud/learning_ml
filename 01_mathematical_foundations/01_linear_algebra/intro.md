@@ -18,7 +18,7 @@ By the end of this topic you should be able to do the following. Several terms h
 - Move fluently between the readings of a matrix product — inner products, columns, rows, and sums of outer products — and choose the one that makes a given argument short.
 - Decide which of two algebraically equal groupings of a computation to actually perform, and justify it by operation count.
 - Derive the eigendecomposition and the SVD, and state precisely what each requires of its input.
-- Recognise, in code, the shape and conditioning failures that produce silently wrong answers rather than errors.
+- Recognize, in code, the shape and conditioning failures that produce silently wrong answers rather than errors.
 
 ## Prerequisites
 

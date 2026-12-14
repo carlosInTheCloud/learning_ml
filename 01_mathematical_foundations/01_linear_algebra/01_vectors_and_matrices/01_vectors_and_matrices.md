@@ -47,7 +47,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $\mathbb{R}^{d}$ | "are dee" | the space of lists of $d$ real numbers — $d$ is the length of each list, not a set |
 | $x \in \mathbb{R}^{d}$ | "x is in are dee" | $x$ is a list of $d$ real numbers |
 | $x, z \in \mathbb{R}^{d}$ | "x and z are both in are dee" | shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$ |
-| $x_j$ | "x jay" | feature $j$ of a generic example |
+| $x_j$ | "x jay" | the value of feature $j$ for a generic example |
 | $c$ | "see" | a scalar — a single number, as opposed to a vector |
 | $\left(x + z\right)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
 | $c_1 v_1 + \cdots + c_k v_k$ | "c one v one plus … plus c kay v kay" | a linear combination of $k$ vectors $v_1, \ldots, v_k$ with coefficients $c_1, \ldots, c_k$ |
@@ -125,19 +125,26 @@ Here $\mathbb{R}^{d}$ is the whole space — every possible list of $d$ numbers 
 That single column, $x$, can be read in two ways, and you need both:
 
 - **As a point.** $x$ is a location in $d$-dimensional space. This reading makes distance, angle, and projection meaningful — the content of 1.1.2 and 1.1.3.
-- **As data.** $x$ is one example — one house, one email, one patient — and $x_j$, say "*x jay*", is one **feature** of it: a single number recorded about that example. How many features there are is $d$.
+- **As data.** $x$ is one example — one house, one email, one patient — described by $d$ numbers. Each number answers one question about the example, such as *how many bedrooms does this house have?*
 
-A feature is always a feature *of* something: “number of bedrooms” means nothing until you know it describes a house. So the table below shows three kinds of example — a house, an email and a patient — each with its four features:
+A property of an example that can be measured as a number — floor area, number of bedrooms, year built — is called a **feature**. A feature has two parts:
 
-| One example, $x$ | Its features, $x_1, x_2, x_3, x_4$ |
+- a **name**, which is the same for every example: “number of bedrooms”;
+- a **value**, the number it takes for one particular example: 3 for this house, 2 for another.
+
+$x_j$, say "*x jay*", is the value of feature $j$ for the example $x$, and $d$ is the number of features. In everyday use "feature" means a notable characteristic, like a house's fireplace; here it means any measured property, however ordinary. Machine learning texts also use the word loosely for both parts — "the bedroom feature" is the name, "this house's features" are its values — so check which is meant.
+
+The features depend on what kind of example is being described. The table below names four features for each of three kinds of example; each row lists names only, and a particular house, email or patient would have one value for each:
+
+| Kind of example | Its four features (names) |
 |---|---|
 | a house | floor area in square feet · number of bedrooms · year built · miles to the nearest school |
 | an email | number of words · number of links · how many times the word "free" appears · whether the sender is already in your contacts, as 1 or 0 |
 | a patient | age in years · resting heart rate · systolic blood pressure · whether a particular gene variant is present, as 1 or 0 |
 
-Each row is one example type; each cell to its right is $d = 4$ numbers describing it. Notice that the features are not all the same kind of thing — some are continuous quantities, some are counts, and some are yes-or-no facts written as 1 and 0. All three are features, because all three are numbers.
+So any one example of each kind is described by $d = 4$ values. Notice that the features are not all the same kind of property — some are continuous quantities, some are counts, and some are yes-or-no facts written as 1 and 0. All of them are features, because each one takes a number as its value.
 
-Take the house. It *is* the vector
+Take one house. Its four feature values, in the order of the table, form the vector
 
 $$
 x = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} \in \mathbb{R}^{4}
@@ -145,13 +152,15 @@ $$
 
 so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. The same house, written as one object.
 
-Two things are already visible from this single vector. A feature is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number 3 says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
+This one vector already shows two requirements that data must meet before it can be written as a vector. Each feature value is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number 3 says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
 
-There is a third requirement, and it is easy to overlook — but it is a statement about a *collection* of examples rather than about any one of them, and so far you have seen exactly one. It waits for **section 8**, where the examples get stacked into a table and the requirement has something to constrain.
+> **Deferred to part 3.** Deciding *which* features to record, and turning raw records into numbers that satisfy these requirements, is a subject in its own right — missing values, categories that are words rather than numbers, quantities on wildly different scales. All of it is treated properly in **part 3, Data Processing and Feature Engineering**. For the whole of part 1 you may assume the features are already chosen and already numeric.
 
-> **Deferred to part 3.** Deciding *which* features to record, and turning raw records into numbers that satisfy those requirements, is a subject in its own right — missing values, categories that are words rather than numbers, quantities on wildly different scales. All of it is treated properly in **part 3, Data Processing and Feature Engineering**. For the whole of part 1 you may assume the features are already chosen and already numeric.
+So far there has been one vector: one house. Most of linear algebra works with several vectors at once — changing a house, comparing two houses, pricing a house with a list of weights. Two things follow as soon as there is more than one.
 
-Two operations are defined on vectors, and they are the only two. Both have standard names, and it is worth using them.
+First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and section 8.2 states it precisely once the houses are stacked into a table.
+
+Second, vectors can be combined, and linear algebra defines exactly two ways to do it. Both have standard names, and it is worth using them.
 
 **Vector addition**, written $x + z$ — add the two vectors entry by entry:
 
@@ -185,9 +194,9 @@ $$
 
 Every entry is doubled — 500 square feet, two bedrooms — and the zeros stay zero, because twice nothing is still nothing.
 
-Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behaviour is described in every error message and manual page you will read.
+Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behavior is described in every error message and manual page you will read.
 
-One piece of notation, since it recurs: read $\left(x + z\right)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesised expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $\left(Ax\right)_i$ in section 4.
+One piece of notation, since it recurs: read $\left(x + z\right)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesized expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $\left(Ax\right)_i$ in section 4.
 
 These two operations obey a handful of rules you would expect of them. Addition **commutes** — order does not matter, $x + z = z + x$. Scalar multiplication **distributes** over addition — $c(x + z) = cx + cz$. And so on. Check the first on the house:
 
@@ -197,7 +206,7 @@ $$
 
 That is the same vector as $x + z$ above.
 
-The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognised* rather than memorised: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
+The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognized* rather than memorized: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
 Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**:
 
@@ -239,7 +248,7 @@ Now look at the third and fourth entries of every $c\,z$ in the table. Each one 
 
 | Step | Do | Get | Term |
 |---|---|---|---|
-| 1 | Write the house as numbers | $x = [1850,\; 3,\; 1974,\; 0.8] \in \mathbb{R}^{4}$ | **vector**; each entry $x_j$ is a **feature** |
+| 1 | Write the house as numbers | $x = [1850,\; 3,\; 1974,\; 0.8] \in \mathbb{R}^{4}$ | **vector**; each entry $x_j$ is the value of one **feature** |
 | 2 | Write the extension the same way | $z = [250,\; 1,\; 0,\; 0]$ | a vector that is a *change*, not a house |
 | 3 | Add them, slot by slot | $x + z = [2100,\; 4,\; 1974,\; 0.8]$ | **vector addition**, **componentwise** |
 | 4 | Add them the other way round | $z + x$ — the same vector | addition **commutes**, one of the **vector space axioms** |
@@ -361,7 +370,7 @@ Three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, colu
 
 A matrix is used in two ways in this program. Mixing the two up is a common cause of bugs in which shapes come out transposed.
 
-- **As data.** A table, as above. Row $i$ is the $i$-th example; column $j$ holds feature $j$ for every example. The design matrix of section 8 is used this way.
+- **As data.** A table, as above. Row $i$ is the $i$-th example; column $j$ holds the value of feature $j$ for every example. The design matrix of section 8 is used this way.
 - **As a function on vectors.** Multiplying $A$ by a vector $x$ with $n$ entries gives a new vector $Ax{}$ with $m$ entries; section 4 defines how. So $A$ can be treated as a function that takes a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$. A function of this kind is called a **linear map**, because it satisfies
 
 $$
@@ -668,7 +677,7 @@ X\theta - y \in \mathbb{R}^{n}
 X^\top X \in \mathbb{R}^{d \times d}
 $$
 
-$X\theta$ is the vector of predictions, one per example. $X\theta - y$ is the vector of **residuals**: each entry is one prediction minus the true value, so it says how far off the model is on that example. $X^\top X$ — say "*X transpose X*" — is the **Gram matrix** (rhymes with "programme").
+$X\theta$ is the vector of predictions, one per example. $X\theta - y$ is the vector of **residuals**: each entry is one prediction minus the true value, so it says how far off the model is on that example. $X^\top X$ — say "*X transpose X*" — is the **Gram matrix** (rhymes with "program").
 
 Apply reading 4 of section 5 to $X^\top X$. The columns of $X^\top$ are the examples $x^{(i)}$ and the rows of $X$ are the same examples laid on their side, so the shared index runs over the $n$ examples:
 
