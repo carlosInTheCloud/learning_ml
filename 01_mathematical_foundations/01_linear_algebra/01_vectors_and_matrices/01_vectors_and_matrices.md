@@ -168,6 +168,8 @@ $$
 (x + z)_j = x_j + z_j
 $$
 
+Read the left side as "*entry jay of x plus z*": the subscript $j$ picks one entry of the vector $x + z$. The line says that entry $j$ of the sum is entry $j$ of $x$ plus entry $j$ of $z$.
+
 Take the house from above and suppose it gets an extension: 250 more square feet, containing one new bedroom. That change is itself a vector $z$, laid out in the same four slots as the house, with 0 wherever nothing changes:
 
 $$
@@ -196,9 +198,20 @@ Every entry is doubled — 500 square feet, two bedrooms — and the zeros stay 
 
 Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behavior is described in every error message and manual page you will read.
 
-One piece of notation, since it recurs: read $\left(x + z\right)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesized expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $\left(Ax\right)_i$ in section 4.
+These two operations obey eight rules, all of which you would expect from ordinary arithmetic. Here $x$, $z$ and $w$ are any three vectors of the same length, $a$, $b$ and $c$ are any scalars, and $0{}$ is the vector whose entries are all zero:
 
-These two operations obey a handful of rules you would expect of them. Addition **commutes** — order does not matter, $x + z = z + x$. Scalar multiplication **distributes** over addition — $c(x + z) = cx + cz$. And so on. Check the first on the house:
+| Rule | In symbols | In words |
+|---|---|---|
+| Addition **commutes** | $x + z = z + x$ | the order of adding does not matter |
+| Addition is **associative** | $\left(x + z\right) + w = x + (z + w)$ | the grouping of adding does not matter |
+| A **zero vector** exists | $x + 0 = x$ | adding the all-zeros vector changes nothing |
+| Every vector has a **negative** | $x + (-x) = 0$ | flipping every sign and adding gives the zero vector |
+| Scaling twice is scaling once | $a(bx) = (ab)x$ | scale by $b$ and then by $a$, or by $ab{}$ at once |
+| Scaling by 1 changes nothing | $1x = x$ | the vector stays as it is |
+| Scaling **distributes** over vector addition | $c(x + z) = cx + cz$ | scale the sum, or add the scaled vectors |
+| Scaling **distributes** over number addition | $\left(a + b\right)x = ax + bx$ | scale by a sum, or add the two scalings |
+
+Check the first rule on the house:
 
 $$
 z + x = [250 + 1850,\; 1 + 3,\; 0 + 1974,\; 0 + 0.8] = [2100,\; 4,\; 1974,\; 0.8]
@@ -206,7 +219,7 @@ $$
 
 That is the same vector as $x + z$ above.
 
-The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognized* rather than memorized: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
+These eight rules are called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognized* rather than memorized: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
 Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**:
 
@@ -390,6 +403,8 @@ For $A \in \mathbb{R}^{m \times n}$ and $x \in \mathbb{R}^{n}$, the product $Ax 
 $$
 (Ax)_i = \sum_{j=1}^{n} A_{ij} x_j
 $$
+
+Read the left side as "*entry i of A x*". It is the same notation as $\left(x + z\right)_j$ in section 2: a subscript on an expression in parentheses picks one entry of the vector that expression produces.
 
 The terms of this sum can be grouped in two ways: by the rows of $A$ or by its columns. Each grouping answers a different question about $Ax{}$, so both are worth knowing.
 
