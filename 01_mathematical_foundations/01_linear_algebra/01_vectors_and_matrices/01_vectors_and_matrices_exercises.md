@@ -11,7 +11,7 @@ Problems marked $\star$ are harder than the rest. They are not optional, but the
 ## A. Derivations and proofs
 
 **1. Associativity.**
-Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \mathbb{R}^{p \times q}$. Prove that $(AB)C = A(BC)$ by expanding entry $(i, j)$ of each side into a double sum and justifying the exchange of summation order. State the shape of the result.
+Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \mathbb{R}^{p \times q}$. Prove that $\left(AB\right)C = A(BC)$ by expanding entry $(i, j)$ of each side into a double sum and justifying the exchange of summation order. State the shape of the result.
 
 **2. Transposes of products, and of $B^\top S B$.**
 
@@ -49,7 +49,7 @@ Let $u \in \mathbb{R}^{m}$ and $v \in \mathbb{R}^{p}$ be nonzero, and let $M = u
 
 &nbsp;&nbsp;(a) What is the shape of $M$? Give the entry $M_{ij}$.
 &nbsp;&nbsp;(b) Prove that every column of $M$ is a scalar multiple of $u$, and identify the scalar.
-&nbsp;&nbsp;(c) Prove that $M x$ is a scalar multiple of $u$ for every $x \in \mathbb{R}^{p}$, and identify the scalar.
+&nbsp;&nbsp;(c) Prove that $M x{}$ is a scalar multiple of $u$ for every $x \in \mathbb{R}^{p}$, and identify the scalar.
 &nbsp;&nbsp;(d) In one sentence, explain why reading 4 of section 5 is therefore called "a sum of rank-one pieces."
 
 **7. What the intercept column does.**
@@ -62,7 +62,7 @@ Let $\tilde{X} \in \mathbb{R}^{n \times (d-1)}$ — say "*X tilde*" — hold the
 
 **8. Non-negativity of the quadratic form.**
 
-&nbsp;&nbsp;(a) Prove $\theta^\top X^\top X \theta = \sum_{i=1}^{n} \left( \theta^\top x^{(i)} \right)^2$ for every $\theta \in \mathbb{R}^{d}$, naming each identity you use.
+&nbsp;&nbsp;(a) Prove that $\theta^\top X^\top X \theta$ equals $\sum_{i=1}^{n} \left( \theta^\top x^{(i)} \right)^2$ for every $\theta \in \mathbb{R}^{d}$, naming each identity you use.
 &nbsp;&nbsp;(b) Deduce that $\theta^\top X^\top X \theta \geq 0$ always.
 &nbsp;&nbsp;(c) Prove that $\theta^\top X^\top X \theta = 0$ if and only if $X\theta = 0$.
 &nbsp;&nbsp;(d) $\star$ Give a nonzero $\theta$ and a matrix $X$ with $n > d$ for which $X\theta = 0$. What is true of the columns of your $X$?
@@ -112,4 +112,4 @@ Your `matmul` materializes an intermediate array of shape $(m, k, p)$.
 
 &nbsp;&nbsp;(a) For $m = k = p = 1000$ and `float64`, how many bytes is that intermediate?
 &nbsp;&nbsp;(b) A production BLAS routine computes the same product in fixed extra memory. Explain what it does differently.
-&nbsp;&nbsp;(c) `matmul_outer` uses $O(mp)$ extra memory rather than $O(mkp)$. What did it give up to get that?
+&nbsp;&nbsp;(c) `matmul_outer` uses $O(mp){}$ extra memory rather than $O(mkp){}$. What did it give up to get that?

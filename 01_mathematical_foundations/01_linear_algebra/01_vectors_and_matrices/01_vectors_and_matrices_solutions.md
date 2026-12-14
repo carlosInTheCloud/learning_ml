@@ -8,7 +8,7 @@ Solutions to [the exercises](01_vectors_and_matrices_exercises.md), in the same 
 
 ### 1. Associativity
 
-Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \mathbb{R}^{p \times q}$. Both $(AB)C$ and $A(BC)$ are $m \times q$: the first is $(m \times p)(p \times q)$, the second is $(m \times k)(k \times q)$.
+Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \mathbb{R}^{p \times q}$. Both $\left(AB\right)C$ and $A(BC){}$ are $m \times q$: the first is $(m \times p)(p \times q)$, the second is $(m \times k)(k \times q)$.
 
 Fix $i \in \lbrace 1, \ldots, m \rbrace$ and $j \in \lbrace 1, \ldots, q \rbrace$. Expanding the left side,
 
@@ -32,7 +32,7 @@ $$
 \end{aligned}
 $$
 
-The two final expressions are sums of the same finite collection of terms $A_{it} B_{ts} C_{sj}$, indexed over the same rectangle $\lbrace 1, \ldots, k \rbrace \times \lbrace 1, \ldots, p \rbrace$, in different orders. Finite sums of real numbers may be reordered freely — associativity and commutativity of addition in $\mathbb{R}$ — so the two agree. Since $i$ and $j$ were arbitrary, $(AB)C = A(BC)$. $\blacksquare$
+The two final expressions are sums of the same finite collection of terms $A_{it} B_{ts} C_{sj}$, indexed over the same pairs $(t, s)$, with $t \in \lbrace 1, \ldots, k \rbrace$ and $s \in \lbrace 1, \ldots, p \rbrace$, in different orders. Finite sums of real numbers may be reordered freely — associativity and commutativity of addition in $\mathbb{R}$ — so the two agree. Since $i$ and $j$ were arbitrary, $\left(AB\right)C = A(BC)$. $\blacksquare$
 
 The finiteness matters. For infinite sums, exchanging the order requires absolute convergence, and the exchange can genuinely fail without it.
 
@@ -119,7 +119,7 @@ AB = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
 BA = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}
 $$
 
-These differ in every diagonal entry. In fact, no entry is nonzero in both: $AB$ has its 1 in the top-left corner and $BA$ in the bottom-right.
+These differ in every diagonal entry. In fact, no entry is nonzero in both: $AB{}$ has its 1 in the top-left corner and $BA{}$ in the bottom-right.
 
 **(b)** Let $D$ and $E$ be diagonal, so $D_{it} = 0$ unless $t = i$. Then
 
@@ -127,7 +127,7 @@ $$
 (DE)_{ij} = \sum_{t} D_{it} E_{tj} = D_{ii} E_{ij}
 $$
 
-since only $t = i$ contributes. As $E$ is diagonal, $E_{ij} = 0$ unless $i = j$, so $DE$ is diagonal with $(DE)_{ii} = D_{ii} E_{ii}$. Running the identical argument for $ED$ gives $(ED)_{ii} = E_{ii} D_{ii}$. Real multiplication commutes, so the two agree entry by entry. $\blacksquare$
+since only $t = i$ contributes. As $E$ is diagonal, $E_{ij} = 0$ unless $i = j$, so $DE{}$ is diagonal with $\left(DE\right)_{ii} = D_{ii} E_{ii}$. Running the identical argument for $ED{}$ gives $\left(ED\right)_{ii} = E_{ii} D_{ii}$. Real multiplication commutes, so the two agree entry by entry. $\blacksquare$
 
 **(c)** $\star$ Let $E^{(rs)}$ denote the matrix with a 1 in position $(r, s)$ and zeros elsewhere, so $E^{(rs)}_{tu} = \mathbf{1}[t = r]\,\mathbf{1}[u = s]$. Here $\mathbf{1}[t = r]$, the **indicator**, is 1 when $t = r$ and 0 otherwise. Compute both products:
 
@@ -145,7 +145,7 @@ By hypothesis these are equal for all $i, j, r, s$. Two choices finish it.
 
 *Diagonal entries are all equal.* Take $i = r$ and $j = s$. The left side is $A_{rr}$ and the right side is $A_{ss}$, so $A_{rr} = A_{ss}$ for every $r$ and $s$.
 
-So $A$ is diagonal with a single repeated value $c$, that is, $A = cI$. Conversely, $(cI)M = cM = M(cI)$ for every $M$, so $cI$ does commute with every matrix. $\blacksquare$
+So $A$ is diagonal with a single repeated value $c$, that is, $A = cI$. Conversely, $\left(cI\right)M = cM = M(cI)$ for every $M$, so $cI{}$ does commute with every matrix. $\blacksquare$
 
 ### 6. Rank-one structure
 
@@ -159,9 +159,9 @@ $$
 Mx = (u v^\top) x = u (v^\top x) = (v^\top x)\, u
 $$
 
-The middle step is legitimate because $v^\top x$ is $1 \times 1$, a scalar, and scalars commute with everything. So $Mx$ is always a multiple of $u$, with coefficient $v^\top x$. $\blacksquare$
+The middle step is legitimate because $v^\top x$ is $1 \times 1$, a scalar, and scalars commute with everything. So $Mx{}$ is always a multiple of $u$, with coefficient $v^\top x$. $\blacksquare$
 
-**(d)** By (c), every output $Mx$ is a multiple of $u$: whatever $x$ is, $Mx$ lies in $\mathrm{span}\lbrace u \rbrace$, the single line of vectors $c\,u$. A matrix whose outputs all lie along one line like this is what **rank one** means. Each term $A_{:,t} B_{t,:}$ of reading 4 is a column times a row, so it is a matrix of exactly this kind, and reading 4 writes the product as a sum of $k$ of them.
+**(d)** By (c), every output $Mx{}$ is a multiple of $u$: whatever $x$ is, $Mx{}$ lies in $\mathrm{span}\lbrace u \rbrace$, the single line of vectors $c\,u$. A matrix whose outputs all lie along one line like this is what **rank one** means. Each term $A_{:,t} B_{t,:}$ of reading 4 is a column times a row, so it is a matrix of exactly this kind, and reading 4 writes the product as a sum of $k$ of them.
 
 ### 7. What the intercept column does
 
@@ -175,7 +175,11 @@ $$
 
 The affine model in $\tilde{x}$ is a linear model in $x$. $\blacksquare$
 
-**(b)** $(X^\top X)_{11} = \sum_{i=1}^{n} X_{i1} X_{i1} = \sum_{i=1}^{n} 1 = n$.
+**(b)**
+
+$$
+(X^\top X)_{11} = \sum_{i=1}^{n} X_{i1} X_{i1} = \sum_{i=1}^{n} 1 = n
+$$
 
 **(c)** For $j > 1$,
 
@@ -256,7 +260,7 @@ return total
 
 `A[:, t, None]` is $(m, 1)$ and `B[None, t, :]` is $(1, p)$; broadcasting their product gives the $(m, p)$ outer product $A_{:,t} B_{t,:}$. Accumulating over $t$ gives $\sum_t A_{:,t} B_{t,:}$, which is reading 4.
 
-The loop is over the shared dimension only. Each iteration does a fully vectorized outer product over all $mp$ entries, so the Python-level overhead is $k$ iterations rather than $mkp$.
+The loop is over the shared dimension only. Each iteration does a fully vectorized outer product over all $mp{}$ entries, so the Python-level overhead is $k$ iterations rather than $mkp{}$.
 
 ### 11. `add_intercept`, `predict`, `gram`
 
@@ -272,7 +276,7 @@ def gram(X):
     return X.T @ X
 ```
 
-Three points worth noticing. `predict` returns shape $(n,)$, not $(n, 1)$ — a one-dimensional array, matching the convention that a vector of predictions is a vector. `gram` uses `X.T`, which in NumPy is a **view** — a second way of reading the same memory — rather than a copy, so no data is moved. And `add_intercept` on an $(n, 0)$ array correctly yields the $(n, 1)$ all-ones matrix, the model with no features but an intercept, which is the constant predictor — the baseline every model in part 2 is measured against.
+Three points worth noticing. `predict` returns shape `(n,)`, not `(n, 1)` — a one-dimensional array, matching the convention that a vector of predictions is a vector. `gram` uses `X.T`, which in NumPy is a **view** — a second way of reading the same memory — rather than a copy, so no data is moved. And `add_intercept` on an $(n, 0)$ array correctly yields the $(n, 1)$ all-ones matrix, the model with no features but an intercept, which is the constant predictor — the baseline every model in part 2 is measured against.
 
 ### 12. Cost of the grouping
 
@@ -303,7 +307,7 @@ The two results agree to floating-point tolerance — they are the same quantity
 
 **Measured ratio.** You will typically observe something smaller — often 20× to 60×. The measurement is not wrong and neither is the analysis; they count different things.
 
-The reason is **arithmetic intensity**: how many operations are performed for each number read from memory. $X^\top X$ is a matrix–matrix product, which performs $O(nd^2)$ operations on $O(nd)$ data, so each element loaded from memory is reused $O(d)$ times. A tuned BLAS keeps those reused blocks in cache and runs near the processor's peak floating-point rate. $X\theta$ is a matrix–vector product: $O(nd)$ operations on $O(nd)$ data, each element used once. It is limited by memory bandwidth, not arithmetic, and runs at a small fraction of peak.
+The reason is **arithmetic intensity**: how many operations are performed for each number read from memory. $X^\top X$ is a matrix–matrix product, which performs $O(nd^2)$ operations on $O(nd){}$ data, so each element loaded from memory is reused $O(d)$ times. A tuned BLAS keeps those reused blocks in cache and runs near the processor's peak floating-point rate. $X\theta$ is a matrix–vector product: $O(nd){}$ operations on $O(nd){}$ data, each element used once. It is limited by memory bandwidth, not arithmetic, and runs at a small fraction of peak.
 
 So grouping (b) does a hundred times less arithmetic but does it far less efficiently per operation. It still wins decisively — just by less than a naive count suggests. The general lesson holds for the rest of the program: **operation counts predict scaling, not wall-clock time.** When $n$ grows by 10, both the prediction and the measurement grow by 10; the constant between them is a property of the machine.
 
@@ -339,6 +343,6 @@ The inputs and the output together occupy about 24 MB. The temporary is more tha
 
 **(b)** A production BLAS never materializes the full set of products. It tiles the computation: it takes a block of rows of $A$ and a block of columns of $B$ small enough to sit in cache, accumulates that block's contribution directly into the corresponding block of the output, and moves on. Each output entry is updated in place as the shared index is traversed, so extra memory is a fixed number of cache-sized tiles regardless of the input size. This is also why it is fast — the blocking is chosen so operands are reused many times while resident in fast memory.
 
-**(c)** `matmul_outer` makes the same trade in miniature: it accumulates into the $(m, p)$ output one rank-one contribution at a time, so only one $(m, p)$ temporary exists at any moment. What it gives up is doing everything in a single fused operation. It pays $k$ separate passes over the output array, each incurring Python-level loop overhead and re-traversing $mp$ elements, where the broadcast version traverses everything once. For small $k$ that cost is negligible; the broadcast version is preferable only while the $(m, k, p)$ temporary still fits comfortably in memory, which for realistic sizes it does not.
+**(c)** `matmul_outer` makes the same trade in miniature: it accumulates into the $(m, p)$ output one rank-one contribution at a time, so only one $(m, p)$ temporary exists at any moment. What it gives up is doing everything in a single fused operation. It pays $k$ separate passes over the output array, each incurring Python-level loop overhead and re-traversing $mp{}$ elements, where the broadcast version traverses everything once. For small $k$ that cost is negligible; the broadcast version is preferable only while the $(m, k, p)$ temporary still fits comfortably in memory, which for realistic sizes it does not.
 
 The same trade-off comes up repeatedly: computing everything in one operation is fastest but needs memory for all of it at once, while processing one piece at a time needs little memory but runs more slowly. Mini-batch gradient descent in topic 1.4 makes the same decision about the training data instead of about intermediate arrays.

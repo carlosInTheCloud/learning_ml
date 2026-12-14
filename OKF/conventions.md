@@ -41,7 +41,7 @@ Fixed for the whole program. A subtopic that needs a symbol not listed here defi
 | $\sigma(\cdot)$ | "sigma of" | logistic sigmoid |
 | $\mathbf{1}[\cdot]$ | "indicator of" | indicator function |
 | $\mathbb{E}[\cdot]$, $\mathrm{Var}(\cdot)$ | "expectation of", "variance of" | expectation, variance |
-| $\|\cdot\|_2$ | "the two-norm of" | Euclidean norm |
+| $\lVert\cdot\rVert_2$ | "the two-norm of" | Euclidean norm |
 
 ### Rules
 
@@ -114,9 +114,29 @@ Files must render in **GitHub** (MathJax), **MarkText** (KaTeX), and the **Claud
 | bare `\begin{align}` | `aligned` inside `$$` | `align` is unsupported |
 | `\newcommand`, `\DeclareMathOperator` | write the expression out | GitHub renders each block independently — macros do not carry across blocks or files |
 | `\label`, `\ref` | number equations in prose | Unsupported in both |
-| `$3$`, `$0.5$`, `$2z$` — inline math holding only a number, or a number followed by letters | plain text for a bare number (`as 1 or 0`); `$2{}z$` for a number times a variable | The Claude app preview reads these as dollar amounts and shows the dollar signs. Anything else after the number keeps it math: `$1 \times d$`, `$10^{10}$`, `$0^2 = 0$` all render |
-| `${}...$` — inline math starting with a brace | start with the symbol itself | The Claude app preview does not render it |
-| `$(3,\; -0.5)$`, `$(3,\ -0.5)$` — a parenthesized list of numbers with a spacing command | `$(3, -0.5)$` | The Claude app preview shows the dollar signs. The same list in square brackets, `$[3,\; -0.5]$`, renders, and so does one with a letter in it, `$(1974,\; \pi)$` |
+
+### Inline math in the Claude app preview
+
+The preview does not treat every `$...$` as math. For each one it guesses whether it is math or ordinary text such as a price, and shows the dollar signs when it decides on text. [tools/check_math.py](../tools/check_math.py) is a port of that decision, read from the app's own parser and checked against it on every inline formula in the repo. **Run it before committing; it must print nothing.**
+
+```bash
+python tools/check_math.py
+```
+
+What the preview requires of inline math, and the fix when a formula falls short:
+
+| Inline math must | Fails | Write instead |
+|---|---|---|
+| be at most 60 characters | a long equation or worked arithmetic | display math, or split into shorter spans |
+| contain no `\\` | an inline `bmatrix` | display math |
+| look like math: one letter, simple algebra (`x + 1`, `2(a - b)`), or contain one of `\ ^ { } = < > \| ! +` or a subscript like `x_j` | `$AB$`, `$Ax$`, `$mkp$`, `$O(nd)$`, `$3$`, `$0.5$`, `$2z$` | add an empty group at the end: `$AB{}$`, `$O(nd){}$`, `$2{}z$`; write a bare number as plain text |
+| not start with `(`, unless it contains a command or a `^` | `$(AB)C$`, `$(x + z)_j$`, `$(3,\; -0.5)$` | `$\left(AB\right)C$`, `$\left(x + z\right)_j$`; for a list of numbers, `$(3, -0.5)$` |
+| not start with `{` | `${}1 \times d$` | start with the symbol itself |
+| not end with an operator or opener: `= , ; : ( [ { ^ _ / \ - + *` | `$c =$` | reword so the formula is complete |
+| not touch a straight quote | `"closest to $y$"`, `'$x$'` | curly quotes: `“closest to $y$”` |
+| not use backslash–bar, `\\|`, for a norm | `$\\|\theta\\|_2$` | `$\lVert\theta\rVert_2$` |
+
+Display math, `$$` on its own lines, is not affected by any of this.
 
 ### Verified working in both
 
@@ -131,13 +151,13 @@ Fixed so that identical expressions are written identically everywhere:
 | argmin | `\underset{\theta}{\arg\min}` | $\underset{\theta}{\arg\min}$ |
 | argmax | `\underset{\theta}{\arg\max}` | $\underset{\theta}{\arg\max}$ |
 | indicator | `\mathbf{1}[y = k]` | $\mathbf{1}[y = k]$ |
-| norm | `\|\theta\|_2^2` | $\|\theta\|_2^2$ |
+| norm | `\lVert\theta\rVert_2^2` | $\lVert\theta\rVert_2^2$ |
 | variance | `\mathrm{Var}(\cdot)` | $\mathrm{Var}(\cdot)$ |
 | transpose | `\theta^\top` | $\theta^\top$ |
 
 `\arg\min_{\theta}` also renders in both and is acceptable inline, where `\underset` sets awkwardly. In display math use `\underset`.
 
-> Verified in GitHub and MarkText, September 2026; the Claude app preview rows added December 2026. Re-test if any renderer changes.
+> Verified in GitHub and MarkText, September 2026. The Claude app preview rules were read from the app's parser, December 2026. If the app updates and the reader sees dollar signs again, re-derive the rule from the parser and update the checker.
 
 ## 3. Derivation policy
 
@@ -217,9 +237,9 @@ The rules below are specific cases of this principle, each learned from a passag
 - One idea per section; heading levels do not skip.
 - **An example that names several cases carries all of them through.** Introducing an idea with "a house, an email, a patient" and then illustrating only the house leaves the other two as decoration and the reader with an unfinished circle. Either follow through on every case named, or name one.
 - **When a subtopic defers something, it says so explicitly, and says where.** A reader who cannot tell the difference between "this was not explained" and "this is explained in part 3" will assume the former and go looking. Mark the deferral, name the part, and say what may be assumed in the meantime. **When the current step cannot be followed without the deferred thing** — the inner product needs shapes and the multiplication rule, both defined sections later — a pointer is not enough: give a short working preview, just enough to follow the step and to see *why* it is done this way, and then point to the full treatment.
-- **Every definition is followed by a concrete instance, with actual numbers, worked to the end.** An operation stated only as $(x + z)_j = x_j + z_j$ is a rule the reader can recite but has not yet watched happen. Show it happen, right after the definition: real entries, every step, and the result. Two ways an instance fails while looking finished: **it specializes the definition silently** — when the instance is a special case, say which pieces of the definition took which values ("one vector, so $k = 1$, and $c_1$ is written $c$"), or the reader meets a letter with no visible origin; and **it gives a formula where values were owed** — when a definition describes a set or a family, list several actual members before writing the formula that covers them all. Prefer an instance that continues an example already in play — the same house, extended — over fresh numbers, so each new idea lands on something the reader already holds. If the worked instance genuinely belongs later, the deferral rule applies: say so at the definition, and say where. A reader who is not told an example is coming will stop and wonder why it is missing.
+- **Every definition is followed by a concrete instance, with actual numbers, worked to the end.** An operation stated only as $\left(x + z\right)_j = x_j + z_j$ is a rule the reader can recite but has not yet watched happen. Show it happen, right after the definition: real entries, every step, and the result. Two ways an instance fails while looking finished: **it specializes the definition silently** — when the instance is a special case, say which pieces of the definition took which values (“one vector, so $k = 1$, and $c_1$ is written $c$”), or the reader meets a letter with no visible origin; and **it gives a formula where values were owed** — when a definition describes a set or a family, list several actual members before writing the formula that covers them all. Prefer an instance that continues an example already in play — the same house, extended — over fresh numbers, so each new idea lands on something the reader already holds. If the worked instance genuinely belongs later, the deferral rule applies: say so at the definition, and say where. A reader who is not told an example is coming will stop and wonder why it is missing.
 - **A section or subsection that grows one running example through several new terms closes with a recap table**, before the next section or subsection starts: one row per step, giving what was done, the numbers it produced, and the term it introduced. No new content and little prose — the recap shows the terms taking shape in order, so the reader sees the whole progression at once instead of reassembling it from paragraphs separated by definitions.
-- **A back-reference names what it refers to whenever more than one thing is in view.** "The same object", "this", "it", "the result" read unambiguously to the author, who knows what was meant, and ambiguously to a reader looking at a display that holds both $x$ and $\mathbb{R}^{d}$. Refer back by symbol or by name — "that column, $x$" — not by a generic noun or pronoun. Check especially when the intended referent is *not* the nearest candidate: a reader attaches "the term" to the last noun before it, so "… is called a vector space. $\mathbb{R}^{d}$ is the only one we need, so the term is …" reads as being about $\mathbb{R}^{d}$.
+- **A back-reference names what it refers to whenever more than one thing is in view.** "The same object", "this", "it", "the result" read unambiguously to the author, who knows what was meant, and ambiguously to a reader looking at a display that holds both $x$ and $\mathbb{R}^{d}$. Refer back by symbol or by name — “that column, $x$” — not by a generic noun or pronoun. Check especially when the intended referent is *not* the nearest candidate: a reader attaches "the term" to the last noun before it, so "… is called a vector space. $\mathbb{R}^{d}$ is the only one we need, so the term is …" reads as being about $\mathbb{R}^{d}$.
 - Derivations show intermediate steps. A step justified by a non-obvious identity names the identity. **"Follows immediately", "clearly", "it is easy to see" and "by splitting the sum" are not derivations** — they are a promise that a derivation exists. Write it out, one step per line, with each line's reason beside it. If it truly is short, writing it costs three lines; if it is not, the phrase was hiding something.
 - **Anything with a standard name is given its name.** Operations, objects, matrices, theorems, inequalities, and the notational patterns themselves. A reader who knows something only by its formula cannot look it up, cannot search for it, and cannot ask another person about it. Name it where it is defined, even when the name contributes nothing to the mathematics — especially then, because that is exactly when it is easiest to leave out.
 - British/American spelling is not policed; be consistent within a file.

@@ -25,6 +25,7 @@ Defining the subtopic as the leaf keeps the rule uniform across a ragged tree. W
 ```
 conftest.py                     # empty; puts the repo root on sys.path for tests
 mlfs/                           # shared package — see section 5
+tools/                          # repo checks, e.g. check_math.py — see conventions.md section 2
 {nn}_{part_name}/
     intro.md
     {nn}_{topic_name}/

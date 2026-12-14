@@ -49,7 +49,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $x, z \in \mathbb{R}^{d}$ | "x and z are both in are dee" | shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$ |
 | $x_j$ | "x jay" | feature $j$ of a generic example |
 | $c$ | "see" | a scalar — a single number, as opposed to a vector |
-| $(x + z)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
+| $\left(x + z\right)_j$ | "the jay-th entry of x plus z" | a subscript on an expression picks one entry of the result |
 | $c_1 v_1 + \cdots + c_k v_k$ | "c one v one plus … plus c kay v kay" | a linear combination of $k$ vectors $v_1, \ldots, v_k$ with coefficients $c_1, \ldots, c_k$ |
 | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | "the set of all c z, where c is any real number" | set-builder notation — braces are "the set of", the colon is "where" |
 | $x^{(i)}$ | "x i" | the $i$-th example — parentheses mark an index, not a power |
@@ -94,7 +94,13 @@ Some members of these sets, for small $d$:
 - $\mathbb{R}^{3}$ holds triples: $(1, 2, 3)$, $(-1, 0, 0.8)$.
 - $\mathbb{R}^{4}$ holds lists of four numbers, such as the house described below.
 
-The superscript works like an exponent, applied to sets instead of numbers. Just as $a^{3} = a \times a \times a$ for any number $a$, we have $\mathbb{R}^{3} = \mathbb{R} \times \mathbb{R} \times \mathbb{R}$: choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.
+The superscript works like an exponent, applied to sets instead of numbers. Just as $a^{3} = a \times a \times a$ for any number $a$, we have
+
+$$
+\mathbb{R}^{3} = \mathbb{R} \times \mathbb{R} \times \mathbb{R}
+$$
+
+To pick a member of $\mathbb{R}^{3}$, choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.
 
 A **vector** in $\mathbb{R}^{d}$ is one of these lists: an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*". The symbol $\in$, said "is in", means $x$ is one **element** of the set $\mathbb{R}^{d}$, a single list among all the possible ones. Three different things are in play here, at three different levels:
 
@@ -175,9 +181,15 @@ Every entry is doubled — 500 square feet, two bedrooms — and the zeros stay 
 
 Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behaviour is described in every error message and manual page you will read.
 
-One piece of notation, since it recurs: read $(x + z)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesised expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $(Ax)_i$ in section 4.
+One piece of notation, since it recurs: read $\left(x + z\right)_j$ as "*the jay-th entry of the vector x plus z*". A subscript attached to a parenthesised expression always means "one entry of whatever that expression evaluates to" — the same pattern returns as $\left(Ax\right)_i$ in section 4.
 
-These two operations obey a handful of rules you would expect of them. Addition **commutes** — order does not matter, $x + z = z + x$. Scalar multiplication **distributes** over addition — $c(x + z) = cx + cz$. And so on. Check the first on the house: $z + x = [250 + 1850,\; 1 + 3,\; 0 + 1974,\; 0 + 0.8] = [2100,\; 4,\; 1974,\; 0.8]$, the same vector as $x + z$ above.
+These two operations obey a handful of rules you would expect of them. Addition **commutes** — order does not matter, $x + z = z + x$. Scalar multiplication **distributes** over addition — $c(x + z) = cx + cz$. And so on. Check the first on the house:
+
+$$
+z + x = [250 + 1850,\; 1 + 3,\; 0 + 1974,\; 0 + 0.8] = [2100,\; 4,\; 1974,\; 0.8]
+$$
+
+That is the same vector as $x + z$ above.
 
 The full list of these rules is called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one — and the only one this program needs. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognised* rather than memorised: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
@@ -199,7 +211,7 @@ The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, writ
 
 For a concrete span, take the smallest case: a single vector, the extension $z$. A linear combination of one vector has one term, so $k = 1$ and the expression $c_1 v_1 + \cdots + c_k v_k$ shrinks to $c_1 z$. With only one coefficient there is nothing to number, so drop the subscript and write it $c\,z$. The span of $z$ is every vector you get by choosing a value for $c$:
 
-| Choose $c =$ | $c\,z$ | Read as |
+| Value of $c$ | $c\,z$ | Read as |
 |---|---|---|
 | 1 | $[250,\; 1,\; 0,\; 0]$ | the extension itself |
 | 2 | $[500,\; 2,\; 0,\; 0]$ | the extension built twice |
@@ -275,7 +287,13 @@ $$
 x^\top z = \sum_{j=1}^{d} x_j z_j = \sum_{j=1}^{d} z_j x_j = z^\top x
 $$
 
-Each term $x_j z_j$ is two ordinary numbers multiplied, and $x_j z_j = z_j x_j$, so the two sums are the same sum. On the house: $\theta^\top x = 100 \cdot 1850 + 5000 \cdot 3 + 50 \cdot 1974 - 10000 \cdot 0.8 = 290{,}700$, the same number as $x^\top \theta$.
+Each term $x_j z_j$ is two ordinary numbers multiplied, and $x_j z_j = z_j x_j$, so the two sums are the same sum. On the house:
+
+$$
+\theta^\top x = 100 \cdot 1850 + 5000 \cdot 3 + 50 \cdot 1974 - 10000 \cdot 0.8 = 290{,}700
+$$
+
+That is the same number as $x^\top \theta$.
 
 **Linear in each argument.** The two vectors going into an inner product are its **arguments**, as with the inputs to a function. Being **linear** in an argument means you can form a linear combination first and take the inner product after, or take the inner products first and form the same linear combination after — the answer is the same. For any $z, w \in \mathbb{R}^{d}$ and any scalars $a$ and $b$:
 
@@ -338,7 +356,7 @@ Three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, colu
 A matrix is used in two ways in this program. Mixing the two up is a common cause of bugs in which shapes come out transposed.
 
 - **As data.** A table, as above. Row $i$ is the $i$-th example; column $j$ holds feature $j$ for every example. The design matrix of section 8 is used this way.
-- **As a function on vectors.** Multiplying $A$ by a vector $x$ with $n$ entries gives a new vector $Ax$ with $m$ entries; section 4 defines how. So $A$ can be treated as a function that takes a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$. A function of this kind is called a **linear map**, because it satisfies
+- **As a function on vectors.** Multiplying $A$ by a vector $x$ with $n$ entries gives a new vector $Ax{}$ with $m$ entries; section 4 defines how. So $A$ can be treated as a function that takes a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$. A function of this kind is called a **linear map**, because it satisfies
 
 $$
 A(a x + b z) = a\,(Ax) + b\,(Az)
@@ -358,11 +376,11 @@ $$
 (Ax)_i = \sum_{j=1}^{n} A_{ij} x_j
 $$
 
-The terms of this sum can be grouped in two ways: by the rows of $A$ or by its columns. Each grouping answers a different question about $Ax$, so both are worth knowing.
+The terms of this sum can be grouped in two ways: by the rows of $A$ or by its columns. Each grouping answers a different question about $Ax{}$, so both are worth knowing.
 
 ### 4.1 The row reading
 
-Entry $i$ of $Ax$ is the inner product of row $i$ of $A$ with $x$:
+Entry $i$ of $Ax{}$ is the inner product of row $i$ of $A$ with $x$:
 
 $$
 Ax = \begin{bmatrix}
@@ -396,7 +414,7 @@ $$
 Ax = x_1 A_{:,1} + x_2 A_{:,2} + \cdots + x_n A_{:,n}
 $$
 
-**$Ax$ is a linear combination of the columns of $A$, with the entries of $x$ as coefficients.**
+**$Ax{}$ is a linear combination of the columns of $A$, with the entries of $x$ as coefficients.**
 
 On the houses: $A\theta$ is 100 times the floor-area column, plus 5000 times the bedroom column, plus 50 times the year column, minus 10000 times the distance column:
 
@@ -430,19 +448,31 @@ $$
 
 As with the matrix–vector product, the terms can be grouped in different ways. There are four useful groupings, and each one makes a different kind of argument short.
 
-**Reading 1 — entries as inner products.** $(AB)_{ij}$ is the inner product of row $i$ of $A$ with column $j$ of $B$. This is the definition read directly. For example, $(AB)_{12}$ is row 1 of $A$, $[1,\; 2]$, with column 2 of $B$, $[6,\; 8]$: $1 \cdot 6 + 2 \cdot 8 = 22$. Proofs that compare two matrices one entry at a time, like the one in section 6, use this reading.
+**Reading 1 — entries as inner products.** $\left(AB\right)_{ij}$ is the inner product of row $i$ of $A$ with column $j$ of $B$. This is the definition read directly. For example, $\left(AB\right)_{12}$ is row 1 of $A$, $[1,\; 2]$, with column 2 of $B$, $[6,\; 8]$: $1 \cdot 6 + 2 \cdot 8 = 22$. Proofs that compare two matrices one entry at a time, like the one in section 6, use this reading.
 
-**Reading 2 — columns.** Column $j$ of $AB$ is $A$ times column $j$ of $B$:
+**Reading 2 — columns.** Column $j$ of $AB{}$ is $A$ times column $j$ of $B$:
 
 $$
 (AB)_{:,j} = A\,B_{:,j}
 $$
 
-For example, $A$ times column 1 of $B$ is $\begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 \\ 3 \cdot 5 + 4 \cdot 7 \end{bmatrix} = \begin{bmatrix} 19 \\ 43 \end{bmatrix}$, column 1 of $AB$. So a matrix product is the matrix–vector product of section 4, done once for each column of $B$.
+For example, $A$ times column 1 of $B$ is
 
-This reading also shows what $AB$ does as a function (section 3). Multiplying a vector $v$ by $AB$ gives the same result as multiplying it by $B$ first and then by $A$: $(AB)v = A(Bv)$. Applying one function to the output of another is called **composition**, so $AB$ is the composition of the two linear maps, with $B$ applied first.
+$$
+\begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 \\ 3 \cdot 5 + 4 \cdot 7 \end{bmatrix} = \begin{bmatrix} 19 \\ 43 \end{bmatrix}
+$$
 
-**Reading 3 — rows.** In the same way, row $i$ of $AB$ is row $i$ of $A$ times the whole of $B$. Row 1 of $A$ is $[1,\; 2]$, and $[1,\; 2]\,B = [1 \cdot 5 + 2 \cdot 7,\;\; 1 \cdot 6 + 2 \cdot 8] = [19,\; 22]$, row 1 of $AB$.
+which is column 1 of $AB{}$. So a matrix product is the matrix–vector product of section 4, done once for each column of $B$.
+
+This reading also shows what $AB{}$ does as a function (section 3). Multiplying a vector $v$ by $AB{}$ gives the same result as multiplying it by $B$ first and then by $A$: $\left(AB\right)v = A(Bv)$. Applying one function to the output of another is called **composition**, so $AB{}$ is the composition of the two linear maps, with $B$ applied first.
+
+**Reading 3 — rows.** In the same way, row $i$ of $AB{}$ is row $i$ of $A$ times the whole of $B$. Row 1 of $A$ is $[1,\; 2]$, and
+
+$$
+[1,\; 2]\,B = [1 \cdot 5 + 2 \cdot 7,\;\; 1 \cdot 6 + 2 \cdot 8] = [19,\; 22]
+$$
+
+which is row 1 of $AB{}$.
 
 **Reading 4 — sum of outer products.** Take each column of $A$ together with the matching row of $B$:
 
@@ -458,7 +488,7 @@ $$
 = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}
 $$
 
-A matrix made from one column times one row is said to have **rank one**: every row of it is a multiple of the same row, as $[5,\; 6]$ and $[15,\; 18]$ are above. Rank in general is defined later in this topic. Reading 4 says that $AB$ is a sum of $k$ rank-one matrices.
+A matrix made from one column times one row is said to have **rank one**: every row of it is a multiple of the same row, as $[5,\; 6]$ and $[15,\; 18]$ are above. Rank in general is defined later in this topic. Reading 4 says that $AB{}$ is a sum of $k$ rank-one matrices.
 
 Later parts use reading 4 often. Section 8.4 uses it to write the Gram matrix as a sum with one term per example. 1.1.7 and part 7 use it to approximate a large matrix by a sum of a few rank-one pieces. Part 4 uses it to build a gradient by adding up one contribution from each example. The implementation builds the product twice, once by reading 1 and once by reading 4, so that you have written both.
 
@@ -474,7 +504,7 @@ $$
 
 The first rule says the product is **associative**: when three matrices are multiplied, it does not matter which pair is multiplied first. It is proved by writing both sides as the same double sum over the two shared indices and swapping the order of the two sums; the proof is an exercise. The second says the product is **distributive**: it multiplies out over a sum, as ordinary numbers do.
 
-The third says the product is **not commutative**: the order of the two matrices matters. By reading 2, $AB$ means "apply $B$, then $A$", and doing two operations in the opposite order generally gives a different result. With $A$ and $B$ from above:
+The third says the product is **not commutative**: the order of the two matrices matters. By reading 2, $AB{}$ means “apply $B$, then $A$”, and doing two operations in the opposite order generally gives a different result. With $A$ and $B$ from above:
 
 $$
 BA = \begin{bmatrix} 5 \cdot 1 + 6 \cdot 3 & 5 \cdot 2 + 6 \cdot 4 \\ 7 \cdot 1 + 8 \cdot 3 & 7 \cdot 2 + 8 \cdot 4 \end{bmatrix} = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix} \neq \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix} = AB
@@ -496,7 +526,13 @@ $$
 A \in \mathbb{R}^{m \times n} \implies A^\top \in \mathbb{R}^{n \times m}
 $$
 
-With $A$ from section 5, $A^\top = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$: the first row of $A$, $[1,\; 2]$, is now the first column.
+With $A$ from section 5,
+
+$$
+A^\top = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}
+$$
+
+The first row of $A$, $[1,\; 2]$, is now the first column.
 
 The rule used most often is that transposing a product reverses its order:
 
@@ -518,7 +554,13 @@ $$
 
 Since $i$ and $j$ were arbitrary, the matrices are equal. $\blacksquare$
 
-Check it on $A$ and $B$ from section 5. Transposing $AB$ gives $\begin{bmatrix} 19 & 43 \\ 22 & 50 \end{bmatrix}$, and
+Check it on $A$ and $B$ from section 5. Transposing $AB{}$ gives
+
+$$
+(AB)^\top = \begin{bmatrix} 19 & 43 \\ 22 & 50 \end{bmatrix}
+$$
+
+and multiplying the transposes in reverse order gives the same matrix:
 
 $$
 B^\top A^\top = \begin{bmatrix} 5 & 7 \\ 6 & 8 \end{bmatrix} \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix} = \begin{bmatrix} 5 + 14 & 15 + 28 \\ 6 + 16 & 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 & 43 \\ 22 & 50 \end{bmatrix}
@@ -537,7 +579,25 @@ The order has to reverse for the shapes to work. $A$ is $m \times k$ and $B$ is 
 | Symmetric | $A^\top = A$ | The Gram matrix (section 8.4); covariance matrices (topic 1.3) and matrices of second derivatives (topic 1.2) |
 | Orthogonal | $Q^\top Q = I$ | Rotations; the SVD in 1.1.6 |
 
-For example, $I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, and $\begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$ is diagonal: multiplying a vector by it doubles the first entry and triples the second. $\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$ is symmetric, because transposing it gives the same matrix.
+For example, the identity of size 2 is
+
+$$
+I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+$$
+
+The matrix
+
+$$
+\begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}
+$$
+
+is diagonal: multiplying a vector by it doubles the first entry and triples the second. The matrix
+
+$$
+\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}
+$$
+
+is symmetric, because transposing it gives the same matrix.
 
 Symmetric matrices get the most attention later in the program. The Gram matrix and the covariance matrix are both symmetric, and 1.1.5 shows that every symmetric matrix can be broken down by the eigendecomposition into real numbers and directions that are perpendicular to each other. Principal component analysis in part 7 depends on exactly that.
 
@@ -626,9 +686,9 @@ using $(X\theta)^\top = \theta^\top X^\top$ from section 6. The result is a sum 
 
 ## 9. What it costs
 
-Computing $AB$ for $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$ takes $mkp$ multiply-add operations: one sum for each of the $m \times p$ entries of the result, with $k$ terms in each sum. For two $n \times n$ matrices that is $n^3$ operations, written $O(n^3)$ and said "*order n cubed*": the work grows in proportion to $n^3$, so doubling $n$ multiplies it by eight.
+Computing $AB{}$ for $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$ takes $mkp{}$ multiply-add operations: one sum for each of the $m \times p$ entries of the result, with $k$ terms in each sum. For two $n \times n$ matrices that is $n^3$ operations, written $O(n^3)$ and said "*order n cubed*": the work grows in proportion to $n^3$, so doubling $n$ multiplies it by eight.
 
-Associativity says $(AB)C$ and $A(BC)$ are equal. It says nothing about their cost. Take $X^\top X \theta$, a product that appears whenever a linear model is fitted:
+Associativity says $\left(AB\right)C$ and $A(BC){}$ are equal. It says nothing about their cost. Take $X^\top X \theta$, a product that appears whenever a linear model is fitted:
 
 $$
 X^\top X \theta
@@ -637,7 +697,7 @@ X \in \mathbb{R}^{n \times d},\ \theta \in \mathbb{R}^{d}
 $$
 
 - **Left to right:** form $X^\top X$ at $O(nd^2)$, then multiply it by $\theta$ at $O(d^2)$. Total $O(nd^2)$.
-- **Right to left:** form $X\theta$ at $O(nd)$, then $X^\top(X\theta)$ at $O(nd)$. Total $O(nd)$.
+- **Right to left:** form $X\theta$ at $O(nd){}$, then $X^\top(X\theta)$ at $O(nd){}$. Total $O(nd){}$.
 
 With $n = 10^6$ and $d = 100$, that is about $10^{10}$ operations against about $10^{8}$: a hundredfold difference from moving the parentheses, with identical output. Methods that improve $\theta$ one step at a time, such as gradient descent in topic 1.4 and part 4, need this product at every step and use the second grouping. Forming $X^\top X$ once and reusing it is better when you need the product many times with the same $X$ and different $\theta$ and $d$ is small. Which grouping is faster depends on how the product is used, so it is a decision to make deliberately, not one to leave to the order in which the formula happened to be written.
 
@@ -653,7 +713,7 @@ Five functions, in `vectors_and_matrices.py`. The two products must be built out
 return (A[:, :, None] * B[None, :, :]).sum(axis=1)
 ```
 
-$A$ is viewed as shape $(m, k, 1)$ and $B$ as $(1, k, p)$. Broadcasting stretches both to $(m, k, p)$, so the elementwise product holds every term $A_{it}B_{tj}$, and summing over axis 1 adds up over the shared index $t$. The cost is memory: that intermediate array holds $mkp$ numbers. For two $1000 \times 1000$ matrices that is $10^9$ numbers, eight gigabytes. The routine NumPy calls for `@` (from a library called BLAS, Basic Linear Algebra Subprograms) does the same arithmetic using only a small fixed amount of extra memory. That is why you build the product here to understand it, and use `@` everywhere else.
+$A$ is viewed as shape $(m, k, 1)$ and $B$ as $(1, k, p)$. Broadcasting stretches both to $(m, k, p)$, so the elementwise product holds every term $A_{it}B_{tj}$, and summing over axis 1 adds up over the shared index $t$. The cost is memory: that intermediate array holds $mkp{}$ numbers. For two $1000 \times 1000$ matrices that is $10^9$ numbers, eight gigabytes. The routine NumPy calls for `@` (from a library called BLAS, Basic Linear Algebra Subprograms) does the same arithmetic using only a small fixed amount of extra memory. That is why you build the product here to understand it, and use `@` everywhere else.
 
 `matmul_outer` is reading 4, adding up the rank-one pieces one at a time:
 
@@ -662,7 +722,7 @@ for t in range(k):
     total += A[:, t, None] * B[None, t, :]
 ```
 
-The loop runs over the shared index $t$, not over examples or entries, so each pass computes one whole outer product with NumPy. Only the running total is kept, so the memory used is $O(mp)$ rather than $O(mkp)$. This is the same approach used when data is too large to fit in memory: process one piece at a time and add its contribution to a running total.
+The loop runs over the shared index $t$, not over examples or entries, so each pass computes one whole outer product with NumPy. Only the running total is kept, so the memory used is $O(mp){}$ rather than $O(mkp){}$. This is the same approach used when data is too large to fit in memory: process one piece at a time and add its contribution to a running total.
 
 The remaining three functions compute the objects of section 8: `add_intercept` adds the column of ones from section 8.3, `predict` computes $X\theta$, and `gram` computes $X^\top X$.
 
@@ -674,7 +734,7 @@ The remaining three functions compute the objects of section 8: `add_intercept` 
 - **`(n,)` is not `(n, 1)`.** A one-dimensional array is neither a row nor a column, and NumPy treats it differently from both. `X @ theta` with `theta` of shape `(d,)` returns shape `(n,)`; with `theta` of shape `(d, 1)` it returns `(n, 1)`. Subtracting an `(n,)` array from an `(n, 1)` array broadcasts to an `(n, n)` array instead of a vector — wrong, and for large $n$ large enough to exhaust memory.
 - **Transposed conventions.** Code written for a $d \times n$ design matrix runs without error on an $n \times d$ one only when $n = d$. Test on data that is not square, so the mismatch shows up as an error.
 - **Collinear columns.** If one feature is a copy of another, or an exact linear combination of others, then $X^\top X$ has no inverse — it is **singular**, the matrix version of dividing by zero. Inverses are defined later in this topic. Nothing in this subtopic fails, but fitting the model in part 4 needs that inverse. The test suite includes this case so you see it now.
-- **Same value, different cost.** $(AB)C$ and $A(BC)$ give the same result and can differ in running time by orders of magnitude (section 9). NumPy evaluates a chain of `@` in the order written and will not regroup it for you.
+- **Same value, different cost.** $\left(AB\right)C$ and $A(BC){}$ give the same result and can differ in running time by orders of magnitude (section 9). NumPy evaluates a chain of `@` in the order written and will not regroup it for you.
 
 ---
 
@@ -682,7 +742,7 @@ The remaining three functions compute the objects of section 8: `add_intercept` 
 
 Answer without looking back. If one needs the text, reread the section it comes from.
 
-1. State the two readings of $Ax$, and say which one answers "what predictions can this model produce?"
+1. State the two readings of $Ax{}$, and say which one answers "what predictions can this model produce?"
 2. Why does $(AB)^\top = B^\top A^\top$ reverse the order? Give the shape argument, not the entry-wise proof.
 3. $X$ is $n \times d$. What are the shapes of $X^\top X$ and $XX^\top$, and which one do you want when $n$ is a million?
 4. Write $X^\top X$ as a sum over examples. Which reading of the matrix product gives it?
@@ -694,4 +754,4 @@ Answer without looking back. If one needs the text, reread the section it comes 
 
 ## 13. What comes next
 
-**1.1.2 Matrix operations and norms** defines the length of a vector, called its **norm**, and the size of a matrix. It explains what the inner product says about the angle between two vectors, and proves the **Cauchy–Schwarz inequality**, which bounds an inner product by the lengths of the two vectors. With lengths defined, "the producible prediction closest to $y$" from section 4.2 has a precise meaning, and 1.1.3 shows how to find it, by projection.
+**1.1.2 Matrix operations and norms** defines the length of a vector, called its **norm**, and the size of a matrix. It explains what the inner product says about the angle between two vectors, and proves the **Cauchy–Schwarz inequality**, which bounds an inner product by the lengths of the two vectors. With lengths defined, “the producible prediction closest to $y$” from section 4.2 has a precise meaning, and 1.1.3 shows how to find it, by projection.
