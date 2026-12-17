@@ -266,7 +266,7 @@ $$
 x + 2z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2350 \\ 5 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, written $\mathrm{span}\lbrace v_1, \ldots, v_k \rbrace$. Hold on to the word: when we ask in part 4 which prediction vectors a linear model can possibly produce, the answer will be "the span of the columns of $X$," and nothing more needs to be said.
+The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, written $\mathrm{span}\lbrace v_1, \ldots, v_k \rbrace$.
 
 For a concrete span, take the smallest case: a single vector, the extension $z$. A linear combination of one vector has one term, so $k = 1$ and the expression $c_1 v_1 + \cdots + c_k v_k$ shrinks to $c_1 z$. With only one coefficient there is nothing to number, so drop the subscript and write it $c\,z$. The span of $z$ is every vector you get by choosing a value for $c$:
 
@@ -286,7 +286,7 @@ $$
 
 This is **set-builder notation**. Read the braces as "*the set of*" and the colon as "*where*": "*the set of all c z, where c is any real number*".
 
-Now look at the third and fourth entries of every $c\,z$ in the table. Each one is 0, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot. Part 4 asks exactly this about a model's predictions.
+Now look at the third and fourth entries of every $c\,z$ in the table. Each one is 0, and it always will be, whatever $c$ is, because $c \times 0 = 0$. So a vector such as $[0,\; 0,\; 1,\; 0]$ — "the same house, built one year later" — is **not** in the span of $z$: no choice of $c$ produces it. Any vector with a nonzero entry in slot 3 or 4 is outside the span too, and so is any vector whose first entry is not 250 times its second, such as $[250,\; 2,\; 0,\; 0]$. That is what a span is for. It answers *what can be made from these vectors, using only the two operations?* — and, just as usefully, what cannot.
 
 ### Recap: the house, step by step
 
@@ -298,7 +298,7 @@ Now look at the third and fourth entries of every $c\,z$ in the table. Each one 
 | 4 | Add them the other way round | $z + x$ — the same vector | addition **commutes**, one of the **vector space axioms** |
 | 5 | Double the extension | $2z = [500,\; 2,\; 0,\; 0]$ | 2 is a **scalar**; this is **scalar multiplication** |
 | 6 | Add the house and the doubled extension | $x + 2z = [2350,\; 5,\; 1974,\; 0.8]$ | **linear combination**, with **coefficients** 1 and 2 |
-| 7 | Scale $z$ by every number $c$ | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | the **span** of $z$ — and $[0,\; 0,\; 1,\; 0]$ is not in it |
+| 7 | Scale $z$ by every number $c$ | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | the **span** of $z$: exactly the vectors $[250c,\; c,\; 0,\; 0]$ |
 
 Two operations, steps 3 and 5. Everything after them is built from them.
 
