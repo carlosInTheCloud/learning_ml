@@ -208,13 +208,13 @@ Slot by slot: $1850 + 250 = 2100$ square feet, $3 + 1 = 4$ bedrooms, and the yea
 
 What made that sum meaningful is that $z$ is a *change* to a house, not a second house. Adding two houses entry by entry is perfectly legal arithmetic, but the third entry of the result would be two construction years added together — a number that means nothing. The operation never checks meaning; you do.
 
-**Scalar multiplication**, written $c\,x$ — multiply every entry by the same single number:
+The second operation multiplies a vector by a single number: every entry is multiplied by that same number.
 
 $$
 (c\,x)_j = c\,x_j
 $$
 
-Here $c \in \mathbb{R}$, say "*c is in are*": $c$ is an ordinary number. A single number is called a **scalar**, the word used whenever it needs distinguishing from a vector or a matrix.
+Here $c \in \mathbb{R}$, say "*c is in are*": $c$ is one ordinary number, not a list. Multiplying by it **scales** the vector — makes it larger, smaller, or flips its sign — so a single number used this way is called a **scalar**, and the operation is called **scalar multiplication**, written $c\,x$. The word "scalar" is used whenever a single number needs distinguishing from a vector or a matrix.
 
 If the owner builds that same extension twice, the total change is $2{}z$, with $c = 2$:
 
