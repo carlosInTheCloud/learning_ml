@@ -18,8 +18,9 @@
   - [2.5 Vector space axioms](#25-vector-space-axioms)
   - [2.6 Linear combinations and span](#26-linear-combinations-and-span)
   - [Recap: the house, step by step](#recap-the-house-step-by-step)
-  - [2.7 The inner product](#27-the-inner-product)
-  - [2.8 Symmetry and linearity](#28-symmetry-and-linearity)
+  - [2.7 Rows, columns and the transpose](#27-rows-columns-and-the-transpose)
+  - [2.8 The inner product](#28-the-inner-product)
+  - [2.9 Symmetry and linearity](#29-symmetry-and-linearity)
   - [Recap: pricing the house](#recap-pricing-the-house)
 - [3. Matrices](#3-matrices)
   - [3.1 Matrices as linear maps](#31-matrices-as-linear-maps)
@@ -302,33 +303,29 @@ Now look at the third and fourth entries of every $c\,z$ in the table. Each one 
 
 Two operations, steps 3 and 5. Everything after them is built from them.
 
-### 2.7 The inner product
+### 2.7 Rows, columns and the transpose
 
-Take two vectors of the same length. Written $x, z \in \mathbb{R}^{d}$ — say "*x and z are both in are dee*" — the comma is shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$: both are vectors, and both have $d$ entries. Then
+So far every vector has been written as a column. The same numbers can also be written side by side, as a row. How a vector is laid out is its **shape**, written *rows* $\times$ *columns* and said "*by*". A column of $d$ entries has shape $d \times 1$, said "*dee by one*": $d$ rows, one column. A row of $d$ entries has shape $1 \times d$.
 
-$$
-x^\top z = \sum_{j=1}^{d} x_j z_j \in \mathbb{R}
-$$
-
-Read the left side as "*x transpose z*", and the whole line as "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The raised $\top$ is the **transpose**, defined properly in section 6; for now read it as the mark that turns a column on its side. It does no arithmetic; it only changes which way the vector is written. The result of the whole expression is a single number, which is what $\in \mathbb{R}$ is asserting.
-
-**Why the transpose is there.** So far you have multiplied a vector only by a scalar, as in $2{}z$. Multiplying two vectors together is new, and it needs a rule. Here is a quick preview of the one linear algebra uses — section 5 defines it in full.
-
-- **Shapes.** A shape is written *rows* $\times$ *columns*, said "*by*". A column of $d$ entries is $d \times 1$, "*dee by one*": $d$ rows, one column. A row of $d$ entries is $1 \times d$.
-- **The rule: a row times a column.** Pair the row's first entry with the column's first entry, the second with the second, and so on; multiply each pair; add the products. The row goes on the left, the column on the right, and they must be the same length.
-- **The shape check.** Write the two shapes side by side. The inner numbers must match, and they disappear; the outer numbers are the shape of the result:
+The house, as a column, has shape $4 \times 1$. Written as a row, the same four numbers have shape $1 \times 4$:
 
 $$
-(1 \times d)\,(d \times 1) \;\to\; 1 \times 1
+x^\top = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix}
 $$
 
-The inner $d$ and $d$ match and vanish, leaving $1 \times 1$ — a single number. That is the inner product.
+Turning a column into a row, or a row into a column, is called taking the **transpose**, written with a raised $\top$: $x^\top$, said "*x transpose*", is the row with the same entries as the column $x$. The transpose does no arithmetic. The entries and their order stay the same, and only the layout changes. Transposing twice gives back what you started with: $(x^\top)^\top = x$.
 
-Now try two columns: $(d \times 1)\,(d \times 1)$. The inner numbers are 1 and $d$, which do not match, so there is nothing to pair: **a column times a column is not defined**. That is the whole reason for the transpose. It turns $x$ into a row so that the one multiplication rule applies.
+### 2.8 The inner product
 
-Put them the other way round — column first, row second — and the rule gives something quite different: $(d \times 1)\,(1 \times d) \to d \times d$, a full table of $d^2$ numbers. The same rule is at work — each row of the left meets each column of the right — but now every row and every column holds a single entry, so each of the $d^2$ results is just one entry of one vector times one entry of the other. That one is called the **outer product**, and it returns in section 5.4. Order matters.
+So far a vector has been multiplied only by a scalar, as in $2{}z$. Multiplying two vectors needs a rule, and linear algebra uses one: **a row times a column**. Pair the row's first entry with the column's first entry, the second with the second, and so on; multiply each pair; add the products. The row goes on the left, the column on the right, and they must have the same number of entries.
 
-Why not just invent a separate rule for two columns? Because then vectors and matrices would need different rules. With the transpose, the inner product is simply the smallest case of the matrix product in section 5, and the same shape check works on everything that follows.
+Take two vectors $x$ and $z$, each a column of $d$ entries. This is written $x, z \in \mathbb{R}^{d}$ — say "*x and z are both in are dee*" — where the comma is shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$. Transpose $x$, and only $x$, to get a row; $z$ stays a column. Then apply the rule:
+
+$$
+x^\top z = \sum_{j=1}^{d} x_j z_j
+$$
+
+Say it "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The result is one number, called the **inner product** of $x$ and $z$, also known as the **dot product**.
 
 For a concrete inner product, pair the house $x$ with a list of weights $\theta$ — one price per unit of each feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school:
 
@@ -336,9 +333,33 @@ $$
 x^\top \theta = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
 $$
 
-The row on the left is $x^\top$ — the house, turned on its side. Shapes: $(1 \times 4)\,(4 \times 1) \to 1 \times 1$. Four products, one sum, one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example, and section 4 does it for every house at once.
+The row on the left is $x^\top$ — the house, turned on its side. Four products, one sum, one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example.
 
-### 2.8 Symmetry and linearity
+**The shape check.** Whether two vectors can be multiplied, and what shape the result has, can be read off their shapes before any arithmetic is done. Here is the same product with the shape written under each part:
+
+$$
+\underset{1 \times 4}{\begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix}}
+\;
+\underset{4 \times 1}{\begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix}}
+\;=\;
+\underset{1 \times 1}{290{,}700}
+$$
+
+The two inner numbers, 4 and 4, are the entries being paired: 1850 with 100, 3 with 5000, and so on. They must be equal, because every entry of the row needs a partner in the column. The paired products are then added into one total, so the 4 does not appear in the result. The two outer numbers count what is left: one row on the left and one column on the right. One row meets one column once and gives one number, so the result has shape $1 \times 1$: one row, one column, a single entry.
+
+The same check for any $d$ is written as a line of shapes:
+
+$$
+(1 \times d)\,(d \times 1) \;\to\; 1 \times 1
+$$
+
+Read it as "*one by dee, times dee by one, gives one by one*". It records shapes only: nothing in it is multiplied or solved.
+
+Without the transpose, $x$ times $z$ would be $(d \times 1)\,(d \times 1)$. The inner numbers 1 and $d$ do not match, so the row-times-column rule does not apply.
+
+For the inner product alone, the transpose is not needed: the sum $\sum_j x_j z_j$ is the whole calculation, and some texts write it $x \cdot z$. The transpose is there so that multiplying two vectors follows the same row-times-column rule that multiplying matrices will. One rule and one shape check then cover every product in this subtopic.
+
+### 2.9 Symmetry and linearity
 
 The inner product has two properties that get used constantly.
 
@@ -394,9 +415,8 @@ The geometric meaning — that $x^\top z$ measures how much of $x$ points along 
 | 2 | Turn the house on its side | $x^\top = [1850 \;\; 3 \;\; 1974 \;\; 0.8]$, shape $1 \times 4$ | **transpose** — a flip, no arithmetic |
 | 3 | Multiply row by column, pair by pair, and add | $x^\top \theta = 290{,}700$; shapes $(1 \times 4)(4 \times 1) \to 1 \times 1$ | **inner product** |
 | 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers 1 and 4 do not match | not defined |
-| 5 | Try column times row | $(4 \times 1)(1 \times 4) \to 4 \times 4$ | **outer product**, section 5.4 |
-| 6 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
-| 7 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
+| 5 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
+| 6 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
 
 One rule — a row times a column — and one shape check that says when it applies.
 
@@ -427,7 +447,7 @@ $$
 A(a x + b z) = a\,(Ax) + b\,(Az)
 $$
 
-In words: forming a linear combination of $x$ and $z$ and then applying $A$ gives the same result as applying $A$ to each and then forming the same combination. This is the same property the inner product has in section 2.7.
+In words: forming a linear combination of $x$ and $z$ and then applying $A$ gives the same result as applying $A$ to each and then forming the same combination. This is the same property the inner product has in section 2.9.
 
 The two uses are linked by a theorem: every function from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ that satisfies this property can be written as multiplication by some $m \times n$ matrix, and multiplying by any matrix satisfies it. That is why a linear model, whatever form it is first written in, can always be computed as a matrix product.
 
@@ -447,7 +467,7 @@ The terms of this sum can be grouped in two ways: by the rows of $A$ or by its c
 
 ### 4.1 The row reading
 
-Entry $i$ of $Ax{}$ is the inner product of row $i$ of $A$ with $x$:
+Entry $i$ of $Ax{}$ is the inner product of row $i$ of $A$ with $x$: a row times a column, the rule of section 2.8. This is the first payoff of writing the inner product with a transpose. Each row of $A$ is already a row, so the same rule applies with nothing to change:
 
 $$
 Ax = \begin{bmatrix}
@@ -456,7 +476,7 @@ Ax = \begin{bmatrix}
 \qquad \text{where } a_i^\top \text{ is row } i \text{ of } A
 $$
 
-Use the three houses of section 3 as $A$, and the price list $\theta = [100,\; 5000,\; 50,\; -10000]$ of section 2.7 as the vector. Each entry of $A\theta$ prices one house:
+Use the three houses of section 3 as $A$, and the price list $\theta = [100,\; 5000,\; 50,\; -10000]$ of section 2.8 as the vector. Each entry of $A\theta$ prices one house:
 
 $$
 A\theta =
@@ -469,7 +489,7 @@ A\theta =
 \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
 $$
 
-Shapes: $(3 \times 4)\,(4 \times 1) \to 3 \times 1$. The first entry is the price of the first house, the same $290{,}700$ as in section 2.7.
+Shapes: $(3 \times 4)\,(4 \times 1) \to 3 \times 1$. The first entry is the price of the first house, the same $290{,}700$ as in section 2.8.
 
 This is what $X\theta$ means for a data matrix $X$: row $i$ of $X$ is the example $x^{(i)}$, so entry $i$ of $X\theta$ is $\theta^\top x^{(i)}$, the model's prediction for example $i$. One product gives all $n$ predictions.
 
@@ -503,7 +523,7 @@ $$
 (AB)_{ij} = \sum_{t=1}^{k} A_{it} B_{tj}
 $$
 
-This is the shape check of section 2.7 again: the inner numbers $k$ and $k$ must match, and they disappear from the result. $(m \times k)(k \times p) \to (m \times p)$.
+Each entry is the row-times-column rule of section 2.8: entry $\left(AB\right)_{ij}$ is row $i$ of $A$ times column $j$ of $B$. This is why the inner product was written with a transpose: vectors and matrices are multiplied by one rule, not two. The shape check of section 2.8 carries over too: the inner numbers $k$ and $k$ must match, and they disappear from the result, $(m \times k)(k \times p) \to (m \times p)$. When $A$ is a single row and $B$ a single column, so $m = p = 1$, the product is exactly the inner product of section 2.8.
 
 The examples below use two small matrices, so every step can be checked by hand:
 
@@ -555,7 +575,7 @@ $$
 AB = \sum_{t=1}^{k} A_{:,t}\, B_{t,:}
 $$
 
-Each term is a column times a row, the **outer product** of section 2.7, and is a full $m \times p$ matrix. On $A$ and $B$:
+Each term is a column times a row, which is new. It is the matrix product defined above with $k = 1$: the shapes are $(m \times 1)(1 \times p) \to m \times p$, and each sum in the definition has a single term, so every entry of the result is one entry of the column times one entry of the row. A column times a row is called the **outer product**, and the result is a full $m \times p$ matrix. On $A$ and $B$:
 
 $$
 \begin{bmatrix} 1 \\ 3 \end{bmatrix} \begin{bmatrix} 5 & 6 \end{bmatrix} + \begin{bmatrix} 2 \\ 4 \end{bmatrix} \begin{bmatrix} 7 & 8 \end{bmatrix}
@@ -593,7 +613,7 @@ Associativity says the two groupings give the same answer. It does not say they 
 
 ## 6. Transpose
 
-The **transpose** $A^\top$ reflects a matrix across its diagonal: row $i$ of $A$ becomes column $i$ of $A^\top$.
+Section 2.7 turned a vector from a column into a row. The **transpose** $A^\top$ of a matrix does the same to every row: row $i$ of $A$ becomes column $i$ of $A^\top$. This is also described as reflecting the matrix across its diagonal.
 
 $$
 (A^\top)_{ij} = A_{ji}
@@ -713,7 +733,7 @@ That is why the requirement is about the collection rather than about any one ex
 
 ### 8.3 The intercept
 
-The price list $\theta$ of section 2.7 prices a house whose features are all zero at \$0. Real prices need a starting amount that does not depend on any feature — a base price $b$. So the model we actually want is $b + w^\top x$, where $w$ is the list of per-feature weights. The constant $b$ is called the **intercept**, or the **bias**.
+The price list $\theta$ of section 2.8 prices a house whose features are all zero at \$0. Real prices need a starting amount that does not depend on any feature — a base price $b$. So the model we actually want is $b + w^\top x$, where $w$ is the list of per-feature weights. The constant $b$ is called the **intercept**, or the **bias**.
 
 Rather than carry $b$ separately, add a constant first feature $x_0 = 1$ to every example, and put $b$ first in $\theta$: $\theta = (b, w_1, \ldots, w_d)^\top$. Then the inner product picks up $b$ automatically:
 
