@@ -98,6 +98,7 @@ Files must render in **GitHub** (MathJax), **MarkText** (KaTeX), and the **Claud
 
 - **Inline math:** `$ ... $`
 - **Display math:** `$$ ... $$`, each delimiter on its own line, with a blank line before the opening one.
+- **Separate lines need a blank line between them.** Markdown joins consecutive lines into one paragraph, so the parts (a), (b), (c) of an exercise, written one per line with nothing between them, render as a single run of text, and the reader cannot see at a glance that there are three tasks. Put a blank line before each part.
 
 ### Prohibited
 
