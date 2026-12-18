@@ -92,12 +92,12 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 
 A learning algorithm is handed a table. Rows are things that happened — a house that sold, an email that arrived, a patient who was scanned. Columns are the **features**: the individual numbers recorded about each one. Somewhere there is also a column of outcomes, and the job is to find a rule that turns a row into its outcome.
 
-You could write that rule as a loop. For each of the $n$ rows, multiply each of the $d$ features by its weight, add them up, and record the answer. That description is correct, and it is how almost everyone first understands regression.
+You could write that rule as a loop. Give each feature a number that says how much it counts toward the outcome; that number is called the feature's **weight**. The word comes from "weighting", giving something more or less importance, not from heaviness. Then, for each of the $n$ rows, multiply each of the $d$ features by its weight, add them up, and record the answer. That description is correct, and it is how almost everyone first understands regression.
 
 It is also the wrong level of abstraction, for three reasons that will not go away:
 
 1. **It is slow.** A Python loop over a million rows is thousands of times slower than the same arithmetic dispatched to a linear algebra library, which uses cache blocking and vector instructions you are not going to write yourself.
-2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter, the standard name for a model's parameters) — it is a single object you can reason about. For example, sections 2 and 4 show that every prediction vector a linear model can produce is a linear combination of the columns of $X$, and part 4 uses exactly that fact to explain how least squares picks its fit.
+2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter) — it is a single object you can reason about. For example, sections 2 and 4 show that every prediction vector a linear model can produce is a linear combination of the columns of $X$, and part 4 uses exactly that fact to explain how least squares picks its fit.
 3. **It does not survive differentiation.** In part 1.2 you will differentiate a cost with respect to $\theta$. Differentiating $X\theta$ takes one line, using a rule from **matrix calculus** (derivatives of matrix expressions). A loop has no such rule: you would first have to rewrite it as a formula, which is the matrix expression again.
 
 So the first job is to write the table, the weights and the predictions as vectors and matrices. This subtopic covers what vectors and matrices are, what multiplying them means, and why the table of data — the design matrix — is laid out the way it is. Norms and distances are 1.1.2; subspaces and projections are 1.1.3. Here we build the objects and the product.
@@ -327,7 +327,9 @@ $$
 
 Say it "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The result is one number, called the **inner product** of $x$ and $z$, also known as the **dot product**.
 
-For a concrete inner product, pair the house $x$ with a list of weights $\theta$ — one price per unit of each feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school:
+For a concrete inner product, price the house. Give each feature a weight that is a price per unit of that feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school, since being farther from the school lowers the price. Multiplying a feature's value by its weight gives that feature's contribution to the price, and adding the four contributions gives the price.
+
+Laid out in the same four slots as the house, the weights form a vector, written $\theta$ and said "*theta*", a Greek letter. The numbers a model uses to turn an example into a prediction are called its **parameters**, and $\theta$ is the standard symbol for them. In this model the parameters are exactly the weights. Pricing the house is the inner product of $x$ and $\theta$:
 
 $$
 x^\top \theta = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
