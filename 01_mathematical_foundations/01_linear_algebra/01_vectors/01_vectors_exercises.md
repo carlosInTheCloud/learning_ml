@@ -52,7 +52,7 @@ Let $u = [0,\; 0,\; 1,\; 0]$, the change "built one year later".
 Here $\geq$, said "is at least", means "is greater than or equal to", and $x_j^2$ is $x_j$ times itself.
 
 
-&nbsp;&nbsp;(a) Prove that $x^\top 0 = 0$ for every $x \in \mathbb{R}^{d}$, where $0$ on the left is the zero vector.
+&nbsp;&nbsp;(a) Prove that $x^\top 0 = 0$ for every $x \in \mathbb{R}^{d}$, where $0{}$ on the left is the zero vector.
 &nbsp;&nbsp;(b) Prove that $x^\top x \geq 0$ for every $x \in \mathbb{R}^{d}$.
 &nbsp;&nbsp;(c) Prove that $x^\top x = 0$ only when $x$ is the zero vector.
 
@@ -78,7 +78,7 @@ With $x$ and $z$ as above, say for each product whether the row-times-column rul
 **8. A linear combination by hand.**
 Let $v_1 = [1,\; 0,\; 2]$ and $v_2 = [0,\; 1,\; -1]$, both in $\mathbb{R}^{3}$.
 
-&nbsp;&nbsp;(a) Compute $3v_1 - 2v_2$.
+&nbsp;&nbsp;(a) Compute $3{}v_1 - 2{}v_2$.
 &nbsp;&nbsp;(b) Show that $[1,\; 1,\; 2]$ is not in the span of $v_1$ and $v_2$.
 &nbsp;&nbsp;(c) Find a vector in $\mathbb{R}^{3}$, other than the zero vector, that is in the span of $v_1$ and $v_2$ and is not a multiple of either one. A multiple of $v_1$ means a scalar times $v_1$.
 
@@ -94,7 +94,7 @@ For each expression, say whether the result is a number or a vector, and if a ve
 
 &nbsp;&nbsp;(a) $3x + 2z$
 &nbsp;&nbsp;(b) $x^\top z$
-&nbsp;&nbsp;(c) $2x - z$
+&nbsp;&nbsp;(c) $2{}x - z$
 &nbsp;&nbsp;(d) $x^\top (3z)$
 
 **11. Why write the transpose?**

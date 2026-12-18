@@ -176,13 +176,13 @@ The first person means the values: the numbers this particular house takes. The 
 
 **10. What kind of object.**
 
-(a) The result is a vector with 4 entries. $3x$ and $2z$ are each a number times a vector, so each is a vector with 4 entries, and adding two vectors gives a vector. This is a linear combination.
+(a) The result is a vector with 4 entries. $3{}x$ and $2{}z$ are each a number times a vector, so each is a vector with 4 entries, and adding two vectors gives a vector. This is a linear combination.
 
 (b) The result is a number. It is a row times a column: four products of numbers, added.
 
-(c) The result is a vector with 4 entries. $2x$ is a vector, and subtracting the vector $z$ from it gives a vector: $2x - z$ is the linear combination of $x$ and $z$ with coefficients 2 and $-1$.
+(c) The result is a vector with 4 entries. $2{}x$ is a vector, and subtracting the vector $z$ from it gives a vector: $2{}x - z$ is the linear combination of $x$ and $z$ with coefficients 2 and $-1$.
 
-(d) The result is a number. $3z$ is a vector, and the inner product of two vectors is a number. By linearity in the second argument, with $a = 3$ and $b = 0$, it equals $3\, x^\top z$.
+(d) The result is a number. $3{}z$ is a vector, and the inner product of two vectors is a number. By linearity in the second argument, with $a = 3$ and $b = 0$, it equals $3\, x^\top z$.
 
 **11. Why write the transpose?**
 
