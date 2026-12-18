@@ -261,6 +261,8 @@ $$
 
 Say it "*c one v one plus c two v two, and so on up to c kay v kay*". Here $v_1, \ldots, v_k$ are any $k$ vectors of the same length, $c_1, \ldots, c_k$ are scalars called the **coefficients**, and $k$ is simply how many vectors are being combined. Scale each vector by its coefficient, then add the results.
 
+Each $v_i$ here is a whole vector, not an entry. The subscript numbers the vectors in a list, unlike $x_j$, where it numbers the entries of one vector. Each term $c_i v_i$ is a number times a vector, so it is a vector, a scaled copy of $v_i$, and adding vectors gives a vector. A linear combination is therefore a vector, with as many entries as each $v_i$.
+
 You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients 1 and 2:
 
 $$
@@ -326,6 +328,8 @@ x^\top z = \sum_{j=1}^{d} x_j z_j
 $$
 
 Say it "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The result is one number, called the **inner product** of $x$ and $z$, also known as the **dot product**.
+
+This sum looks like the linear combination of section 2.6, but the pieces are different. Here each $x_j$ and $z_j$ is a single number, an entry, so every product is a number and the sum is one number. In a linear combination each $v_i$ is a whole vector, and the result is a vector.
 
 For a concrete inner product, price the house. Give each feature a weight that is a price per unit of that feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school, since being farther from the school lowers the price. Multiplying a feature's value by its weight gives that feature's contribution to the price, and adding the four contributions gives the price.
 
