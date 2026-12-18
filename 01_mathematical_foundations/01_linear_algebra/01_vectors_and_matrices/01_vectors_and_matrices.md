@@ -110,7 +110,7 @@ So the first job is to write the table, the weights and the predictions as vecto
 
 Start with $\mathbb{R}$, said "*are*": the set of all real numbers, such as 3, $-0.5$, 1974 and $\pi$. Put a whole number $d$, said "*dee*", in the superscript, and $\mathbb{R}^{d}$, said "*are dee*", is the set of all ordered lists of exactly $d$ real numbers. Here $d$ is a count, not a set. It says how long each list is.
 
-Some members of these sets, for small $d$:
+Here are some members of these sets, for small $d$:
 
 - $\mathbb{R}^{2}$ holds pairs: $(3, -0.5)$, $(0, 0)$, $(1974, \pi)$.
 - $\mathbb{R}^{3}$ holds triples: $(1, 2, 3)$, $(-1, 0, 0.8)$.
@@ -176,7 +176,7 @@ $$
 x = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} \in \mathbb{R}^{4}
 $$
 
-so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. The same house, written as one object.
+so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. It is the same house, written as one object.
 
 This one vector already shows two requirements that data must meet before it can be written as a vector. Each feature value is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number 3 says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
 
@@ -204,7 +204,7 @@ $$
 x + z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2100 \\ 4 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-Slot by slot: $1850 + 250 = 2100$ square feet, $3 + 1 = 4$ bedrooms, and the year built and the distance to the school are untouched, because $z$ holds 0 in those slots. The result is the same house after the extension.
+Adding slot by slot gives $1850 + 250 = 2100$ square feet and $3 + 1 = 4$ bedrooms. The year built and the distance to the school are untouched, because $z$ holds 0 in those slots. The result is the same house after the extension.
 
 What made that sum meaningful is that $z$ is a *change* to a house, not a second house. Adding two houses entry by entry is perfectly legal arithmetic, but the third entry of the result would be two construction years added together — a number that means nothing. The operation never checks meaning; you do.
 
@@ -301,7 +301,7 @@ Now look at the third and fourth entries of every $c\,z$ in the table. Each one 
 | 6 | Add the house and the doubled extension | $x + 2z = [2350,\; 5,\; 1974,\; 0.8]$ | **linear combination**, with **coefficients** 1 and 2 |
 | 7 | Scale $z$ by every number $c$ | $\lbrace c\,z : c \in \mathbb{R} \rbrace$ | the **span** of $z$: exactly the vectors $[250c,\; c,\; 0,\; 0]$ |
 
-Two operations, steps 3 and 5. Everything after them is built from them.
+Steps 3 and 5 are the two operations, vector addition and scalar multiplication. Every other step in the table is built from them.
 
 ### 2.7 Rows, columns and the transpose
 
@@ -333,7 +333,7 @@ $$
 x^\top \theta = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
 $$
 
-The row on the left is $x^\top$ — the house, turned on its side. Four products, one sum, one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example.
+The row on the left is $x^\top$ — the house, turned on its side. The calculation takes four products and one sum, and gives one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example.
 
 **The shape check.** Whether two vectors can be multiplied, and what shape the result has, can be read off their shapes before any arithmetic is done. Here is the same product with the shape written under each part:
 
@@ -383,7 +383,7 @@ $$
 x^\top (a z + b w) = a\, x^\top z + b\, x^\top w
 $$
 
-Step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
+Here is the proof, step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
 
 $$
 \begin{aligned}
@@ -403,7 +403,7 @@ $$
 x^\top (\theta + w) = 203{,}500 + 15{,}000 + 98{,}700 - 8{,}000 = 309{,}200
 $$
 
-and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Same number, either order of operations.
+and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Both orders of operations give the same number.
 
 The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
 
@@ -418,7 +418,7 @@ The geometric meaning — that $x^\top z$ measures how much of $x$ points along 
 | 5 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
 | 6 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
 
-One rule — a row times a column — and one shape check that says when it applies.
+Every product in this recap uses one rule, a row times a column, and one shape check that says when the rule applies.
 
 ---
 
@@ -432,11 +432,11 @@ $$
 A = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \\ 1200 & 2 & 1990 & 2.5 \\ 2400 & 4 & 2005 & 1.2 \end{bmatrix} \in \mathbb{R}^{3 \times 4}
 $$
 
-Three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, column 2: the first house's bedroom count. $A_{31} = 2400$ is row 3, column 1: the third house's floor area.
+$A$ has three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, column 2: the first house's bedroom count. $A_{31} = 2400$ is row 3, column 1: the third house's floor area.
 
 A matrix is used in two ways in this program. Mixing the two up is a common cause of bugs in which shapes come out transposed.
 
-- **As data.** A table, as above. Row $i$ is the $i$-th example; column $j$ holds the value of feature $j$ for every example. The design matrix of section 8 is used this way.
+- **As data.** It is a table, as above. Row $i$ is the $i$-th example; column $j$ holds the value of feature $j$ for every example. The design matrix of section 8 is used this way.
 - **As a function on vectors.** $A$ takes a vector and returns another vector. Section 3.1 explains how.
 
 ### 3.1 Matrices as linear maps
@@ -489,7 +489,7 @@ A\theta =
 \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
 $$
 
-Shapes: $(3 \times 4)\,(4 \times 1) \to 3 \times 1$. The first entry is the price of the first house, the same $290{,}700$ as in section 2.8.
+The shapes are $(3 \times 4)\,(4 \times 1) \to 3 \times 1$. The first entry is the price of the first house, the same $290{,}700$ as in section 2.8.
 
 This is what $X\theta$ means for a data matrix $X$: row $i$ of $X$ is the example $x^{(i)}$, so entry $i$ of $X\theta$ is $\theta^\top x^{(i)}$, the model's prediction for example $i$. One product gives all $n$ predictions.
 
@@ -509,7 +509,7 @@ $$
 A\theta = 100 \begin{bmatrix} 1850 \\ 1200 \\ 2400 \end{bmatrix} + 5000 \begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} + 50 \begin{bmatrix} 1974 \\ 1990 \\ 2005 \end{bmatrix} - 10000 \begin{bmatrix} 0.8 \\ 2.5 \\ 1.2 \end{bmatrix} = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
 $$
 
-The same vector as the row reading gave. In general, entry $i$ of the right-hand side collects $x_j A_{ij}$ from each column $j$, which adds up to $\sum_j A_{ij} x_j$, the definition.
+This is the same vector the row reading gave. In general, entry $i$ of the right-hand side collects $x_j A_{ij}$ from each column $j$, which adds up to $\sum_j A_{ij} x_j$, the definition.
 
 The column reading answers the question *"which prediction vectors can this model produce?"* As $\theta$ ranges over every vector in $\mathbb{R}^{d}$, $X\theta$ ranges over every linear combination of the $d$ columns of $X$ — their span, from section 2.6. A prediction vector has $n$ entries, one per example, but it is built from only $d$ columns. When there are more examples than features, $d < n$, which is the usual case, most vectors with $n$ entries cannot be built this way. In particular, the vector $y$ of true prices usually cannot be produced exactly by any choice of $\theta$. Least squares, in part 4, chooses the producible vector closest to $y$; 1.1.3 shows how to find it.
 
@@ -711,7 +711,7 @@ $$
 
 Say it as "*capital X is in are, en by dee; row i of X is x i transpose*". The symbol $x^{(i)}$ is read "*x i*" — the parentheses around the index are there precisely so it is not mistaken for a power, since $x^2$ and $x^{(2)}$ mean entirely different things: the square of $x$, and the second example.
 
-$n$ examples down, $d$ features across. Examples are **rows**. The three houses of section 3 are a design matrix with $n = 3$ and $d = 4$. NumPy, pandas, and scikit-learn use the same layout, so the mathematics and the code agree without a transpose between them. Some textbooks and papers use the opposite layout, with examples as columns; code written for one layout and run on data in the other can run without any error and return wrong results, as section 11 shows.
+$X$ has $n$ examples down and $d$ features across, so examples are **rows**. The three houses of section 3 are a design matrix with $n = 3$ and $d = 4$. NumPy, pandas, and scikit-learn use the same layout, so the mathematics and the code agree without a transpose between them. Some textbooks and papers use the opposite layout, with examples as columns; code written for one layout and run on data in the other can run without any error and return wrong results, as section 11 shows.
 
 ### 8.1 Column and row, and why they swap
 
@@ -741,7 +741,7 @@ $$
 \theta^\top x = b \cdot 1 + w_1 x_1 + \cdots + w_d x_d = b + w^\top x
 $$
 
-On the house, with a base price of \$20,000: $x = [1,\; 1850,\; 3,\; 1974,\; 0.8]$ and $\theta = [20000,\; 100,\; 5000,\; 50,\; -10000]$, so $\theta^\top x = 20{,}000 + 290{,}700 = 310{,}700$.
+For the house, with a base price of \$20,000, the two vectors are $x = [1,\; 1850,\; 3,\; 1974,\; 0.8]$ and $\theta = [20000,\; 100,\; 5000,\; 50,\; -10000]$, so $\theta^\top x = 20{,}000 + 290{,}700 = 310{,}700$.
 
 A function of the form $b + w^\top x$ — linear plus a constant — is called **affine**. Adding the column of ones turns the affine model into a single inner product, at the cost of one extra column. From here on, $d$ includes that column of ones. `add_intercept` in the implementation adds it.
 
@@ -803,8 +803,8 @@ X^\top X \theta
 X \in \mathbb{R}^{n \times d},\ \theta \in \mathbb{R}^{d}
 $$
 
-- **Left to right:** form $X^\top X$ at $O(nd^2)$, then multiply it by $\theta$ at $O(d^2)$. Total $O(nd^2)$.
-- **Right to left:** form $X\theta$ at $O(nd){}$, then $X^\top(X\theta)$ at $O(nd){}$. Total $O(nd){}$.
+- **Left to right:** form $X^\top X$ at $O(nd^2)$, then multiply it by $\theta$ at $O(d^2)$. The total is $O(nd^2)$.
+- **Right to left:** form $X\theta$ at $O(nd){}$, then $X^\top(X\theta)$ at $O(nd){}$. The total is $O(nd){}$.
 
 With $n = 10^6$ and $d = 100$, that is about $10^{10}$ operations against about $10^{8}$: a hundredfold difference from moving the parentheses, with identical output. Methods that improve $\theta$ one step at a time, such as gradient descent in topic 1.4 and part 4, need this product at every step and use the second grouping. Forming $X^\top X$ once and reusing it is better when you need the product many times with the same $X$ and different $\theta$ and $d$ is small. Which grouping is faster depends on how the product is used, so it is a decision to make deliberately, not one to leave to the order in which the formula happened to be written.
 
@@ -812,7 +812,7 @@ With $n = 10^6$ and $d = 100$, that is about $10^{10}$ operations against about 
 
 ## 10. Implementation
 
-Five functions, in `vectors_and_matrices.py`. The two products must be built out of elementwise multiplication and summation — no `@`, no `np.dot`, no `np.einsum`. A test reads the source and enforces it, because the exercise is to build the operation, not to call one that already exists.
+There are five functions to write, in `vectors_and_matrices.py`. The two products must be built out of elementwise multiplication and summation — no `@`, no `np.dot`, no `np.einsum`. A test reads the source and enforces it, because the exercise is to build the operation, not to call one that already exists.
 
 ### 10.1 `matmul` and broadcasting
 
@@ -844,7 +844,7 @@ The remaining three functions compute the objects of section 8: `add_intercept` 
 ## 11. Where this breaks
 
 - **Silent broadcasting.** NumPy computes `A * B` elementwise. If you meant `A @ B` and the shapes happen to broadcast, you get a wrong answer and no error. Checking shapes with `assert` statements catches this.
-- **`(n,)` is not `(n, 1)`.** A one-dimensional array is neither a row nor a column, and NumPy treats it differently from both. `X @ theta` with `theta` of shape `(d,)` returns shape `(n,)`; with `theta` of shape `(d, 1)` it returns `(n, 1)`. Subtracting an `(n,)` array from an `(n, 1)` array broadcasts to an `(n, n)` array instead of a vector — wrong, and for large $n$ large enough to exhaust memory.
+- **`(n,)` is not `(n, 1)`.** A one-dimensional array is neither a row nor a column, and NumPy treats it differently from both. `X @ theta` with `theta` of shape `(d,)` returns shape `(n,)`; with `theta` of shape `(d, 1)` it returns `(n, 1)`. Subtracting an `(n,)` array from an `(n, 1)` array broadcasts to an `(n, n)` array instead of a vector. The result is wrong, and for large $n$ it is big enough to exhaust memory.
 - **Transposed conventions.** Code written for a $d \times n$ design matrix runs without error on an $n \times d$ one only when $n = d$. Test on data that is not square, so the mismatch shows up as an error.
 - **Collinear columns.** If one feature is a copy of another, or an exact linear combination of others, then $X^\top X$ has no inverse — it is **singular**, the matrix version of dividing by zero. Inverses are defined later in this topic. Nothing in this subtopic fails, but fitting the model in part 4 needs that inverse. The test suite includes this case so you see it now.
 - **Same value, different cost.** $\left(AB\right)C$ and $A(BC){}$ give the same result and can differ in running time by orders of magnitude (section 9.2). NumPy evaluates a chain of `@` in the order written and will not regroup it for you.
@@ -853,14 +853,14 @@ The remaining three functions compute the objects of section 8: `add_intercept` 
 
 ## 12. Check yourself
 
-Answer without looking back. If one needs the text, reread the section it comes from.
+Answer without looking back. If a question sends you back to the text, reread the section it comes from.
 
 1. State the two readings of $Ax{}$, and say which one answers "what predictions can this model produce?"
 2. Why does $(AB)^\top = B^\top A^\top$ reverse the order? Give the shape argument, not the entry-wise proof.
 3. $X$ is $n \times d$. What are the shapes of $X^\top X$ and $XX^\top$, and which one do you want when $n$ is a million?
 4. Write $X^\top X$ as a sum over examples. Which reading of the matrix product gives it?
-5. Why is $\theta^\top X^\top X \theta \geq 0$ for every $\theta$? One line.
-6. You need $X^\top X\theta$ once, with $n = 10^6$ and $d = 50$. Which grouping, and how many operations does each take?
+5. Why is $\theta^\top X^\top X \theta \geq 0$ for every $\theta$? Answer in one line.
+6. You need $X^\top X\theta$ once, with $n = 10^6$ and $d = 50$. Which grouping should you use, and how many operations does each take?
 7. What exactly goes wrong if you pass a `(d, 1)` array where the code expects `(d,)`?
 
 ---
