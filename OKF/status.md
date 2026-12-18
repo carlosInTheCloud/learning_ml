@@ -62,6 +62,10 @@ The reader has read **through section 2** of the theory file. Sections 3 onward 
 
 So: the early sections have been through five rounds of correction and the later ones through none. Do not infer from the polish of section 2 that section 8 is in the same condition.
 
+### Owed when the review reaches them
+
+- **Section 10 must teach the NumPy it uses.** Since December 2026 [goal.md](goal.md) assumes working Python but not NumPy, so whatever a subtopic needs from NumPy is taught where it is first used. Section 10 already explains broadcasting, but it uses arrays, `.shape`, indexing and slicing (`A[i, j]`, `A[:, j]`), `None` to add an axis, and `.sum(axis=1)` without introducing them. Add a subsection **10.1 Arrays, shapes and axes** covering only those, each with a one-line example on the $2 \times 2$ matrix $A$ from section 5, and tied to the notation it matches ($A_{ij}$, $A_{:,j}$, the shapes of section 2.7). The existing 10.1 to 10.3 move down one, and the contents list follows.
+
 ---
 
 ## Open questions
