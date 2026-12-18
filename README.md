@@ -20,24 +20,25 @@ The standing rules for this repository live in [`OKF/`](OKF/):
 
 ## Progress
 
-**1 / 143 core** subtopics complete &nbsp;·&nbsp; **0 / 35 extension** &nbsp;·&nbsp; 178 total
+**2 / 144 core** subtopics complete &nbsp;·&nbsp; **0 / 35 extension** &nbsp;·&nbsp; 179 total
 
 Unmarked entries are **core** — the critical path. Entries marked *ext* are safely deferrable on a first pass;
 nothing later in the program derives from them.
 
 ### 1. Mathematical Foundations
 
-`25 core` &nbsp; `4 extension`
+`26 core` &nbsp; `4 extension`
 
 **1.1 Linear Algebra**
 
-- [x] 1.1.1 Vectors and matrices
-- [ ] 1.1.2 Matrix operations and norms
-- [ ] 1.1.3 Projections and subspaces
-- [ ] 1.1.4 Quadratic forms and positive definiteness
-- [ ] 1.1.5 Eigenvalues and eigenvectors
-- [ ] 1.1.6 Singular value decomposition
-- [ ] 1.1.7 Matrix factorization *(ext)*
+- [x] 1.1.1 Vectors
+- [x] 1.1.2 Matrices
+- [ ] 1.1.3 Matrix operations and norms
+- [ ] 1.1.4 Projections and subspaces
+- [ ] 1.1.5 Quadratic forms and positive definiteness
+- [ ] 1.1.6 Eigenvalues and eigenvectors
+- [ ] 1.1.7 Singular value decomposition
+- [ ] 1.1.8 Matrix factorization *(ext)*
 
 **1.2 Calculus**
 

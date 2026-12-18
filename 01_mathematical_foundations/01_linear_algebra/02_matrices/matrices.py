@@ -9,7 +9,7 @@ that is the whole exercise. The later functions may use `@` freely.
 
 Run the tests with:
 
-    pytest 01_mathematical_foundations/01_linear_algebra/01_vectors_and_matrices
+    pytest 01_mathematical_foundations/01_linear_algebra/02_matrices
 """
 
 import numpy as np

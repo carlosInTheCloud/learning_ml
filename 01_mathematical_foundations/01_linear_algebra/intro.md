@@ -28,17 +28,18 @@ Working Python. No earlier topic is needed: this topic opens the program.
 
 | | Subtopic | Status |
 |---|---|---|
-| 1.1.1 | [Vectors and matrices](01_vectors_and_matrices/01_vectors_and_matrices.md) | Core · **available** |
-| 1.1.2 | Matrix operations and norms | Core |
-| 1.1.3 | Projections and subspaces | Core |
-| 1.1.4 | Quadratic forms and positive definiteness | Core |
-| 1.1.5 | Eigenvalues and eigenvectors | Core |
-| 1.1.6 | Singular value decomposition | Core |
-| 1.1.7 | Matrix factorization | Extension |
+| 1.1.1 | [Vectors](01_vectors/01_vectors.md) | Core · **available** |
+| 1.1.2 | [Matrices](02_matrices/02_matrices.md) | Core · **available** |
+| 1.1.3 | Matrix operations and norms | Core |
+| 1.1.4 | Projections and subspaces | Core |
+| 1.1.5 | Quadratic forms and positive definiteness | Core |
+| 1.1.6 | Eigenvalues and eigenvectors | Core |
+| 1.1.7 | Singular value decomposition | Core |
+| 1.1.8 | Matrix factorization | Extension |
 
 ## Where it is used
 
-- **1.1.1** sets how a dataset is stored as a matrix — one row per example, one column per feature, called the design matrix — and every later subtopic uses that layout. It also introduces the Gram matrix $X^\top X$, which appears again in 4.1.1 in the equations that give the best-fitting line (the normal equations).
-- **1.1.3** shows that fitting a line by least squares amounts to dropping a perpendicular onto a flat surface (a projection). Linear regression in 4.1.1 uses that picture to explain what the fit is doing.
-- **1.1.4** proves a property of matrices, positive semi-definiteness, which is what guarantees that the least squares error has a lowest point. The results on convex functions in 1.4.1 rely on the same property.
-- **1.1.5** and **1.1.6** develop the eigendecomposition and the SVD, which principal component analysis in 7.3.1 and 7.3.2 uses to find the directions along which a dataset varies most.
+- **1.1.2** sets how a dataset is stored as a matrix — one row per example, one column per feature, called the design matrix — and every later subtopic uses that layout. It also introduces the Gram matrix $X^\top X$, which appears again in 4.1.1 in the equations that give the best-fitting line (the normal equations).
+- **1.1.4** shows that fitting a line by least squares amounts to dropping a perpendicular onto a flat surface (a projection). Linear regression in 4.1.1 uses that picture to explain what the fit is doing.
+- **1.1.5** proves a property of matrices, positive semi-definiteness, which is what guarantees that the least squares error has a lowest point. The results on convex functions in 1.4.1 rely on the same property.
+- **1.1.6** and **1.1.7** develop the eigendecomposition and the SVD, which principal component analysis in 7.3.1 and 7.3.2 uses to find the directions along which a dataset varies most.

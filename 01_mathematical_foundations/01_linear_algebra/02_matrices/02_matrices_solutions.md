@@ -1,6 +1,6 @@
-# 1.1.1 Vectors and Matrices — Solutions
+# 1.1.2 Matrices — Solutions
 
-Solutions to [the exercises](01_vectors_and_matrices_exercises.md), in the same order and numbering.
+Solutions to [the exercises](02_matrices_exercises.md), in the same order and numbering.
 
 ---
 
@@ -215,7 +215,7 @@ $\blacksquare$
 
 ($\Rightarrow$) Suppose the sum is 0. Every term is non-negative, so a single strictly positive term would make the total strictly positive. Hence every term is zero, so $(X\theta)_i = 0$ for all $i$, so $X\theta = 0$. $\blacksquare$
 
-So $X^\top X$ is positive semi-definite — its quadratic form is never negative — but the quadratic form can still equal zero at a nonzero $\theta$: exactly when $X\theta = 0$. A matrix whose quadratic form is zero only at $\theta = 0$ is called **positive definite**. By (c), $X^\top X$ is positive definite exactly when no nonzero $\theta$ gives $X\theta = 0$. Topic 1.1.4 develops both ideas.
+So $X^\top X$ is positive semi-definite — its quadratic form is never negative — but the quadratic form can still equal zero at a nonzero $\theta$: exactly when $X\theta = 0$. A matrix whose quadratic form is zero only at $\theta = 0$ is called **positive definite**. By (c), $X^\top X$ is positive definite exactly when no nonzero $\theta$ gives $X\theta = 0$. Topic 1.1.5 develops both ideas.
 
 **(d)** $\star$ Take
 
@@ -327,7 +327,7 @@ Square test data hides all of it. If $n = d$ then $X$ and $X^\top$ have the same
 
 **When it is right:** whenever you will solve with the same $X$ many times. Ridge regression over a grid of twenty values of $\lambda$ needs $X^\top X + \lambda I$ for each; forming the $O(nd^2)$ Gram matrix once and reusing it costs far less than twenty passes over the data. The same applies to any direct solver used repeatedly with different right-hand sides. The resource being conserved is **time**, and the saving comes from amortizing one expensive pass over many cheap solves.
 
-**When it is wrong despite reuse:** every matrix has a **condition number**, written $\kappa$ (\"*kappa*\"), which measures how close its columns are to being linearly dependent; the larger it is, the more correct digits are lost when solving equations with that matrix. Forming $X^\top X$ squares it: if $X$ has condition number $\kappa$, then $X^\top X$ has $\kappa^2$, so roughly twice as many digits are lost before the solve even begins. On data whose columns are nearly dependent, that can leave too few correct digits for the answer to be usable. Methods that factor $X$ itself — the QR factorization, or the SVD of 1.1.6 — avoid the squaring. The resource that runs out here is **precision**: the answer is not slow, it is wrong.
+**When it is wrong despite reuse:** every matrix has a **condition number**, written $\kappa$ (\"*kappa*\"), which measures how close its columns are to being linearly dependent; the larger it is, the more correct digits are lost when solving equations with that matrix. Forming $X^\top X$ squares it: if $X$ has condition number $\kappa$, then $X^\top X$ has $\kappa^2$, so roughly twice as many digits are lost before the solve even begins. On data whose columns are nearly dependent, that can leave too few correct digits for the answer to be usable. Methods that factor $X$ itself — the QR factorization, or the SVD of 1.1.7 — avoid the squaring. The resource that runs out here is **precision**: the answer is not slow, it is wrong.
 
 A third case is worth naming: when $d$ is very large, $X^\top X$ has $d^2$ entries and simply may not fit. There the resource is **memory**, and iterative methods that only ever compute $X^\top(Xv)$ are the only option.
 

@@ -18,13 +18,14 @@ Subtopics marked ***extension*** are safely deferrable on a first pass: nothing 
 1. **Mathematical Foundations**
 Prerequisites for everything that follows. Covered only where later parts consume them, but covered to full depth where they do.
    1. Linear Algebra
-      1. Vectors and matrices
-      2. Matrix operations and norms
-      3. Projections and subspaces
-      4. Quadratic forms and positive definiteness
-      5. Eigenvalues and eigenvectors
-      6. Singular value decomposition
-      7. Matrix factorization — *extension*
+      1. Vectors
+      2. Matrices
+      3. Matrix operations and norms
+      4. Projections and subspaces
+      5. Quadratic forms and positive definiteness
+      6. Eigenvalues and eigenvectors
+      7. Singular value decomposition
+      8. Matrix factorization — *extension*
    2. Calculus
       1. Partial derivatives
       2. Gradients and directional derivatives

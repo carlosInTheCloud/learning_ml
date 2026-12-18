@@ -1,9 +1,9 @@
-"""Tests for 1.1.1 Vectors and matrices.
+"""Tests for 1.1.2 Matrices.
 
 These run against the stub, so they fail until you implement it. Passing the
 whole suite is what "completed the subtopic" means.
 
-    pytest 01_mathematical_foundations/01_linear_algebra/01_vectors_and_matrices
+    pytest 01_mathematical_foundations/01_linear_algebra/02_matrices
 """
 
 import ast
@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from mlfs import make_linear_data
-from vectors_and_matrices import add_intercept, gram, matmul, matmul_outer, predict
+from matrices import add_intercept, gram, matmul, matmul_outer, predict
 
 RNG_SEED = 0
 TOL = 1e-12  # float64 products of well-scaled data: well above rounding error, well below any real mistake
@@ -85,7 +85,7 @@ def test_matmul_is_constructed_rather_than_called(name):
     rather than the output: a correct answer that calls the operator is not an
     answer to this exercise.
     """
-    source = (pathlib.Path(__file__).parent / "vectors_and_matrices.py").read_text()
+    source = (pathlib.Path(__file__).parent / "matrices.py").read_text()
     fn_node = next(
         node for node in ast.parse(source).body
         if isinstance(node, ast.FunctionDef) and node.name == name
@@ -187,7 +187,7 @@ def test_gram_quadratic_form_is_never_negative():
     """theta^T X^T X theta = (X theta)^T (X theta) >= 0, for any theta.
 
     The Gram matrix is positive semi-definite, which is why the least squares
-    cost has a lowest point. Developed in full in 1.1.4.
+    cost has a lowest point. Developed in full in 1.1.5.
     """
     rng = np.random.default_rng(RNG_SEED)
     X, _, _ = make_linear_data(n=40, d=6, rng=rng)

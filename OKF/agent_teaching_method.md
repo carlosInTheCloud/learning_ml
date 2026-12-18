@@ -20,6 +20,16 @@ trigger: always_on
 
 Defining the subtopic as the leaf keeps the rule uniform across a ragged tree. Where a part's children are already leaves, that part is also the topic.
 
+### Sizing a subtopic
+
+**A subtopic is one goal the reader can finish: its reading and its exercises.** Finishing one should feel like an accomplishment, not a stopping point in the middle of something.
+
+- **It ends at a milestone the reader can name.** At the end they can say what they can now do: "compute inner products, form linear combinations and spans, and prove linearity". A natural cut is where a running example ends. 1.1.1 Vectors ends with one house priced by an inner product; 1.1.2 Matrices starts by stacking three houses into a table.
+- **It is too big** when it carries more than one running example to completion, or asks for more than about an hour of reading before its exercises. Split it at a milestone.
+- **It is too small** when it cannot support exercises of its own: at least one derivation or proof, one computation, and one conceptual question. A piece that cannot is kept with its neighbor. One concept is not one subtopic.
+- **Every subtopic has its own exercises and solutions,** and they test only that subtopic.
+- **The program outline follows the material.** When a subtopic turns out too big or too small as it is written, [overall_program.md](overall_program.md) is split or merged to match, and everything after it renumbered, before the next subtopic is written. Renumbering is cheapest while nothing later exists. 1.1.1 *Vectors and matrices* was split this way into 1.1.1 *Vectors* and 1.1.2 *Matrices*, in December 2026.
+
 ## 2. Directory layout
 
 ```
