@@ -21,6 +21,8 @@ The curriculum, lessons, labs, and code in this repository prioritize first-prin
 
 A working practitioner with real quantitative background that has gone rusty. Linear algebra was once solid; calculus is remembered through limits, derivatives, and the chain rule, and thins out after that.
 
+**Programming:** working Python is assumed. NumPy is not: whatever a subtopic needs from it, from creating arrays onward, is taught where it is first used.
+
 This sets the depth of **Part 1, Mathematical Foundations**: a refresher, but a rigorous one, aimed squarely at the ML material downstream. Part 1 covers a result only where a later part consumes it — and where it does, covers it to full depth rather than gesturing at it. Eigendecomposition is derived because PCA and optimization landscapes need it; matrix calculus gets its own treatment because backpropagation is unforgiving without it. Topics no later part uses are marked as extensions, not expanded.
 
 Nothing outside Part 1 assumes mathematics that Part 1 did not establish.

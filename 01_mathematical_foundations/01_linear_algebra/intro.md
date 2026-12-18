@@ -22,7 +22,7 @@ By the end of this topic you should be able to do the following. Several terms h
 
 ## Prerequisites
 
-None. This topic opens the program.
+Working Python. No earlier topic is needed: this topic opens the program.
 
 ## Syllabus
 

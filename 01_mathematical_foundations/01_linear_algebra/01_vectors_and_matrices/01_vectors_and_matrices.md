@@ -2,7 +2,7 @@
 
 **Part 1 — Mathematical Foundations · Topic 1.1 — Linear Algebra · Core**
 
-**Prerequisites:** none. This is the first subtopic of the program.
+**Prerequisites:** working Python. No earlier subtopic is needed: this is the first subtopic of the program.
 
 ---
 
@@ -383,13 +383,33 @@ $$
 
 That is the same number as $x^\top \theta$.
 
-**Linear in each argument.** The two vectors going into an inner product are its **arguments**, as with the inputs to a function. Being **linear** in an argument means you can form a linear combination first and take the inner product after, or take the inner products first and form the same linear combination after — the answer is the same. For any $z, w \in \mathbb{R}^{d}$ and any scalars $a$ and $b$:
+**Linear in each argument.** An inner product $x^\top z$ takes two vectors, one on each side of the product. An input to an operation is called an **argument**, so the inner product has two arguments, $x$ and $z$. In everyday use "argument" means a disagreement or a line of reasoning; here it means only an input. Linearity is about what happens when one argument is itself a linear combination.
+
+Keep the left argument fixed as $x$. In the right argument, put a linear combination $a z + b w$ of two other vectors $z$ and $w$, where $a$ and $b$ are scalars. Three vectors are now involved, $x$, $z$ and $w$, all in $\mathbb{R}^{d}$. Being **linear** in the right argument means you get the same number either way: form the combination first and take one inner product with $x$, or take the inner products of $x$ with $z$ and with $w$ first and combine those two numbers with the same $a$ and $b$:
 
 $$
 x^\top (a z + b w) = a\, x^\top z + b\, x^\top w
 $$
 
-Here is the proof, step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
+For example, take the house again, and add a second list of weights, $w = [10,\; 0,\; 0,\; 0]$: a premium of \$10 per square foot. In the statement above, $z$ is the price list $\theta$, $w$ is this premium, and $a = b = 1$, so it says
+
+$$
+x^\top (\theta + w) = x^\top \theta + x^\top w
+$$
+
+Work out the two sides separately.
+
+- **Combine first, then price.** Adding the two lists gives $\theta + w = [110,\; 5000,\; 50,\; -10000]$. Pricing the house under it gives
+
+$$
+x^\top (\theta + w) = 1850 \cdot 110 + 3 \cdot 5000 + 1974 \cdot 50 - 0.8 \cdot 10000 = 309{,}200
+$$
+
+- **Price first, then combine.** The house under $\theta$ alone is $290{,}700$, from section 2.8. Under $w$ alone it is $1850 \cdot 10 = 18{,}500$, because the other three weights are 0. Adding the two prices gives $290{,}700 + 18{,}500 = 309{,}200$.
+
+Both orders give the same number, \$309,200.
+
+Here is the proof that this holds for every $x$, $z$, $w$, $a$ and $b$, step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
 
 $$
 \begin{aligned}
@@ -402,14 +422,6 @@ x^\top (a z + b w) &= \sum_{j=1}^{d} x_j \left( a z_j + b w_j \right) && \text{d
 $$
 
 The third line is the step that does the work: a sum whose every term has two pieces equals two separate sums, one for each piece, added. That is linearity in the second argument; linearity in the first then follows from symmetry.
-
-On the house: add a second price list, $w = [10,\; 0,\; 0,\; 0]$ — a premium of \$10 per square foot — so $x^\top w = 1850 \cdot 10 = 18{,}500$. Take $a = b = 1$. Pricing the house under the combined list $\theta + w = [110,\; 5000,\; 50,\; -10000]$ gives
-
-$$
-x^\top (\theta + w) = 203{,}500 + 15{,}000 + 98{,}700 - 8{,}000 = 309{,}200
-$$
-
-and pricing it under each list separately and adding gives $290{,}700 + 18{,}500 = 309{,}200$. Both orders of operations give the same number.
 
 The geometric meaning — that $x^\top z$ measures how much of $x$ points along $z$ — is developed in 1.1.2, where it is needed. Here it is a sum of products, and that is enough.
 
