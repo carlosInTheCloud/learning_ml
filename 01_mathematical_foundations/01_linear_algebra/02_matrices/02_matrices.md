@@ -9,12 +9,13 @@
 ## Contents
 
 - [Symbols in this subtopic](#symbols-in-this-subtopic)
-- [1. From one house to a table](#1-from-one-house-to-a-table)
+- [1. Why matrices are needed](#1-why-matrices-are-needed)
 - [2. Matrices](#2-matrices)
-  - [2.1 Matrices as linear maps](#21-matrices-as-linear-maps)
 - [3. The matrix–vector product](#3-the-matrixvector-product)
   - [3.1 The row reading](#31-the-row-reading)
   - [3.2 The column reading](#32-the-column-reading)
+  - [3.3 Matrices as functions](#33-matrices-as-functions)
+  - [3.4 Linear maps](#34-linear-maps)
 - [4. The matrix–matrix product](#4-the-matrixmatrix-product)
   - [4.1 Reading 1: entries as inner products](#41-reading-1-entries-as-inner-products)
   - [4.2 Reading 2: columns, and composition](#42-reading-2-columns-and-composition)
@@ -69,7 +70,7 @@ Every symbol used below, how to say it, and what to call it out loud. Symbols ca
 
 ---
 
-## 1. From one house to a table
+## 1. Why matrices are needed
 
 In 1.1.1 one house became a vector $x$, and a list of weights $\theta$ priced it with the inner product $x^\top \theta$: one number, \$290,700. A dataset holds many houses, and a model has to price all of them. Stacking the houses one per row gives a table of numbers, called a **matrix**, and pricing every house at once becomes a single product of that table with $\theta$, written $X\theta$.
 
@@ -89,22 +90,7 @@ $$
 
 $A$ has three rows and four columns, so $m = 3$ and $n = 4$. $A_{12} = 3$ is row 1, column 2: the first house's bedroom count. $A_{31} = 2400$ is row 3, column 1: the third house's floor area.
 
-A matrix is used in two ways in this program. Mixing the two up is a common cause of bugs in which shapes come out transposed.
-
-- **As data.** It is a table, as above. Row $i$ is the $i$-th example; column $j$ holds the value of feature $j$ for every example. The design matrix of section 7 is used this way.
-- **As a function on vectors.** $A$ takes a vector and returns another vector. Section 2.1 explains how.
-
-### 2.1 Matrices as linear maps
-
-Multiplying $A$ by a vector $x$ with $n$ entries gives a new vector $Ax{}$ with $m$ entries; section 3 defines how. So $A$ can be treated as a function that takes a vector in $\mathbb{R}^{n}$ and returns a vector in $\mathbb{R}^{m}$. A function of this kind is called a **linear map**, because it satisfies
-
-$$
-A(a x + b z) = a\,(Ax) + b\,(Az)
-$$
-
-In words: forming a linear combination of $x$ and $z$ and then applying $A$ gives the same result as applying $A$ to each and then forming the same combination. This is the same property the inner product has in section 2.9 of 1.1.1.
-
-The two uses are linked by a theorem: every function from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ that satisfies this property can be written as multiplication by some $m \times n$ matrix, and multiplying by any matrix satisfies it. That is why a linear model, whatever form it is first written in, can always be computed as a matrix product.
+Writing the two indices side by side works only while each is a single digit. In a $300 \times 300$ matrix, $A_{1219}$ could mean row 12, column 19, or row 1, column 219, or row 121, column 9. So when either index has more than one digit, or is an expression such as $j + 1$, a comma separates them: $A_{12,19}$ is row 12, column 19, and $A_{i,j+1}$ is row $i$, the column after $j$. The comma is always allowed, so $A_{3,1}$ and $A_{31}$ name the same entry; it is left out only when nothing can be misread.
 
 ---
 
@@ -168,6 +154,57 @@ This is the same vector the row reading gave. In general, entry $i$ of the right
 
 The column reading answers the question *"which prediction vectors can this model produce?"* As $\theta$ ranges over every vector in $\mathbb{R}^{d}$, $X\theta$ ranges over every linear combination of the $d$ columns of $X$ — their span, from section 2.6 of 1.1.1. A prediction vector has $n$ entries, one per example, but it is built from only $d$ columns. When there are more examples than features, $d < n$, which is the usual case, most vectors with $n$ entries cannot be built this way. In particular, the vector $y$ of true prices usually cannot be produced exactly by any choice of $\theta$. Least squares, in part 4, chooses the producible vector closest to $y$; 1.1.4 shows how to find it.
 
+### 3.3 Matrices as functions
+
+The house table $A$ has now been used in two ways. In section 2 it held data: one row per house, one column per feature. In section 3.1 it did something: multiplying it by the price list $\theta$, a vector with 4 entries, returned $A\theta$, a vector with 3 entries, one price per house. Any other list of 4 weights can go in the same way, and 3 prices come out.
+
+A rule that takes an input and returns exactly one output for it is called a **function**. A Python function that takes a list and returns a list is one; the mathematical word means the same thing. So multiplying by the house table is a function: it takes any vector in $\mathbb{R}^{4}$ and returns a vector in $\mathbb{R}^{3}$.
+
+The same holds for every matrix, not only the house table. A matrix $A \in \mathbb{R}^{m \times n}$ takes a vector with $n$ entries, one per column, and returns a vector with $m$ entries, one per row. Both ways of using a matrix, as a table of data and as a function on vectors, are standard throughout linear algebra and machine learning, and the same matrix is often used both ways at once, as the house table was.
+
+### 3.4 Linear maps
+
+The function given by a matrix has the property the inner product has in section 2.9 of 1.1.1: combining two inputs first and then applying the function gives the same result as applying it to each input and then combining the two outputs.
+
+For example, take the premium $w = [10,\; 0,\; 0,\; 0]$ from section 2.9 of 1.1.1, \$10 per square foot, and add it to the price list $\theta$:
+
+- **Combine first, then multiply.** The combined list is $\theta + w = [110,\; 5000,\; 50,\; -10000]$, and
+
+$$
+A\left(\theta + w\right) = \begin{bmatrix}
+1850 \cdot 110 + 3 \cdot 5000 + 1974 \cdot 50 - 0.8 \cdot 10000 \\
+1200 \cdot 110 + 2 \cdot 5000 + 1990 \cdot 50 - 2.5 \cdot 10000 \\
+2400 \cdot 110 + 4 \cdot 5000 + 2005 \cdot 50 - 1.2 \cdot 10000
+\end{bmatrix} = \begin{bmatrix} 309{,}200 \\ 216{,}500 \\ 372{,}250 \end{bmatrix}
+$$
+
+- **Multiply first, then combine.** $A\theta$ is the three prices from section 3.1. $Aw{}$ is 10 times each floor area, because the other three weights are 0. Adding the two gives
+
+$$
+A\theta + Aw = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix} + \begin{bmatrix} 18{,}500 \\ 12{,}000 \\ 24{,}000 \end{bmatrix} = \begin{bmatrix} 309{,}200 \\ 216{,}500 \\ 372{,}250 \end{bmatrix}
+$$
+
+Both orders give the same three prices. In general, for any matrix $A \in \mathbb{R}^{m \times n}$, any vectors $x, z \in \mathbb{R}^{n}$ and any scalars $c_1$ and $c_2$,
+
+$$
+A\left(c_1 x + c_2 z\right) = c_1 Ax + c_2 Az
+$$
+
+The example above is this statement with $x = \theta$, $z = w$ and $c_1 = c_2 = 1$. The proof works one entry at a time, using the row reading of section 3.1. Write $a_i^\top$ for row $i$ of $A$:
+
+$$
+\begin{aligned}
+\left(A\left(c_1 x + c_2 z\right)\right)_i &= a_i^\top \left(c_1 x + c_2 z\right) && \text{row reading} \\
+&= c_1\, a_i^\top x + c_2\, a_i^\top z && \text{the inner product is linear in its second argument (1.1.1, section 2.9)} \\
+&= c_1 \left(Ax\right)_i + c_2 \left(Az\right)_i && \text{row reading, for } x \text{ and for } z \\
+&= \left(c_1 Ax + c_2 Az\right)_i && \text{definition of vector addition and scalar multiplication}
+\end{aligned}
+$$
+
+The two sides agree in every entry $i$, so they are equal.
+
+A function with this property is called **linear**, and a linear function that takes vectors to vectors is called a **linear map**. "Map" here is only another word for function, as in "the function maps each input to its output"; it has nothing to do with a map of a place. Some texts say **linear transformation** instead. All three names mean the same thing, and multiplying by a matrix is always one.
+
 ---
 
 ## 4. The matrix–matrix product
@@ -210,7 +247,7 @@ $$
 
 which is column 1 of $AB{}$. So a matrix product is the matrix–vector product of section 3, done once for each column of $B$.
 
-This reading also shows what $AB{}$ does as a function (section 2). Multiplying a vector $v$ by $AB{}$ gives the same result as multiplying it by $B$ first and then by $A$: $\left(AB\right)v = A(Bv)$. Applying one function to the output of another is called **composition**, so $AB{}$ is the composition of the two linear maps, with $B$ applied first.
+This reading also shows what $AB{}$ does as a function (section 3.3). Multiplying a vector $v$ by $AB{}$ gives the same result as multiplying it by $B$ first and then by $A$: $\left(AB\right)v = A(Bv)$. Applying one function to the output of another is called **composition**, so $AB{}$ is the composition of the two linear maps, with $B$ applied first.
 
 ### 4.3 Reading 3: rows
 
