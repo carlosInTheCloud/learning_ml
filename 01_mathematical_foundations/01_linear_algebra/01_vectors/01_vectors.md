@@ -142,10 +142,10 @@ So any one example of each kind is described by $d = 4$ values. Notice that the 
 Take one house. Its four feature values, in the order of the table, form the vector
 
 $$
-x = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} \in \mathbb{R}^{4}
+x = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} \in \mathbb{R}^{4}
 $$
 
-so $x_1 = 1850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. It is the same house, written as one object.
+so $x_1 = 1{,}850$ is its floor area, $x_2 = 3$ its bedroom count, $x_3 = 1974$ the year it was built, and $x_4 = 0.8$ its distance to a school. It is the same house, written as one object.
 
 This one vector already shows two requirements that data must meet before it can be written as a vector. Each feature value is **one number** — not a sentence, not a category, not a pair. And its **position carries its meaning**: slot 2 holds the bedroom count only because we decided slot 2 holds the bedroom count. Nothing about the number 3 says "bedrooms". Strip the labels away and $x$ is four anonymous numbers whose order is the only thing telling you what they are.
 
@@ -170,10 +170,10 @@ Read the left side as "*entry jay of x plus z*": the subscript $j$ picks one ent
 Take the house from above and suppose it gets an extension: 250 more square feet, containing one new bedroom. That change is itself a vector $z$, laid out in the same four slots as the house, with 0 wherever nothing changes:
 
 $$
-x + z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2100 \\ 4 \\ 1974 \\ 0.8 \end{bmatrix}
+x + z = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2{,}100 \\ 4 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-Adding slot by slot gives $1850 + 250 = 2100$ square feet and $3 + 1 = 4$ bedrooms. The year built and the distance to the school are untouched, because $z$ holds 0 in those slots. The result is the same house after the extension.
+Adding slot by slot gives $1{,}850 + 250 = 2{,}100$ square feet and $3 + 1 = 4$ bedrooms. The year built and the distance to the school are untouched, because $z$ holds 0 in those slots. The result is the same house after the extension.
 
 What made that sum meaningful is that $z$ is a *change* to a house, not a second house. Adding two houses entry by entry is perfectly legal arithmetic, but the third entry of the result would be two construction years added together — a number that means nothing. The operation never checks meaning; you do.
 
@@ -196,7 +196,7 @@ Every entry is doubled — 500 square feet, two bedrooms — and the zeros stay 
 The two operations together also give **subtraction**: $x - z$ means $x + \left(-1\right)z$, so entry $j$ of $x - z$ is $x_j - z_j$. On the house, subtracting the extension takes it away again:
 
 $$
-x - z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} - \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1600 \\ 2 \\ 1974 \\ 0.8 \end{bmatrix}
+x - z = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} - \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1{,}600 \\ 2 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
 Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behavior is described in every error message and manual page you will read.
@@ -241,7 +241,7 @@ Each $v_i$ here is a whole vector, not an entry. The subscript numbers the vecto
 You have already built one. The house after both extensions is $x + 2z$ — a linear combination of $x$ and $z$, with coefficients 1 and 2:
 
 $$
-x + 2z = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2350 \\ 5 \\ 1974 \\ 0.8 \end{bmatrix}
+x + 2z = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 500 \\ 2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 2{,}350 \\ 5 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
 The set of all linear combinations of $v_1, \ldots, v_k$ is their **span**, written $\mathrm{span}\lbrace v_1, \ldots, v_k \rbrace$.
@@ -287,7 +287,7 @@ So far every vector has been written as a column. The same numbers can also be w
 The house, as a column, has shape $4 \times 1$. Written as a row, the same four numbers have shape $1 \times 4$:
 
 $$
-x^\top = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix}
+x^\top = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \end{bmatrix}
 $$
 
 Turning a column into a row, or a row into a column, is called taking the **transpose**, written with a raised $\top$: $x^\top$, said "*x transpose*", is the row with the same entries as the column $x$. The transpose does no arithmetic. The entries and their order stay the same, and only the layout changes. Transposing twice gives back what you started with: $(x^\top)^\top = x$.
@@ -304,14 +304,14 @@ $$
 
 Say it "*x transpose z is the sum, from j equals one to dee, of x jay times z jay*". The result is one number, called the **inner product** of $x$ and $z$, also known as the **dot product**.
 
-This sum looks like the linear combination of section 2.6, but the pieces are different. Here each $x_j$ and $z_j$ is a single number, an entry, so every product is a number and the sum is one number. In a linear combination each $v_i$ is a whole vector, and the result is a vector.
+This sum looks like the linear combination of [section 2.6](#26-linear-combinations-and-span), but the pieces are different. Here each $x_j$ and $z_j$ is a single number, an entry, so every product is a number and the sum is one number. In a linear combination each $v_i$ is a whole vector, and the result is a vector.
 
 For a concrete inner product, price the house. Give each feature a weight that is a price per unit of that feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school, since being farther from the school lowers the price. Multiplying a feature's value by its weight gives that feature's contribution to the price, and adding the four contributions gives the price.
 
 Laid out in the same four slots as the house, the weights form a vector, written $\theta$ and said "*theta*", a Greek letter. The numbers a model uses to turn an example into a prediction are called its **parameters**, and $\theta$ is the standard symbol for them. In this model the parameters are exactly the weights. Pricing the house is the inner product of $x$ and $\theta$:
 
 $$
-x^\top \theta = \begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
+x^\top \theta = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
 $$
 
 The row on the left is $x^\top$ — the house, turned on its side. The calculation takes four products and one sum, and gives one number: a price estimate for the house, in dollars. That is exactly the shape of the prediction a linear model makes for one example.
@@ -319,14 +319,14 @@ The row on the left is $x^\top$ — the house, turned on its side. The calculati
 **The shape check.** Whether two vectors can be multiplied, and what shape the result has, can be read off their shapes before any arithmetic is done. Here is the same product with the shape written under each part:
 
 $$
-\underset{1 \times 4}{\begin{bmatrix} 1850 & 3 & 1974 & 0.8 \end{bmatrix}}
+\underset{1 \times 4}{\begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \end{bmatrix}}
 \;
-\underset{4 \times 1}{\begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix}}
+\underset{4 \times 1}{\begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}}
 \;=\;
 \underset{1 \times 1}{290{,}700}
 $$
 
-The two inner numbers, 4 and 4, are the entries being paired: 1850 with 100, 3 with 5000, and so on. They must be equal, because every entry of the row needs a partner in the column. The paired products are then added into one total, so the 4 does not appear in the result. The two outer numbers count what is left: one row on the left and one column on the right. One row meets one column once and gives one number, so the result has shape $1 \times 1$: one row, one column, a single entry.
+The two inner numbers, 4 and 4, are the entries being paired: 1,850 with 100, 3 with 5,000, and so on. They must be equal, because every entry of the row needs a partner in the column. The paired products are then added into one total, so the 4 does not appear in the result. The two outer numbers count what is left: one row on the left and one column on the right. One row meets one column once and gives one number, so the result has shape $1 \times 1$: one row, one column, a single entry.
 
 The same check for any $d$ is written as a line of shapes:
 
@@ -353,7 +353,7 @@ $$
 Each term $x_j z_j$ is two ordinary numbers multiplied, and $x_j z_j = z_j x_j$, so the two sums are the same sum. On the house:
 
 $$
-\theta^\top x = 100 \cdot 1850 + 5000 \cdot 3 + 50 \cdot 1974 - 10000 \cdot 0.8 = 290{,}700
+\theta^\top x = 100 \cdot 1{,}850 + 5{,}000 \cdot 3 + 50 \cdot 1974 - 10{,}000 \cdot 0.8 = 290{,}700
 $$
 
 That is the same number as $x^\top \theta$.
@@ -377,10 +377,10 @@ Work out the two sides separately.
 - **Combine first, then price.** Adding the two lists gives $\theta + w = [110,\; 5000,\; 50,\; -10000]$. Pricing the house under it gives
 
 $$
-x^\top (\theta + w) = 1850 \cdot 110 + 3 \cdot 5000 + 1974 \cdot 50 - 0.8 \cdot 10000 = 309{,}200
+x^\top (\theta + w) = 1{,}850 \cdot 110 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 = 309{,}200
 $$
 
-- **Price first, then combine.** The house under $\theta$ alone is $290{,}700$, from section 2.8. Under $w$ alone it is $1850 \cdot 10 = 18{,}500$, because the other three weights are 0. Adding the two prices gives $290{,}700 + 18{,}500 = 309{,}200$.
+- **Price first, then combine.** The house under $\theta$ alone is $290{,}700$, from [section 2.8](#28-the-inner-product). Under $w$ alone it is $1{,}850 \cdot 10 = 18{,}500$, because the other three weights are 0. Adding the two prices gives $290{,}700 + 18{,}500 = 309{,}200$.
 
 Both orders give the same number, \$309,200.
 
@@ -403,7 +403,7 @@ The third line is the step that does the work: a sum whose every term has two pi
 | Step | Do | Get | Term |
 |---|---|---|---|
 | 1 | Pair the house with a price list | $x, \theta \in \mathbb{R}^{4}$ | two vectors of the same length |
-| 2 | Turn the house on its side | $x^\top = [1850 \;\; 3 \;\; 1974 \;\; 0.8]$, shape $1 \times 4$ | **transpose** — a flip, no arithmetic |
+| 2 | Turn the house on its side | $x^\top = [1{,}850 \;\; 3 \;\; 1974 \;\; 0.8]$, shape $1 \times 4$ | **transpose** — a flip, no arithmetic |
 | 3 | Multiply row by column, pair by pair, and add | $x^\top \theta = 290{,}700$; shapes $(1 \times 4)(4 \times 1) \to 1 \times 1$ | **inner product** |
 | 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers 1 and 4 do not match | not defined |
 | 5 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
@@ -429,4 +429,4 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ## 4. What comes next
 
-**1.1.2 Matrices** stacks the house and two more into a table, called a matrix, and prices all three houses with one product. Every product there uses the row-times-column rule and the shape check of section 2.8.
+**1.1.2 Matrices** stacks the house and two more into a table, called a matrix, and prices all three houses with one product. Every product there uses the row-times-column rule and the shape check of [section 2.8](#28-the-inner-product).

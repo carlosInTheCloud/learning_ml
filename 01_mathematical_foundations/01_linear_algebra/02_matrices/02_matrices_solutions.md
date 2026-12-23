@@ -70,10 +70,10 @@ Let $A \in \mathbb{R}^{m \times n}$ and $x \in \mathbb{R}^{n}$. Consider the rig
 
 $$
 \begin{aligned}
-\left( \sum_{j=1}^{n} x_j A_{:,j} \right)_i
-  &= \sum_{j=1}^{n} \left( x_j A_{:,j} \right)_i && \text{coordinates of a sum} \\
-  &= \sum_{j=1}^{n} x_j \left( A_{:,j} \right)_i && \text{coordinates of a scalar multiple} \\
-  &= \sum_{j=1}^{n} x_j A_{ij}                   && \text{entry } i \text{ of column } j \text{ is } A_{ij} \\
+\left( \sum_{j=1}^{n} A_{:,j}\,x_j \right)_i
+  &= \sum_{j=1}^{n} \left( A_{:,j}\,x_j \right)_i && \text{coordinates of a sum} \\
+  &= \sum_{j=1}^{n} \left( A_{:,j} \right)_i x_j && \text{coordinates of a scalar multiple} \\
+  &= \sum_{j=1}^{n} A_{ij}\,x_j                   && \text{entry } i \text{ of column } j \text{ is } A_{ij} \\
   &= (Ax)_i                                      && \text{definition of the product}
 \end{aligned}
 $$

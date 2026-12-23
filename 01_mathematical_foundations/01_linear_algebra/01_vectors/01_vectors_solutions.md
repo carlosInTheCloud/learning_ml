@@ -8,7 +8,7 @@ Solutions to [the exercises](01_vectors_exercises.md), in the same order and num
 
 **1. Three axioms from the entries.**
 
-Two vectors are equal when every entry of one equals the entry in the same slot of the other (section 2.2), so each proof compares entry $j$ of the two sides, for an arbitrary $j$.
+Two vectors are equal when every entry of one equals the entry in the same slot of the other ([section 2.2](01_vectors.md#22-vectors-and-elements)), so each proof compares entry $j$ of the two sides, for an arbitrary $j$.
 
 (a)
 
@@ -125,7 +125,7 @@ Each term $x_j^2$ is the square of a real number, so it is at least 0. A sum of 
 (a)
 
 $$
-h^\top \theta = 1200 \cdot 100 + 2 \cdot 5000 + 1990 \cdot 50 - 2.5 \cdot 10000 = 120{,}000 + 10{,}000 + 99{,}500 - 25{,}000 = 204{,}500
+h^\top \theta = 1{,}200 \cdot 100 + 2 \cdot 5{,}000 + 1990 \cdot 50 - 2.5 \cdot 10{,}000 = 120{,}000 + 10{,}000 + 99{,}500 - 25{,}000 = 204{,}500
 $$
 
 (b) The difference is
@@ -137,7 +137,7 @@ $$
 and
 
 $$
-\left(x - h\right)^\top \theta = 650 \cdot 100 + 1 \cdot 5000 - 16 \cdot 50 + 1.7 \cdot 10000 = 65{,}000 + 5{,}000 - 800 + 17{,}000 = 86{,}200
+\left(x - h\right)^\top \theta = 650 \cdot 100 + 1 \cdot 5{,}000 - 16 \cdot 50 + 1.7 \cdot 10{,}000 = 65{,}000 + 5{,}000 - 800 + 17{,}000 = 86{,}200
 $$
 
 The difference of the two prices is $290{,}700 - 204{,}500 = 86{,}200$, the same number. This is linearity in the first argument (exercise 2), with $a = 1$ and $b = -1$: pricing the difference of two houses gives the difference of their prices.
@@ -172,7 +172,7 @@ $$
 
 **9. Name or value.**
 
-The first person means the values: the numbers this particular house takes. The second means the names: the properties that every house is measured on. A feature has both parts, and machine learning texts use the word "feature" for either one, as section 2.3 warns. Both statements are correct; the reader has to work out from context which part is meant.
+The first person means the values: the numbers this particular house takes. The second means the names: the properties that every house is measured on. A feature has both parts, and machine learning texts use the word "feature" for either one, as [section 2.3](01_vectors.md#23-vectors-as-data) warns. Both statements are correct; the reader has to work out from context which part is meant.
 
 **10. What kind of object.**
 

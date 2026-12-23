@@ -7,9 +7,9 @@ Vectors are columns, as in the theory, and a column written on one line in squar
 The house, the extension and the price list from the theory are used throughout:
 
 $$
-x = \begin{bmatrix} 1850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}, \qquad
+x = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}, \qquad
 z = \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \qquad
-\theta = \begin{bmatrix} 100 \\ 5000 \\ 50 \\ -10000 \end{bmatrix}
+\theta = \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}
 $$
 
 Problems marked $\star$ are harder than the rest. They are not optional, but they are worth more time.
@@ -28,7 +28,7 @@ Using only the definitions of vector addition and scalar multiplication, which w
 &nbsp;&nbsp;(c) $a(bx) = (ab)x$
 
 **2. Linearity in the first argument.**
-Section 2.9 proves that the inner product is linear in its second argument. Prove that it is linear in its first argument too: for all $x, z, w \in \mathbb{R}^{d}$ and all scalars $a$ and $b$,
+[Section 2.9](01_vectors.md#29-symmetry-and-linearity) proves that the inner product is linear in its second argument. Prove that it is linear in its first argument too: for all $x, z, w \in \mathbb{R}^{d}$ and all scalars $a$ and $b$,
 
 $$
 \left(a x + b z\right)^\top w = a\, x^\top w + b\, z^\top w
@@ -39,7 +39,7 @@ $$
 &nbsp;&nbsp;(b) Prove it again, this time using only symmetry and linearity in the second argument.
 
 **3. Exactly what the span of $z$ contains.**
-Take a vector $p \in \mathbb{R}^{4}$ with entries $p_1, p_2, p_3, p_4$. Section 2.6 shows that $p$ is outside the span of the extension $z$ if $p_3$ or $p_4$ is not 0, or if $p_1$ is not 250 times $p_2$. Prove that these three conditions describe the span exactly, by proving two things:
+Take a vector $p \in \mathbb{R}^{4}$ with entries $p_1, p_2, p_3, p_4$. [Section 2.6](01_vectors.md#26-linear-combinations-and-span) shows that $p$ is outside the span of the extension $z$ if $p_3$ or $p_4$ is not 0, or if $p_1$ is not 250 times $p_2$. Prove that these three conditions describe the span exactly, by proving two things:
 
 &nbsp;&nbsp;(a) every vector in the span has $p_3 = 0$, $p_4 = 0$ and $p_1 = 250\,p_2$;
 
@@ -75,7 +75,7 @@ A second house is $h = [1200,\; 2,\; 1990,\; 2.5]$, with the features in the sam
 
 &nbsp;&nbsp;(b) Compute the difference $x - h$, then compute $\left(x - h\right)^\top \theta$. Check that it equals $x^\top \theta - h^\top \theta$, and name the property of the inner product that guarantees this.
 
-&nbsp;&nbsp;(c) Read $x - h$ as a change from house $h$ to house $x$, slot by slot. Section 2.4 says that adding two houses gives a meaningless third entry. Is the third entry of $x - h$ meaningful? Explain.
+&nbsp;&nbsp;(c) Read $x - h$ as a change from house $h$ to house $x$, slot by slot. [Section 2.4](01_vectors.md#24-vector-operations) says that adding two houses gives a meaningless third entry. Is the third entry of $x - h$ meaningful? Explain.
 
 **7. Shape checks.**
 With $x$ and $z$ as above, say for each product whether the row-times-column rule applies. If it does, give the shape of the result; if it does not, say which numbers fail to match.

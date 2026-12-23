@@ -111,6 +111,7 @@ Weighting shifts across the program: **derivation-heavy** through the mathematic
 ## 8. Authoring discipline
 
 - The agent generates content for a topic or subtopic **only when explicitly requested**. It does not run ahead of the reader.
+- **A question about the content gets an answer, not an edit.** When the reader asks what something means or why a step holds, the agent explains it in conversation, the way a teacher answers a student, and leaves the file alone. The reader may only have needed a pointer. If the text itself looks like the cause, the agent may say so in a sentence, but it changes the text only when the reader asks for a revision. A request to change the text, such as "delete it" or "this needs an example", is not a question and is acted on directly.
 - The agent does not skip a required file. Exercises without solutions, a stub without a solution, or an implementation without tests, is an incomplete subtopic.
 - **A first-reader check runs before a subtopic is shown to the reader.** The author cannot do it alone: every failure caught so far read correctly to someone who already knew the subject. The check is run by a separate agent that is given only the subtopics before this one and told to flag every place where it had to assume something. For every new term, symbol and definition it answers:
   1. Was the meaning given in plain words before the name?
