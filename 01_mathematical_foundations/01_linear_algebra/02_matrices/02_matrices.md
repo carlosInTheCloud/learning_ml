@@ -243,10 +243,12 @@ $$
 \begin{aligned}
 \left(A\left(c_1 x + c_2 z\right)\right)_i &= a_i^\top \left(c_1 x + c_2 z\right) && \text{row reading} \\
 &= c_1\, a_i^\top x + c_2\, a_i^\top z && \text{the inner product is linear in its second argument (1.1.1, section 2.9)} \\
-&= c_1 \left(Ax\right)_i + c_2 \left(Az\right)_i && \text{row reading, for } x \text{ and for } z \\
+&= c_1 \left(Ax\right)_i + c_2 \left(Az\right)_i && \text{relabel: } a_i^\top x \text{ is } \left(Ax\right)_i \text{, and } a_i^\top z \text{ is } \left(Az\right)_i \\
 &= \left(c_1 Ax + c_2 Az\right)_i && \text{definition of vector addition and scalar multiplication}
 \end{aligned}
 $$
+
+The third line calculates nothing and transposes nothing. It only relabels, because $a_i^\top x$ and $\left(Ax\right)_i$ are two names for the same number. The name $a_i^\top x$ says how the number is computed: row $i$ of $A$ times $x$. The name $\left(Ax\right)_i$ says where the number ends up: entry $i$ of the vector $Ax{}$. For house 1 in the example, $a_1^\top \theta$ and $\left(A\theta\right)_1$ are both 290,700.
 
 The two sides agree in every entry $i$, so they are equal.
 
