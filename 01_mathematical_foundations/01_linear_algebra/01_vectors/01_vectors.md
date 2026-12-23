@@ -360,29 +360,41 @@ That is the same number as $x^\top \theta$.
 
 **Linear in each argument.** An inner product $x^\top z$ takes two vectors, one on each side of the product. An input to an operation is called an **argument**, so the inner product has two arguments, $x$ and $z$. In everyday use "argument" means a disagreement or a line of reasoning; here it means only an input. Linearity is about what happens when one argument is itself a linear combination.
 
-Keep the left argument fixed as $x$. In the right argument, put a linear combination $a z + b w$ of two other vectors $z$ and $w$, where $a$ and $b$ are scalars. Three vectors are now involved, $x$, $z$ and $w$, all in $\mathbb{R}^{d}$. Being **linear** in the right argument means you get the same number either way: form the combination first and take one inner product with $x$, or take the inner products of $x$ with $z$ and with $w$ first and combine those two numbers with the same $a$ and $b$:
+For example, take the house $x$ and the price list $\theta$ again, and add a second list of weights, $w$: a premium of \$10 per square foot, and nothing for the other features. Apply the premium twice. That is the linear combination of $\theta$ and $w$ with coefficients 1 and 2:
+
+$$
+1 \cdot \theta + 2 \cdot w = 1 \cdot \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix} + 2 \cdot \begin{bmatrix} 10 \\ 0 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 120 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}
+$$
+
+There are two ways to price the house with this combination:
+
+- **Combine first, then price.** Take one inner product, of the house with the combined list:
+
+$$
+x^\top \left(1 \cdot \theta + 2 \cdot w\right) = 1{,}850 \cdot 120 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 = 327{,}700
+$$
+
+- **Price first, then combine.** Take two inner products, and combine the two numbers with the same coefficients, 1 and 2. The house under $\theta$ alone is $x^\top \theta = 290{,}700$, from [section 2.8](#28-the-inner-product). Under $w$ alone it is $x^\top w = 1{,}850 \cdot 10 = 18{,}500$, because the other three entries of $w$ are 0. Then
+
+$$
+1 \cdot x^\top \theta + 2 \cdot x^\top w = 1 \cdot 290{,}700 + 2 \cdot 18{,}500 = 327{,}700
+$$
+
+Both ways give the same price, \$327,700. This holds for any vectors and any coefficients, and it is what being **linear** in the right argument means. For any vectors $x, z, w \in \mathbb{R}^{d}$ and any scalars $a$ and $b$,
 
 $$
 x^\top (a z + b w) = a\, x^\top z + b\, x^\top w
 $$
 
-For example, take the house again, and add a second list of weights, $w = [10,\; 0,\; 0,\; 0]$: a premium of \$10 per square foot. In the statement above, $z$ is the price list $\theta$, $w$ is this premium, and $a = b = 1$, so it says
+Each letter stands for something in the example:
 
-$$
-x^\top (\theta + w) = x^\top \theta + x^\top w
-$$
-
-Work out the two sides separately.
-
-- **Combine first, then price.** Adding the two lists gives $\theta + w = [110,\; 5000,\; 50,\; -10000]$. Pricing the house under it gives
-
-$$
-x^\top (\theta + w) = 1{,}850 \cdot 110 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 = 309{,}200
-$$
-
-- **Price first, then combine.** The house under $\theta$ alone is $290{,}700$, from [section 2.8](#28-the-inner-product). Under $w$ alone it is $1{,}850 \cdot 10 = 18{,}500$, because the other three weights are 0. Adding the two prices gives $290{,}700 + 18{,}500 = 309{,}200$.
-
-Both orders give the same number, \$309,200.
+| In the general statement | In the example | What it is |
+|---|---|---|
+| $x$ | $x$ | the left argument, the house, which stays fixed |
+| $z$ | $\theta$ | the first vector being combined, the price list |
+| $w$ | $w$ | the second vector being combined, the premium |
+| $a$ | 1 | the coefficient of the first vector |
+| $b$ | 2 | the coefficient of the second vector |
 
 Here is the proof that this holds for every $x$, $z$, $w$, $a$ and $b$, step by step. Entry $j$ of the vector $a z + b w$ is $a z_j + b w_j$, so:
 
@@ -407,7 +419,7 @@ The third line is the step that does the work: a sum whose every term has two pi
 | 3 | Multiply row by column, pair by pair, and add | $x^\top \theta = 290{,}700$; shapes $(1 \times 4)(4 \times 1) \to 1 \times 1$ | **inner product** |
 | 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers 1 and 4 do not match | not defined |
 | 5 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
-| 6 | Combine two price lists first | $x^\top (\theta + w) = 309{,}200 = 290{,}700 + 18{,}500$ | **linear** in each argument |
+| 6 | Combine two price lists first | $x^\top (1 \cdot \theta + 2 \cdot w) = 327{,}700$, the same as $1 \cdot 290{,}700 + 2 \cdot 18{,}500$ | **linear** in each argument |
 
 Every product in this recap uses one rule, a row times a column, and one shape check that says when the rule applies.
 

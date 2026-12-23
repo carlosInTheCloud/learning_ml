@@ -190,31 +190,35 @@ The same holds for every matrix, not only the house table. A matrix $A \in \math
 
 The function given by a matrix has the property the inner product has in [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity): combining two inputs first and then applying the function gives the same result as applying it to each input and then combining the two outputs.
 
-For example, take the price list $\theta$ and the premium $w$ from [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity), which adds \$10 per square foot and changes nothing else:
+For example, take the price list $\theta$ and the premium $w$ from [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity), which adds \$10 per square foot and changes nothing else. As there, apply the premium twice. That is the linear combination of $\theta$ and $w$ with coefficients 1 and 2:
 
 $$
-\theta = \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}, \qquad
-w = \begin{bmatrix} 10 \\ 0 \\ 0 \\ 0 \end{bmatrix}, \qquad
-\theta + w = \begin{bmatrix} 110 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}
+1 \cdot \theta + 2 \cdot w = 1 \cdot \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix} + 2 \cdot \begin{bmatrix} 10 \\ 0 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 120 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}
 $$
 
-There are two ways to price the three houses with both lists:
+There are two ways to price the three houses with this combination:
 
-- **Combine first, then multiply.** Multiplying the house table $A$ by the combined list $\theta + w$ gives
-
-$$
-A\left(\theta + w\right) = \begin{bmatrix}
-1{,}850 \cdot 110 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 \\
-1{,}200 \cdot 110 + 2 \cdot 5{,}000 + 1990 \cdot 50 - 2.5 \cdot 10{,}000 \\
-2{,}400 \cdot 110 + 4 \cdot 5{,}000 + 2005 \cdot 50 - 1.2 \cdot 10{,}000
-\end{bmatrix} = \begin{bmatrix} 309{,}200 \\ 216{,}500 \\ 372{,}250 \end{bmatrix}
-$$
-
-- **Multiply first, then combine.** $A\theta$ is the three prices from [section 3.1](#31-the-row-reading). $Aw{}$ is 10 times each floor area, because the other three entries of $w$ are 0. Adding the two gives
+- **Combine first, then multiply.** Multiplying the house table $A$ by the combined list gives
 
 $$
-A\theta + Aw = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix} + \begin{bmatrix} 18{,}500 \\ 12{,}000 \\ 24{,}000 \end{bmatrix} = \begin{bmatrix} 309{,}200 \\ 216{,}500 \\ 372{,}250 \end{bmatrix}
+A\left(1 \cdot \theta + 2 \cdot w\right) = \begin{bmatrix}
+1{,}850 \cdot 120 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 \\
+1{,}200 \cdot 120 + 2 \cdot 5{,}000 + 1990 \cdot 50 - 2.5 \cdot 10{,}000 \\
+2{,}400 \cdot 120 + 4 \cdot 5{,}000 + 2005 \cdot 50 - 1.2 \cdot 10{,}000
+\end{bmatrix} = \begin{bmatrix} 327{,}700 \\ 228{,}500 \\ 396{,}250 \end{bmatrix}
 $$
+
+- **Multiply first, then combine.** Multiply $A$ by $\theta$ and by $w$ separately, then combine the two results with the same coefficients, 1 and 2. In $Aw{}$ only the floor area appears, because the other three entries of $w$ are 0:
+
+$$
+1 \cdot A\theta + 2 \cdot Aw = 1 \cdot \begin{bmatrix}
+1{,}850 \cdot 100 + 3 \cdot 5{,}000 + 1974 \cdot 50 - 0.8 \cdot 10{,}000 \\
+1{,}200 \cdot 100 + 2 \cdot 5{,}000 + 1990 \cdot 50 - 2.5 \cdot 10{,}000 \\
+2{,}400 \cdot 100 + 4 \cdot 5{,}000 + 2005 \cdot 50 - 1.2 \cdot 10{,}000
+\end{bmatrix} + 2 \cdot \begin{bmatrix} 1{,}850 \cdot 10 \\ 1{,}200 \cdot 10 \\ 2{,}400 \cdot 10 \end{bmatrix} = \begin{bmatrix} 327{,}700 \\ 228{,}500 \\ 396{,}250 \end{bmatrix}
+$$
+
+The numbers inside the brackets come from multiplying by $A$: 100 is an entry of $\theta$, and 10 is an entry of $w$. The 1 and the 2 in front of the brackets are the coefficients, and they multiply every entry of the vector that follows. For house 1 this is $1 \cdot 290{,}700 + 2 \cdot 18{,}500 = 327{,}700$.
 
 Both orders give the same three prices. In general, for any matrix $A \in \mathbb{R}^{m \times n}$, any vectors $x, z \in \mathbb{R}^{n}$ and any scalars $c_1$ and $c_2$,
 
@@ -222,7 +226,18 @@ $$
 A\left(c_1 x + c_2 z\right) = c_1 Ax + c_2 Az
 $$
 
-The example above is this statement with $x = \theta$, $z = w$ and $c_1 = c_2 = 1$. The proof works one entry at a time, using the row reading of [section 3.1](#31-the-row-reading). Write $a_i^\top$ for row $i$ of $A$:
+Each letter stands for something in the example:
+
+| In the general statement | In the example | What it is |
+|---|---|---|
+| $x$ | $\theta$ | the first vector, the price list |
+| $z$ | $w$ | the second vector, the premium |
+| $c_1$ | 1 | the coefficient of the first vector |
+| $c_2$ | 2 | the coefficient of the second vector |
+| $Ax{}$ | $A\theta$ | the prices under $\theta$ alone |
+| $Az{}$ | $Aw{}$ | what one premium adds to each price |
+
+The proof works one entry at a time, using the row reading of [section 3.1](#31-the-row-reading). Write $a_i^\top$ for row $i$ of $A$:
 
 $$
 \begin{aligned}
