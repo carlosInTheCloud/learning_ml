@@ -43,7 +43,7 @@
 
 ## Symbols in this subtopic
 
-Every symbol used below, how to say it, and what to call it out loud. The text glosses each one again where it first appears.
+Every symbol used below, how to say it, and what to call it out loud. The table is here to look things up in, and the text explains each new symbol where it first appears.
 
 | Symbol | Say it | What it is |
 |---|---|---|
@@ -97,7 +97,7 @@ $$
 x^{(2)} = \begin{bmatrix} 1{,}200 \\ 2 \\ 1990 \\ 2.5 \end{bmatrix}
 $$
 
-The symbol $x^{(2)}$ is said "*x two*". The parentheses mark a position in the list of examples, not a power. In $5^2$ the raised 2 is a power, and in $x^{(2)}$ it only says which house. In general, $x^{(i)}$, said "*x i*", is example $i$, a vector in $\mathbb{R}^{d}$. A subscript still picks one entry, so $x^{(2)}_1 = 1{,}200$ is the floor area of house 2.
+The symbol $x^{(2)}$ is said "*x two*". The parentheses mark a position in the list of examples, not a power. In $5^2$ the raised 2 is a power, and in $x^{(2)}$ it only says which house. In general, $x^{(i)}$ is example $i$, a vector in $\mathbb{R}^{d}$. A subscript still picks one entry, so $x^{(2)}_1 = 1{,}200$ is the floor area of house 2.
 
 On its own, $x^{(2)}$ is a column, as every vector is ([section 2.2 of 1.1.1](../01_vectors/01_vectors.md#22-vectors-and-elements)). Inside the table, the same house is a row. The transpose turns one into the other, so
 
@@ -127,7 +127,7 @@ A model is useful only if its predictions are close to the truth. This section p
 
 ### 3.1 One prediction per example
 
-The table of data and the price list $\theta$ of 1.1.1 give the three prices, as in [section 3.1 of 1.1.2](../02_matrices/02_matrices.md#31-the-row-reading). $X$ is the matrix called $A$ there:
+The table of data and the price list $\theta$ of [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product) give the three prices, as in [section 3.1 of 1.1.2](../02_matrices/02_matrices.md#31-the-row-reading). $X$ is the matrix called $A$ there:
 
 $$
 X\theta = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \\ 1{,}200 & 2 & 1990 & 2.5 \\ 2{,}400 & 4 & 2005 & 1.2 \end{bmatrix} \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix} = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
@@ -231,7 +231,7 @@ The letters match the example as follows: $b = 20{,}000$, $w_1 = 100$, $x_1 = 1{
 
 ## 5. The Gram matrix
 
-The predictions use the **rows** of $X$: each one is a row times $\theta$. Questions about the features use the **columns**. For example, what is the sum of the squared predictions for each of a thousand different price lists? Going back to every house for every list is slow. This section multiplies every column of $X$ by every column, itself included, and collects the answers in one small matrix. Section 5.5 then answers the question from that matrix alone. To keep the numbers readable, it uses only the first two measured features, floor area and bedrooms, with no column of ones:
+The predictions use the **rows** of $X$: each one is a row times $\theta$. Questions about the features use the **columns**. For example, what is the sum of the squared predictions for each of a thousand different price lists? Going back to every house for every list is slow. This section multiplies every column of $X$ by every column, itself included, and collects the answers in one small matrix. [Section 5.5](#55-the-sum-of-squared-predictions) then answers the question from that matrix alone. To keep the numbers readable, it uses only the first two measured features, floor area and bedrooms, with no column of ones:
 
 $$
 X = \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix}
@@ -248,7 +248,7 @@ There are two columns, so there are four inner products of a column with a colum
 | **floor area** | 1,850² + 1,200² + 2,400² = **10,622,500** | 1,850 × 3 + 1,200 × 2 + 2,400 × 4 = **17,550** |
 | **bedrooms** | 3 × 1,850 + 2 × 1,200 + 4 × 2,400 = **17,550** | 3² + 2² + 4² = **29** |
 
-A matrix product already computes a row times a column for every pair. The rows of $X^\top$ are the columns of $X$, so all four numbers come from the product $X^\top X$, said "*X transpose X*":
+A matrix product already computes a row times a column for every pair. The rows of $X^\top$ are the columns of $X$, so all four numbers come from the product $X^\top X$:
 
 $$
 X^\top X = \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \end{bmatrix} \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix} = \begin{bmatrix} 10{,}622{,}500 & 17{,}550 \\ 17{,}550 & 29 \end{bmatrix}
@@ -268,7 +268,7 @@ For the houses, the shapes are $(2 \times 3)\,(3 \times 2) \to 2 \times 2$. In g
 
 ### 5.3 It is symmetric
 
-Floor area times bedrooms and bedrooms times floor area are both 17,550, because an inner product does not depend on the order. So $X^\top X$ equals its own transpose. The proof uses the two transpose rules of 1.1.2:
+Floor area times bedrooms and bedrooms times floor area are both 17,550, because an inner product does not depend on the order. So $X^\top X$ equals its own transpose. The proof uses the two transpose rules in [section 6.2](../02_matrices/02_matrices.md#62-transposing-twice) and [section 6.3](../02_matrices/02_matrices.md#63-the-transpose-of-a-product) of 1.1.2:
 
 $$
 \begin{aligned}
@@ -339,7 +339,7 @@ $$
 \end{aligned}
 $$
 
-So the Gram matrix holds everything about the data that this sum needs. For new weights $\theta$, only the small $2 \times 2$ product has to be repeated. In general, for any $X$ and any $\theta$,
+So the Gram matrix holds everything about the data that this sum needs. For new weights $\theta$, only the small $2 \times 2$ product has to be repeated. In general, for any $X$ and any $\theta$, the rules in [section 6.3](../02_matrices/02_matrices.md#63-the-transpose-of-a-product) and [section 5.1](../02_matrices/02_matrices.md#51-the-grouping-does-not-matter) of 1.1.2 give
 
 $$
 \begin{aligned}
@@ -360,7 +360,7 @@ $$
 \theta^\top \left(X^\top X\right) \theta = \left(X\theta\right)^\top \left(X\theta\right) = \sum_{i=1}^{n} \left(X\theta\right)_i^2 \geq 0
 $$
 
-where $\geq 0$ is said "is at least zero". In the example the three squares are those of 200,000, 130,000 and 260,000.
+where $\geq 0$ means that the value is 0 or more. In the example the three squares are those of 200,000, 130,000 and 260,000.
 
 The value can be exactly 0. This happens when every prediction is 0, for example when $\theta$ is the zero vector. A symmetric matrix whose quadratic form is at least 0 for every vector is called **positive semi-definite**. "Positive" is there because the value is never negative, and "semi" is there because 0 is allowed. So every Gram matrix is positive semi-definite.
 
@@ -383,7 +383,7 @@ On three houses, any method finishes instantly. On a million houses, one method 
 
 ### 6.1 Counting multiplications
 
-In 1.1.2, the $3 \times 4$ house table times the $4 \times 2$ matrix of lists gave 6 numbers. Each was a sum of 4 products, one per feature, so the whole product took $3 \cdot 4 \cdot 2 = 24$ multiplications. In general, an $m \times k$ matrix times a $k \times p$ matrix takes
+In [section 4 of 1.1.2](../02_matrices/02_matrices.md#4-the-matrixmatrix-product), the $3 \times 4$ house table times the $4 \times 2$ matrix of lists gave 6 numbers. Each was a sum of 4 products, one per feature, so the whole product took $3 \cdot 4 \cdot 2 = 24$ multiplications. In general, an $m \times k$ matrix times a $k \times p$ matrix takes
 
 $$
 m \cdot k \cdot p
@@ -415,7 +415,7 @@ The better grouping can change when the product is needed many times with the sa
 
 ## 7. Implementation
 
-The three functions here do the work of the earlier sections on a table of any size, not only on three houses. They are in `design_matrix.py`. Unlike the functions of 1.1.2, they may use NumPy's matrix product, `@`.
+The three functions here do the work of the earlier sections on a table of any size, not only on three houses. They are in `design_matrix.py`. Unlike the functions of [1.1.2](../02_matrices/02_matrices.md#8-implementation), they may use NumPy's matrix product, `@`.
 
 ### 7.1 The NumPy you need
 
@@ -481,4 +481,4 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ## 10. What comes next
 
-**1.1.4 Matrix operations and norms** measures the length of a vector, called its **norm**. That turns the three residuals of section 3.2 into one number that says how far off the model is overall.
+**1.1.4 Matrix operations and norms** measures the length of a vector, called its **norm**. That turns the three residuals of [section 3.2](#32-true-values-and-residuals) into one number that says how far off the model is overall.

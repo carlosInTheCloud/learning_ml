@@ -64,10 +64,10 @@ You could write that rule as a loop. Give each feature a number that says how mu
 It is also the wrong level of abstraction, for three reasons that will not go away:
 
 1. **It is slow.** A Python loop over a million rows is thousands of times slower than the same arithmetic dispatched to a linear algebra library, which uses cache blocking and vector instructions you are not going to write yourself.
-2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter) — it is a single object you can reason about. For example, 1.1.2 shows that every prediction vector a linear model can produce is a linear combination of the columns of $X$.
+2. **It hides the structure.** Written as a loop, "the vector of all predictions" is an accident of the code. Written as $X\theta$ — say "*X theta*": the table of data $X$ ("capital X") multiplied by the list of weights $\theta$ ("theta", a Greek letter) — it is a single object you can reason about. For example, [1.1.2](../02_matrices/02_matrices.md) shows that every prediction vector a linear model can produce is a linear combination of the columns of $X$.
 3. **It does not survive differentiation.** In part 1.2 you will differentiate a cost with respect to $\theta$. Differentiating $X\theta$ takes one line, using a rule from **matrix calculus** (derivatives of matrix expressions). A loop has no such rule: you would first have to rewrite it as a formula, which is the matrix expression again.
 
-So the first job is to write the table, the weights and the predictions as vectors and matrices. This subtopic builds vectors: one row of the table, the list of weights, and the ways of combining them, ending with the inner product, which prices one house. 1.1.2 builds matrices, the whole table, and prices every house at once.
+So the first job is to write the table, the weights and the predictions as vectors and matrices. This subtopic builds vectors: one row of the table, the list of weights, and the ways of combining them, ending with the inner product, which prices one house. [1.1.2](../02_matrices/02_matrices.md) builds matrices, the whole table, and prices every house at once.
 
 ---
 
@@ -161,7 +161,7 @@ This one vector already shows two requirements that data must meet before it can
 
 So far there has been one vector: one house. Most of linear algebra works with several vectors at once — changing a house, comparing two houses, pricing a house with a list of weights. Two things follow as soon as there is more than one.
 
-First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and 1.1.3 states it precisely once the houses are stacked into a table.
+First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and [section 2.3 of 1.1.3](../03_design_matrix/03_design_matrix.md#23-the-same-feature-in-the-same-slot) states it precisely once the houses are stacked into a table.
 
 Second, vectors can be combined, and linear algebra defines exactly two ways to do it. Both have standard names, and it is worth using them.
 
@@ -189,7 +189,7 @@ $$
 (c\,x)_j = c\,x_j
 $$
 
-Here $c \in \mathbb{R}$, say "*c is in are*": $c$ is one ordinary number, not a list. Multiplying by it **scales** the vector — makes it larger, smaller, or flips its sign — so a single number used this way is called a **scalar**, and the operation is called **scalar multiplication**, written $c\,x$. The word "scalar" is used whenever a single number needs distinguishing from a vector or a matrix.
+Here $c \in \mathbb{R}$, so $c$ is one ordinary number, not a list. Multiplying by it **scales** the vector — makes it larger, smaller, or flips its sign — so a single number used this way is called a **scalar**, and the operation is called **scalar multiplication**, written $c\,x$. The word "scalar" is used whenever a single number needs distinguishing from a vector or a matrix.
 
 If the owner builds that same extension twice, the total change is $2{}z$, with $c = 2$:
 
@@ -244,7 +244,7 @@ $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k
 $$
 
-Say it "*c one v one plus c two v two, and so on up to c kay v kay*". Here $v_1, \ldots, v_k$ are any $k$ vectors of the same length, $c_1, \ldots, c_k$ are scalars called the **coefficients**, and $k$ is simply how many vectors are being combined. Scale each vector by its coefficient, then add the results.
+Here $v_1, \ldots, v_k$ are any $k$ vectors of the same length, $c_1, \ldots, c_k$ are scalars called the **coefficients**, and $k$ is simply how many vectors are being combined. Scale each vector by its coefficient, then add the results.
 
 Each $v_i$ here is a whole vector, not an entry. The subscript numbers the vectors in a list, unlike $x_j$, where it numbers the entries of one vector. Each term $c_i v_i$ is a number times a vector, so it is a vector, a scaled copy of $v_i$, and adding vectors gives a vector. A linear combination is therefore a vector, with as many entries as each $v_i$.
 
@@ -310,7 +310,7 @@ Turning a column into a row, or a row into a column, is called taking the **tran
 
 So far a vector has been multiplied only by a scalar, as in $2{}z$. Multiplying two vectors needs a rule, and linear algebra uses one: **a row times a column**. Pair the row's first entry with the column's first entry, the second with the second, and so on; multiply each pair; add the products. The row goes on the left, the column on the right, and they must have the same number of entries.
 
-Take two vectors $x$ and $z$, each a column of $d$ entries. This is written $x, z \in \mathbb{R}^{d}$ — say "*x and z are both in are dee*" — where the comma is shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$. Transpose $x$, and only $x$, to get a row; $z$ stays a column. Then apply the rule:
+Take two vectors $x$ and $z$, each a column of $d$ entries. This is written $x, z \in \mathbb{R}^{d}$, where the comma is shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$. Transpose $x$, and only $x$, to get a row; $z$ stays a column. Then apply the rule:
 
 $$
 x^\top z = \sum_{j=1}^{d} x_j z_j
@@ -322,7 +322,7 @@ This sum looks like the linear combination of [section 2.6](#26-linear-combinati
 
 For a concrete inner product, price the house. Give each feature a weight that is a price per unit of that feature: \$100 per square foot, \$5,000 per bedroom, \$50 per year of construction date, and minus \$10,000 per mile from the school, since being farther from the school lowers the price. Multiplying a feature's value by its weight gives that feature's contribution to the price, and adding the four contributions gives the price.
 
-Laid out in the same four slots as the house, the weights form a vector, written $\theta$ and said "*theta*", a Greek letter. The numbers a model uses to turn an example into a prediction are called its **parameters**, and $\theta$ is the standard symbol for them. In this model the parameters are exactly the weights. Pricing the house is the inner product of $x$ and $\theta$:
+Laid out in the same four slots as the house, the weights form a vector, written $\theta$. The numbers a model uses to turn an example into a prediction are called its **parameters**, and $\theta$ is the standard symbol for them. In this model the parameters are exactly the weights. Pricing the house is the inner product of $x$ and $\theta$:
 
 $$
 x^\top \theta = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \end{bmatrix} \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix} = 185{,}000 + 15{,}000 + 98{,}700 - 8{,}000 = 290{,}700
@@ -348,7 +348,7 @@ $$
 (1 \times d)\,(d \times 1) \;\to\; 1 \times 1
 $$
 
-Read it as "*one by dee, times dee by one, gives one by one*". It records shapes only: nothing in it is multiplied or solved.
+The arrow means "gives". The line records shapes only: nothing in it is multiplied or solved.
 
 Without the transpose, $x$ times $z$ would be $(d \times 1)\,(d \times 1)$. The inner numbers 1 and $d$ do not match, so the row-times-column rule does not apply.
 
@@ -455,4 +455,4 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ## 4. What comes next
 
-**1.1.2 Matrices** stacks the house and two more into a table, called a matrix, and prices all three houses with one product. Every product there uses the row-times-column rule and the shape check of [section 2.8](#28-the-inner-product).
+**[1.1.2 Matrices](../02_matrices/02_matrices.md)** stacks the house and two more into a table, called a matrix, and prices all three houses with one product. Every product there uses the row-times-column rule and the shape check of [section 2.8](#28-the-inner-product).

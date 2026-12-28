@@ -174,7 +174,7 @@ $$
 
 $\blacksquare$
 
-**(c)** From section 7.4, $Qv = [-2.6,\; 8.2]$. Then $\left(Qv\right)^\top \left(Qv\right) = 6.76 + 67.24 = 74$, and $v^\top v = 25 + 49 = 74$.
+**(c)** From [section 7.4](02_matrices.md#74-orthogonal-matrices), $Qv = [-2.6,\; 8.2]$. Then $\left(Qv\right)^\top \left(Qv\right) = 6.76 + 67.24 = 74$, and $v^\top v = 25 + 49 = 74$.
 
 ---
 

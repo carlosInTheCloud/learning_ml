@@ -58,7 +58,7 @@
 
 ## Symbols in this subtopic
 
-Every symbol used below, how to say it, and what to call it out loud. The ones from 1.1.1 are marked; the text glosses the rest again where they first appear.
+Every symbol used below, how to say it, and what to call it out loud. The ones from [1.1.1](../01_vectors/01_vectors.md) are marked. The table is here to look things up in, and the text explains each new symbol where it first appears.
 
 | Symbol | Say it | What it is |
 |---|---|---|
@@ -66,13 +66,13 @@ Every symbol used below, how to say it, and what to call it out loud. The ones f
 | $A_{ij}$ | "A i jay" | the entry of $A$ in row $i$, column $j$ |
 | $A_{:,j}$ | "column jay of A" | one whole column |
 | $A_{i,:}$, $a_i^\top$ | "row i of A", "a i transpose" | one whole row, written in two ways |
-| $x^\top z$ | "x transpose z" | the inner product of $x$ and $z$, from 1.1.1 — a single number |
+| $x^\top z$ | "x transpose z" | the inner product of $x$ and $z$, from [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product) — a single number |
 | $B$ | "B" | the matrix whose columns are the two lists, $\theta$ and $w$ |
-| $C$ | "C" | the change in the two lists; in section 5.1, any third matrix |
+| $C$ | "C" | the change in the two lists; in [section 5.1](#51-the-grouping-does-not-matter), any third matrix |
 | $v$ | "vee" | a vector of two coefficients, or a small example vector |
 | $k$, $p$ | "kay", "pee" | the shared size of $A$ and $B$, and the number of columns of $B$ |
-| $\theta$ | "theta" | the price list, from 1.1.1 — one weight per feature |
-| $w$ | "double-u" | a second list of weights, the \$10 premium from 1.1.1 |
+| $\theta$ | "theta" | the price list, from [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product) — one weight per feature |
+| $w$ | "double-u" | a second list of weights, the \$10 premium from [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity) |
 | $Ax{}$ | "A x" | the product of a matrix and a vector — a vector |
 | $\left(Ax\right)_i$ | "entry i of A x" | one entry of the product $Ax{}$ |
 | $c_1$, $c_2$ | "see one", "see two" | the coefficients of a linear combination — single numbers |
@@ -88,7 +88,7 @@ Every symbol used below, how to say it, and what to call it out loud. The ones f
 
 ## 1. Why matrices are needed
 
-In 1.1.1 one house became a vector $x$, and a list of weights $\theta$ priced it with the inner product $x^\top \theta$: one number, \$290,700. A dataset holds many houses, and a model has to price all of them. Stacking the houses one per row gives a table of numbers, called a **matrix**, and pricing every house at once becomes a single product. If the table is called $A$, the product is written $A\theta$.
+In [1.1.1](../01_vectors/01_vectors.md) one house became a vector $x$, and a list of weights $\theta$ priced it with the inner product $x^\top \theta$: one number, \$290,700. A dataset holds many houses, and a model has to price all of them. Stacking the houses one per row gives a table of numbers, called a **matrix**, and pricing every house at once becomes a single product. If the table is called $A$, the product is written $A\theta$.
 
 This subtopic defines matrices, then the product of a matrix with a vector and with another matrix, then the rules those products follow. It ends with the transpose of a matrix and with four kinds of matrix that have names of their own.
 
@@ -114,7 +114,7 @@ Writing the two indices side by side works only while each is a single digit. In
 
 ## 3. The matrix–vector product
 
-In 1.1.1 one house was priced by the inner product of its features with the price list $\theta$. The house table $A$ of [section 2](#2-matrices) holds three houses, one per row, and a model has to price all of them. Each price is still one inner product: one row of $A$ times $\theta$. Doing this for every row and stacking the results gives one price per house, and that stack is the product of the matrix $A$ with the vector $\theta$. Here is the general definition, followed by the houses.
+In [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product), one house was priced by the inner product of its features with the price list $\theta$. The house table $A$ of [section 2](#2-matrices) holds three houses, one per row, and a model has to price all of them. Each price is still one inner product: one row of $A$ times $\theta$. Doing this for every row and stacking the results gives one price per house, and that stack is the product of the matrix $A$ with the vector $\theta$. Here is the general definition, followed by the houses.
 
 For $A \in \mathbb{R}^{m \times n}$ and $x \in \mathbb{R}^{n}$, the product $Ax \in \mathbb{R}^{m}$ is defined entry by entry:
 
@@ -122,7 +122,7 @@ $$
 (Ax)_i = \sum_{j=1}^{n} A_{ij} x_j
 $$
 
-Read the left side as "*entry i of A x*". It is the same notation as $\left(x + z\right)_j$ in [section 2.4 of 1.1.1](../01_vectors/01_vectors.md#24-vector-operations): a subscript on an expression in parentheses picks one entry of the vector that expression produces.
+The left side is entry $i$ of $Ax{}$. It is the same notation as $\left(x + z\right)_j$ in [section 2.4 of 1.1.1](../01_vectors/01_vectors.md#24-vector-operations): a subscript on an expression in parentheses picks one entry of the vector that expression produces.
 
 On the houses, $A$ is the $3 \times 4$ house table, so $m = 3$ and $n = 4$, and $x$ is the price list $\theta$ from [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product):
 
@@ -261,7 +261,7 @@ Each letter stands for something in the example:
 | $Ax{}$ | $A\theta$ | the prices under $\theta$ alone |
 | $Az{}$ | $Aw{}$ | what one premium adds to each price |
 
-The proof works one entry at a time, using the row reading of [section 3.1](#31-the-row-reading). Write $a_i^\top$ for row $i$ of $A$:
+The proof works one entry at a time, using the row reading of [section 3.1](#31-the-row-reading) and the linearity of the inner product from [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity). Write $a_i^\top$ for row $i$ of $A$:
 
 $$
 \begin{aligned}
@@ -293,7 +293,7 @@ A function with this property is called **linear**, and a linear function that t
 
 The same data often has to be multiplied by several lists of weights, for example to compare different versions of a model. Multiplying by one list at a time works, but a single product can do all of them.
 
-Section 3 priced three houses with one list of weights. [Section 3.4](#34-linear-maps) then used two lists, the price list $\theta$ and the premium $w$, and multiplied the house table by each of them separately. Put the two lists side by side, as the columns of one matrix $B$, and a single product applies both lists to all three houses:
+[Section 3](#3-the-matrixvector-product) priced three houses with one list of weights. [Section 3.4](#34-linear-maps) then used two lists, the price list $\theta$ and the premium $w$, and multiplied the house table by each of them separately. Put the two lists side by side, as the columns of one matrix $B$, and a single product applies both lists to all three houses:
 
 $$
 A = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \\ 1{,}200 & 2 & 1990 & 2.5 \\ 2{,}400 & 4 & 2005 & 1.2 \end{bmatrix}, \qquad
@@ -311,7 +311,7 @@ $A$ is the house table, with one row per house and one column per feature. $B$ h
 
 Row 1, for example, says that a square foot is worth \$100 under $\theta$ and \$10 under $w$. The rows of $B$ are in the same feature order as the columns of $A$, so when a row of $A$ multiplies a column of $B$, each feature meets its own weight.
 
-The result needs one number for every pair of a house and a list. There are 3 houses and 2 lists, so it is a $3 \times 2$ matrix. It is written $AB{}$, said "*A B*". Each of its numbers is a row of $A$ times a column of $B$, the row-times-column rule of [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product):
+The result needs one number for every pair of a house and a list. There are 3 houses and 2 lists, so it is a $3 \times 2$ matrix. It is written $AB{}$. Each of its numbers is a row of $A$ times a column of $B$, the row-times-column rule of [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product):
 
 | | the price: column 1 of $B$, the price list $\theta$ | what one premium adds: column 2 of $B$, the premium $w$ |
 |---|---|---|
@@ -325,13 +325,13 @@ $$
 AB = \begin{bmatrix} 290{,}700 & 18{,}500 \\ 204{,}500 & 12{,}000 \\ 348{,}250 & 24{,}000 \end{bmatrix}
 $$
 
-This is the **matrix–matrix product**, usually called just the matrix product. The general statement writes $k$ for the number of columns of $A$, which section 3 called $n$, because that number is now shared by two matrices. In general, for $A \in \mathbb{R}^{m \times k}$ and $B \in \mathbb{R}^{k \times p}$, the product $AB \in \mathbb{R}^{m \times p}$ is defined entry by entry:
+This is the **matrix–matrix product**, usually called just the matrix product. The general statement writes $k$ for the number of columns of $A$, which [section 3](#3-the-matrixvector-product) called $n$, because that number is now shared by two matrices. In general, for $A \in \mathbb{R}^{m \times k}$ and $B \in \mathbb{R}^{k \times p}$, the product $AB \in \mathbb{R}^{m \times p}$ is defined entry by entry:
 
 $$
 \left(AB\right)_{ij} = \sum_{t=1}^{k} A_{it} B_{tj}
 $$
 
-Read the left side as "*entry i jay of A B*". The letter $t$ is a counter that walks along row $i$ of $A$ and down column $j$ of $B$ at the same time. Each letter stands for something in the example:
+The left side is the entry of $AB{}$ in row $i$, column $j$. The letter $t$ is a counter that walks along row $i$ of $A$ and down column $j$ of $B$ at the same time. Each letter stands for something in the example:
 
 | In the general statement | In the example | What it is |
 |---|---|---|
@@ -366,7 +366,7 @@ $$
 
 The other order, $BA{}$, would be $(4 \times 2)\,(3 \times 4)$. The inner numbers are 2 and 3, so $BA{}$ is not defined.
 
-The two earlier products are special cases of this one. When $B$ has a single column, $p = 1$, and the result is the matrix–vector product of section 3. When $A$ also has a single row, $m = p = 1$, and the result is the $1 \times 1$ inner product of 1.1.1.
+The two earlier products are special cases of this one. When $B$ has a single column, $p = 1$, and the result is the matrix–vector product of [section 3](#3-the-matrixvector-product). When $A$ also has a single row, $m = p = 1$, and the result is the $1 \times 1$ inner product of [section 2.8 of 1.1.1](../01_vectors/01_vectors.md#28-the-inner-product).
 
 The numbers in $AB{}$ can be collected in four ways: by entry, by column, by row, or by feature. The next sections take these four **readings** one at a time. All four give the same matrix, and each answers a different question about the houses.
 
@@ -407,7 +407,7 @@ These are not two prices for house 2. They mean different things because the two
 
 With one premium, house 2 costs 204,500 + 12,000 = 216,500.
 
-The shapes are $(1 \times 4)\,(4 \times 2) \to 1 \times 2$. To write this in general, a symbol for a whole row is needed. $A_{i,:}$, said "*row i of A*", is row $i$ of $A$. The colon now stands in the column position, so it means "all columns". It is the same row that [section 3.1](#31-the-row-reading) wrote $a_i^\top$. Row $i$ of the product is row $i$ of $A$ times $B$:
+The shapes are $(1 \times 4)\,(4 \times 2) \to 1 \times 2$. To write this in general, a symbol for a whole row is needed. $A_{i,:}$ is row $i$ of $A$. The colon now stands in the column position, so it means "all columns". It is the same row that [section 3.1](#31-the-row-reading) wrote $a_i^\top$. Row $i$ of the product is row $i$ of $A$ times $B$:
 
 $$
 \left(AB\right)_{i,:} = A_{i,:}\,B
@@ -451,7 +451,7 @@ The result has one row per house and one column per list. Column 1 holds what fl
 
 This is a column times a row, the opposite order from the inner product. It follows the shape rule, $(3 \times 1)\,(1 \times 2) \to 3 \times 2$. The inner numbers are both 1, so the sum in the definition has a single term, and each entry is one multiplication with nothing to add.
 
-A column times a row is called the **outer product** of the two. In general, for a column $u$ with $m$ entries and a column $v$ with $p$ entries, the outer product $u v^\top$, said "*u v transpose*", is the $m \times p$ matrix with entries
+A column times a row is called the **outer product** of the two. In general, for a column $u$ with $m$ entries and a column $v$ with $p$ entries, the outer product $u v^\top$ is the $m \times p$ matrix with entries
 
 $$
 \left(u v^\top\right)_{ij} = u_i v_j
@@ -587,13 +587,13 @@ $$
 = \begin{bmatrix} 327{,}700 \\ 228{,}500 \\ 396{,}250 \end{bmatrix}
 $$
 
-Both give the prices found in section 3.4. In general, whenever the shapes allow the products,
+Both give the prices found in [section 3.4](#34-linear-maps). In general, whenever the shapes allow the products,
 
 $$
 \left(AB\right)C = A\left(BC\right)
 $$
 
-A rule that lets the grouping change without changing the answer is called **associative**. Here $C$ is any third matrix, not the price change of section 4.5. In the example it is the vector $v$, a $2 \times 1$ matrix.
+A rule that lets the grouping change without changing the answer is called **associative**. Here $C$ is any third matrix, not the price change of [section 4.5](#45-adding-matrices-and-multiplying-them-by-a-number). In the example it is the vector $v$, a $2 \times 1$ matrix.
 
 To see why the two ways agree, take house 1 alone. Its price is built from one number for each feature and each list: the feature's value, times the list's weight for it, times the list's coefficient.
 
@@ -671,7 +671,7 @@ So $AB{}$ and $BA{}$ must be treated as two different products. For some particu
 
 Return to the houses, and to the price change $C$ of [section 4.5](#45-adding-matrices-and-multiplying-them-by-a-number). There are two ways to price the houses under the changed lists $B + C$.
 
-**Add the lists first.** Add $B$ and $C$, as in section 4.5, and then multiply $A$ by the sum:
+**Add the lists first.** Add $B$ and $C$, and then multiply $A$ by the sum:
 
 $$
 B + C = \begin{bmatrix} 100 & 10 \\ 5{,}000 & 0 \\ 50 & 0 \\ -10{,}000 & 0 \end{bmatrix} + \begin{bmatrix} 10 & 0 \\ 0 & 5{,}000 \\ 0 & 0 \\ 0 & 0 \end{bmatrix} = \begin{bmatrix} 110 & 10 \\ 5{,}000 & 5{,}000 \\ 50 & 0 \\ -10{,}000 & 0 \end{bmatrix}
@@ -742,7 +742,7 @@ The same steps, with the sum on the left, show that $\left(A + B\right)C = AC + 
 
 ## 6. The transpose
 
-The matrix product always pairs the rows of the first matrix with the columns of the second. Some calculations pair two columns of the same table instead. To multiply the floor-area column of the house table by the bedroom column, one of them must first become a row. The transpose does this for a whole table at once. It also connects the two ways a house has been written, as a column in 1.1.1 and as a row in the house table.
+The matrix product always pairs the rows of the first matrix with the columns of the second. Some calculations pair two columns of the same table instead. To multiply the floor-area column of the house table by the bedroom column, one of them must first become a row. The transpose does this for a whole table at once. It also connects the two ways a house has been written, as a column in [section 2.3 of 1.1.1](../01_vectors/01_vectors.md#23-vectors-as-data) and as a row in the house table.
 
 ### 6.1 The transpose of a matrix
 
@@ -753,9 +753,9 @@ A = \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \\ 1{,}200 & 2 & 1990 & 2.5 \\ 2{,}
 A^\top = \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \\ 1974 & 1990 & 2005 \\ 0.8 & 2.5 & 1.2 \end{bmatrix}
 $$
 
-Row 1 of $A$ is house 1, and it has become column 1 of $A^\top$. That column is the vector $x$ of 1.1.1. The shape has flipped from $3 \times 4$ to $4 \times 3$. The bedroom count of house 1 was in row 1, column 2 of $A$, and it is in row 2, column 1 of $A^\top$.
+Row 1 of $A$ is house 1, and it has become column 1 of $A^\top$. That column is the vector $x$ of [section 2.3 of 1.1.1](../01_vectors/01_vectors.md#23-vectors-as-data). The shape has flipped from $3 \times 4$ to $4 \times 3$. The bedroom count of house 1 was in row 1, column 2 of $A$, and it is in row 2, column 1 of $A^\top$.
 
-The matrix $A^\top$, said "*A transpose*", is the **transpose** of $A$. In general, for $A \in \mathbb{R}^{m \times n}$, the transpose $A^\top \in \mathbb{R}^{n \times m}$ has entries
+The matrix $A^\top$ is the **transpose** of $A$. In general, for $A \in \mathbb{R}^{m \times n}$, the transpose $A^\top \in \mathbb{R}^{n \times m}$ has entries
 
 $$
 \left(A^\top\right)_{ij} = A_{ji}
@@ -861,7 +861,7 @@ A matrix that is 0 everywhere off the diagonal is called a **diagonal matrix**. 
 
 Some tables compare things in pairs, such as the distances between towns. The distance from the first town to the second equals the distance from the second to the first, so half of the table repeats the other half and does not have to be calculated. This section names matrices with that pattern.
 
-Transpose the swap matrix $S$ of section 5.3, or the second matrix here, and nothing changes:
+Transpose the swap matrix $S$ of [section 5.3](#53-the-order-does-matter), or the second matrix here, and nothing changes:
 
 $$
 S = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}, \qquad
@@ -870,7 +870,7 @@ $$
 
 In the second matrix, the entry in row 1, column 2 equals the entry in row 2, column 1. Both are 2. A matrix that equals its own transpose, $A^\top = A$, is called **symmetric**. In terms of entries, $A_{ij} = A_{ji}$ for every $i$ and $j$. Every diagonal matrix is symmetric, because the entries that trade places are all 0.
 
-The word was used in 1.1.1 for the inner product, where it meant that $x^\top z = z^\top x$. In both uses, exchanging two things changes nothing. There the two things are vectors, and here they are the row and column numbers.
+The word was used in [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity) for the inner product, where it meant that $x^\top z = z^\top x$. In both uses, exchanging two things changes nothing. There the two things are vectors, and here they are the row and column numbers.
 
 ### 7.4 Orthogonal matrices
 
@@ -1049,4 +1049,4 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ## 11. What comes next
 
-**1.1.3 The design matrix** turns the house table into the standard layout for a dataset. It adds the true prices, measures how far each prediction is from them, and gives the model a base price.
+**[1.1.3 The design matrix](../03_design_matrix/03_design_matrix.md)** turns the house table into the standard layout for a dataset. It adds the true prices, measures how far each prediction is from them, and gives the model a base price.

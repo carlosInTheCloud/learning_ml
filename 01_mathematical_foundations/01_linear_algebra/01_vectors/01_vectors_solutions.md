@@ -186,4 +186,4 @@ The first person means the values: the numbers this particular house takes. The 
 
 **11. Why write the transpose?**
 
-The sum $\sum_j x_j z_j$ is the whole calculation, and some texts write it $x \cdot z$ with no transpose. The program writes $x^\top z$ so that multiplying two vectors follows the same rule as every product of matrices in 1.1.2: a row times a column. One rule and one shape check then cover every product. If $x$ were left as a column, the product would be $(d \times 1)\,(d \times 1)$; the inner numbers 1 and $d$ do not match, so the row-times-column rule has nothing to pair.
+The sum $\sum_j x_j z_j$ is the whole calculation, and some texts write it $x \cdot z$ with no transpose. The program writes $x^\top z$ so that multiplying two vectors follows the same rule as every product of matrices in [1.1.2](../02_matrices/02_matrices.md): a row times a column. One rule and one shape check then cover every product. If $x$ were left as a column, the product would be $(d \times 1)\,(d \times 1)$; the inner numbers 1 and $d$ do not match, so the row-times-column rule has nothing to pair.
