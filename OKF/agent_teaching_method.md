@@ -28,7 +28,7 @@ Defining the subtopic as the leaf keeps the rule uniform across a ragged tree. W
 - **It is too big** when it carries more than one running example to completion, or asks for more than about an hour of reading before its exercises. Split it at a milestone.
 - **It is too small** when it cannot support exercises of its own: at least one derivation or proof, one computation, and one conceptual question. A piece that cannot is kept with its neighbor. One concept is not one subtopic.
 - **Every subtopic has its own exercises and solutions,** and they test only that subtopic.
-- **The program outline follows the material.** When a subtopic turns out too big or too small as it is written, [overall_program.md](overall_program.md) is split or merged to match, and everything after it renumbered, before the next subtopic is written. Renumbering is cheapest while nothing later exists. 1.1.1 *Vectors and matrices* was split this way into 1.1.1 *Vectors* and 1.1.2 *Matrices*, in December 2026.
+- **The program outline follows the material.** When a subtopic turns out too big or too small as it is written, [overall_program.md](overall_program.md) is split or merged to match, and everything after it renumbered, before the next subtopic is written. Renumbering is cheapest while nothing later exists. 1.1.1 *Vectors and matrices* was split this way into 1.1.1 *Vectors* and 1.1.2 *Matrices*, in December 2026, and 1.1.2 was then split again into 1.1.2 *Matrices* and 1.1.3 *The design matrix*.
 
 ## 2. Directory layout
 

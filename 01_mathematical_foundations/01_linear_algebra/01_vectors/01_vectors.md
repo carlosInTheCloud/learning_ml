@@ -73,7 +73,11 @@ So the first job is to write the table, the weights and the predictions as vecto
 
 ## 2. Vectors
 
+A model works only with numbers, so whatever it needs to know about a house, an email or a patient has to be written as numbers first. A vector keeps those numbers together as one object. Once a house is a vector, changing it and pricing it each take one short operation, and the same operations work for an email or a patient.
+
 ### 2.1 Lists of real numbers
+
+Two lists of numbers can be added, or paired up entry by entry, only when they have the same length. So the length is the first thing to state about a list, and this section gives the notation for stating it.
 
 Start with $\mathbb{R}$, said "*are*": the set of all real numbers, such as 3, $-0.5$, 1974 and $\pi$. Put a whole number $d$, said "*dee*", in the superscript, and $\mathbb{R}^{d}$, said "*are dee*", is the set of all ordered lists of exactly $d$ real numbers. Here $d$ is a count, not a set. It says how long each list is.
 
@@ -92,6 +96,8 @@ $$
 To pick a member of $\mathbb{R}^{3}$, choose any real number for the first slot, any for the second, and any for the third. Building a set of lists this way, with one slot per factor, is called the **Cartesian product**. So $\mathbb{R}^{d}$ is the Cartesian product of $d$ copies of $\mathbb{R}$.
 
 ### 2.2 Vectors and elements
+
+The notation $\mathbb{R}^{d}$ describes all the lists of a given length. Most of the time you need to talk about just one of them, such as the four numbers of one house.
 
 A **vector** in $\mathbb{R}^{d}$ is one of these lists: an ordered list of $d$ real numbers. When you see $x \in \mathbb{R}^{d}$, say "*x is in are dee*". The symbol $\in$, said "is in", means $x$ is one of the things the set $\mathbb{R}^{d}$ contains: one list among all the possible lists of $d$ numbers.
 
@@ -117,9 +123,9 @@ Two vectors are **equal** when they have the same number of entries and each ent
 
 ### 2.3 Vectors as data
 
-That single column, $x$, can be read in two ways, and you need both:
+A vector is useful once its numbers describe something. The column $x$ of [section 2.2](#22-vectors-and-elements) can be read in two ways, and you need both:
 
-- **As a point.** $x$ is a location in $d$-dimensional space. This reading makes distance, angle, and projection meaningful — the content of 1.1.3 and 1.1.4.
+- **As a point.** $x$ is a location in $d$-dimensional space. This reading makes distance, angle, and projection meaningful — the content of 1.1.4 and 1.1.5.
 - **As data.** $x$ is one example — one house, one email, one patient — described by $d$ numbers. Each number answers one question about the example, such as *how many bedrooms does this house have?*
 
 A property of an example that can be measured as a number — floor area, number of bedrooms, year built — is called a **feature**. A feature has two parts:
@@ -155,7 +161,7 @@ This one vector already shows two requirements that data must meet before it can
 
 So far there has been one vector: one house. Most of linear algebra works with several vectors at once — changing a house, comparing two houses, pricing a house with a list of weights. Two things follow as soon as there is more than one.
 
-First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and 1.1.2 states it precisely once the houses are stacked into a table.
+First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and 1.1.3 states it precisely once the houses are stacked into a table.
 
 Second, vectors can be combined, and linear algebra defines exactly two ways to do it. Both have standard names, and it is worth using them.
 
@@ -203,7 +209,9 @@ Both operations are **componentwise**, also called **elementwise**: the rule is 
 
 ### 2.5 Vector space axioms
 
-These two operations obey eight rules, all of which you would expect from ordinary arithmetic. Here $x$, $z$ and $w$ are any three vectors of the same length, $a$, $b$ and $c$ are any scalars, and $0{}$ is the vector whose entries are all zero:
+Calculations with vectors often have to be rearranged, to simplify an expression or to do less work. The rules in this section say which rearrangements are always allowed.
+
+Vector addition and scalar multiplication obey eight rules, all of which you would expect from ordinary arithmetic. Here $x$, $z$ and $w$ are any three vectors of the same length, $a$, $b$ and $c$ are any scalars, and $0{}$ is the vector whose entries are all zero:
 
 | Rule | In symbols | In words |
 |---|---|---|
@@ -227,6 +235,8 @@ That is the same vector as $x + z$ above.
 These eight rules are called the **vector space axioms**, and any set carrying the two operations and obeying them is called a **vector space**. $\mathbb{R}^{d}$ is one, and we will learn others later on. Because the axioms are never invoked by name anywhere in the program, the phrase "vector space" is here to be *recognized* rather than memorized: when another text uses it, you should know it means a set that behaves like $\mathbb{R}^{d}$.
 
 ### 2.6 Linear combinations and span
+
+Many vectors are built from a few others. The house after two extensions, for example, is the original house plus twice the extension. This section names that pattern, and then asks which vectors can be built from a given few and which cannot. The question matters in machine learning because a model also builds its predictions from a limited set of vectors, so the answer says what the model can and cannot produce.
 
 Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**:
 
@@ -282,6 +292,8 @@ Steps 3 and 5 are the two operations, vector addition and scalar multiplication.
 
 ### 2.7 Rows, columns and the transpose
 
+The rule for multiplying two vectors pairs a row with a column. To use it on two columns, you need a way to turn one of them into a row.
+
 So far every vector has been written as a column. The same numbers can also be written side by side, as a row. How a vector is laid out is its **shape**, written *rows* $\times$ *columns* and said "*by*". A column of $d$ entries has shape $d \times 1$, said "*dee by one*": $d$ rows, one column. A row of $d$ entries has shape $1 \times d$.
 
 The house, as a column, has shape $4 \times 1$. Written as a row, the same four numbers have shape $1 \times 4$:
@@ -293,6 +305,8 @@ $$
 Turning a column into a row, or a row into a column, is called taking the **transpose**, written with a raised $\top$: $x^\top$, said "*x transpose*", is the row with the same entries as the column $x$. The transpose does no arithmetic. The entries and their order stay the same, and only the layout changes. Transposing twice gives back what you started with: $(x^\top)^\top = x$.
 
 ### 2.8 The inner product
+
+[Section 1](#1-from-a-loop-to-a-matrix-product) described a prediction as a loop: multiply each feature by its weight, and add up the results. The inner product does all of that in one operation. Many machine learning models, including very large ones, repeat this one calculation an enormous number of times, so it is worth knowing well.
 
 So far a vector has been multiplied only by a scalar, as in $2{}z$. Multiplying two vectors needs a rule, and linear algebra uses one: **a row times a column**. Pair the row's first entry with the column's first entry, the second with the second, and so on; multiply each pair; add the products. The row goes on the left, the column on the right, and they must have the same number of entries.
 
@@ -342,7 +356,7 @@ For the inner product alone, the transpose is not needed: the sum $\sum_j x_j z_
 
 ### 2.9 Symmetry and linearity
 
-The inner product has two properties that get used constantly.
+The inner product has two properties, and both let you replace one calculation with another that gives the same answer. That helps when the other one is shorter, or when part of it is already done. For example, if you have priced a house and the weights then change, you can price only the change and add it to the old price.
 
 **Symmetric: order does not matter.** $x^\top z = z^\top x$. Write out both sides and compare them term by term:
 

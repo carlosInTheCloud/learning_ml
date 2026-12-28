@@ -2,7 +2,7 @@
 
 Attempt every problem before opening [the solutions](02_matrices_solutions.md). The exercises are practice in producing the work yourself; reading a solution first removes that practice.
 
-Notation follows the theory: vectors are columns, $X \in \mathbb{R}^{n \times d}$ has examples as rows, and $x^{(i)} \in \mathbb{R}^{d}$ is the $i$-th example. If a symbol is unfamiliar, the [symbol table](02_matrices.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
+Notation follows the theory: vectors are columns, $A$ is the $3 \times 4$ house table, and $\theta$ is the price list $[100,\; 5000,\; 50,\; -10000]$, unless a problem says that a letter stands for any matrix or vector. If a symbol is unfamiliar, the [symbol table](02_matrices.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
 
 Problems marked $\star$ are harder than the rest. They are not optional, but they are worth more time.
 
@@ -17,73 +17,67 @@ Let $A \in \mathbb{R}^{m \times k}$, $B \in \mathbb{R}^{k \times p}$, $C \in \ma
 
 &nbsp;&nbsp;(a) Prove $(A^\top)^\top = A$ directly from the definition.
 
-&nbsp;&nbsp;(b) Using $(AB)^\top = B^\top A^\top$ from the theory, prove $(ABC)^\top = C^\top B^\top A^\top$.
+&nbsp;&nbsp;(b) Using $(AB)^\top = B^\top A^\top$ from [section 6.3](02_matrices.md#63-the-transpose-of-a-product), prove $(ABC)^\top = C^\top B^\top A^\top$.
 
 &nbsp;&nbsp;(c) Prove that $A^\top A$ is symmetric for **every** matrix $A$, square or not.
 
 &nbsp;&nbsp;(d) Suppose $S$ is symmetric and $B$ is any matrix for which $B^\top S B$ is defined. Prove $B^\top S B$ is symmetric.
 
 **3. The column reading.**
-Starting from the entry definition $(Ax)_i = \sum_{j} A_{ij} x_j$, prove that
+Starting from the entry definition $\left(Ax\right)_i = \sum_{j} A_{ij}\,x_j$, prove that
 
 $$
 Ax = \sum_{j=1}^{n} A_{:,j}\,x_j
 $$
 
-where $A_{:,j}$ is column $j$ of $A$. Then state, in one sentence, what this says about the set of vectors expressible as $X\theta$ as $\theta$ ranges over $\mathbb{R}^{d}$.
+where $A_{:,j}$ is column $j$ of $A$. Then say, in one sentence, what set the vector $Ax{}$ ranges over as $x$ ranges over all of $\mathbb{R}^{n}$.
 
-**4. The Gram matrix as a sum over examples.**
-Prove that
+**4. Commutativity.**
 
-$$
-X^\top X = \sum_{i=1}^{n} x^{(i)} \left( x^{(i)} \right)^\top
-$$
+&nbsp;&nbsp;(a) Give explicit $2 \times 2$ matrices $A$ and $B$ with $AB \neq BA$, different from the pair $D$, $S$ in [section 5.3](02_matrices.md#53-the-order-does-matter). Show both products.
 
-Identify which of the four readings of the matrix product in [section 4](02_matrices.md#4-the-matrixmatrix-product) you are using, and say what the shared index is summing over.
+&nbsp;&nbsp;(b) Two matrices **commute** when their product is the same in either order. Prove that any two diagonal matrices of the same size commute.
 
-**5. Commutativity.**
+&nbsp;&nbsp;(c) $\star$ Suppose $A \in \mathbb{R}^{n \times n}$ satisfies $AM = MA$ for **every** $M \in \mathbb{R}^{n \times n}$. Prove that $A = cI$ for some scalar $c$. *Hint: test $A$ against the matrices $E^{(rs)}$, where the superscript is part of the name and not a power, that have a single 1 in position $(r, s)$ and zeros elsewhere.*
 
-&nbsp;&nbsp;(a) Give explicit $2 \times 2$ matrices $A$ and $B$ with $AB \neq BA$, different from the pair in [section 4.5](02_matrices.md#45-associative-distributive-not-commutative) of the theory. Show both products.
-
-&nbsp;&nbsp;(b) Prove that any two diagonal matrices of the same size commute.
-
-&nbsp;&nbsp;(c) $\star$ Suppose $A \in \mathbb{R}^{n \times n}$ satisfies $AM = MA$ for **every** $M \in \mathbb{R}^{n \times n}$. Prove that $A = cI$ for some scalar $c$. *Hint: test $A$ against the matrices $E^{(rs)}$ that have a single 1 in position $(r, s)$ and zeros elsewhere.*
-
-**6. Rank-one structure.**
+**5. Rank-one structure.**
 Let $u \in \mathbb{R}^{m}$ and $v \in \mathbb{R}^{p}$ be nonzero, and let $M = u v^\top$.
 
 &nbsp;&nbsp;(a) What is the shape of $M$? Give the entry $M_{ij}$.
 
-&nbsp;&nbsp;(b) Prove that every column of $M$ is a scalar multiple of $u$, and identify the scalar.
+&nbsp;&nbsp;(b) Prove that every column of $M$ is a multiple of $u$, and that every row of $M$ is a multiple of $v^\top$. Say what number multiplies in each case.
 
-&nbsp;&nbsp;(c) Prove that $M x{}$ is a scalar multiple of $u$ for every $x \in \mathbb{R}^{p}$, and identify the scalar.
+&nbsp;&nbsp;(c) Prove that $M x{}$ is a multiple of $u$ for every $x \in \mathbb{R}^{p}$, and say what number multiplies.
 
-&nbsp;&nbsp;(d) In one sentence, explain why reading 4, [section 4.4](02_matrices.md#44-reading-4-sum-of-outer-products-and-rank-one), is therefore called "a sum of rank-one pieces."
+&nbsp;&nbsp;(d) In one sentence, use (b) to explain why the outer product $uv^\top$ is a rank-one matrix in the sense of [section 4.8](02_matrices.md#48-rank-one-matrices).
 
-**7. What the intercept column does.**
-Let $\tilde{X} \in \mathbb{R}^{n \times (d-1)}$ — say "*X tilde*" — hold the raw features, with rows $\tilde{x}^{(i)}$. Let $\mathbf{1} \in \mathbb{R}^{n}$ be the column of $n$ ones, and let $X = [\mathbf{1} \;\; \tilde{X}] \in \mathbb{R}^{n \times d}$ be $\tilde{X}$ with that column added on the left, as in [section 7.3](02_matrices.md#73-the-intercept) of the theory.
+**6. Orthogonal matrices.**
+Let $Q$ and $R$ be orthogonal matrices of the same size, so $Q^\top Q = I$ and $R^\top R = I$.
 
-&nbsp;&nbsp;(a) Show that for $\theta = (b, w_1, \ldots, w_{d-1})^\top$, the $i$-th entry of $X\theta$ equals $b + w^\top \tilde{x}^{(i)}$.
+&nbsp;&nbsp;(a) Prove that the product $QR{}$ is orthogonal.
 
-&nbsp;&nbsp;(b) Compute the entry $(X^\top X)_{11}$ (the top-left entry, in 1-based indexing) in terms of $n$.
+&nbsp;&nbsp;(b) Prove that $\left(Qv\right)^\top \left(Qv\right) = v^\top v$ for every vector $v$.
 
-&nbsp;&nbsp;(c) Compute $(X^\top X)_{1j}$ for $j > 1$, and express it using the column means of $\tilde{X}$.
-
-&nbsp;&nbsp;(d) What does it mean about the data if $(X^\top X)_{1j} = 0$ for all $j > 1$?
-
-**8. Non-negativity of the quadratic form.**
-
-&nbsp;&nbsp;(a) Prove that $\theta^\top X^\top X \theta$ equals $\sum_{i=1}^{n} \left( \theta^\top x^{(i)} \right)^2$ for every $\theta \in \mathbb{R}^{d}$, naming each identity you use.
-
-&nbsp;&nbsp;(b) Deduce that $\theta^\top X^\top X \theta \geq 0$ always.
-
-&nbsp;&nbsp;(c) Prove that $\theta^\top X^\top X \theta = 0$ if and only if $X\theta = 0$.
-
-&nbsp;&nbsp;(d) $\star$ Give a nonzero $\theta$ and a matrix $X$ with $n > d$ for which $X\theta = 0$. What is true of the columns of your $X$?
+&nbsp;&nbsp;(c) Check (b) on the matrix $Q$ and the vector $v = [5,\; 7]$ of [section 7.4](02_matrices.md#74-orthogonal-matrices).
 
 ---
 
-## B. Implementation
+## B. Computation
+
+**7. A third price list.**
+A third list charges \$20,000 per bedroom and nothing for the other features: $g = [0,\; 20000,\; 0,\; 0]$. Let $G$ be the $4 \times 2$ matrix whose columns are $\theta$ and $g$, and let $A$ be the house table.
+
+&nbsp;&nbsp;(a) Before computing anything, state the shape of $AG{}$ and what its rows and columns stand for.
+
+&nbsp;&nbsp;(b) Compute $AG{}$. You may reuse any number from the theory.
+
+&nbsp;&nbsp;(c) Write the bedroom contribution to $AG{}$ as an outer product, and compute it.
+
+&nbsp;&nbsp;(d) Let $v = [0.5,\; 0.5]$. Compute $\left(AG\right)v$ and $A\left(Gv\right)$, and check that they agree. What does this $v$ do to the two lists?
+
+---
+
+## C. Implementation
 
 Work in `matrices.py`. Run the suite with:
 
@@ -91,43 +85,28 @@ Work in `matrices.py`. Run the suite with:
 pytest 01_mathematical_foundations/01_linear_algebra/02_matrices
 ```
 
-**9. `matmul` — the inner-product reading.**
-Implement matrix multiplication using only elementwise multiplication and summation. No `@`, no `np.dot`, no `np.matmul`, no `np.einsum` — a test reads your source and enforces this. Use broadcasting rather than looping over entries: view $A$ as $(m, k, 1)$ and $B$ as $(1, k, p)$, and collapse the shared axis. Raise `ValueError` when the inner dimensions disagree.
+**8. `matmul`: one entry at a time.**
+Implement the matrix product using only elementwise multiplication and summation, as in [section 8.4](02_matrices.md#84-matmul-reading-1). Use broadcasting instead of looping over entries. `@`, `np.dot`, `np.matmul` and `np.einsum` are not allowed, and a test reads your source to check. Raise `ValueError` when the inner numbers of the two shapes differ.
 
-**10. `matmul_outer` — the outer-product reading.**
-Implement the same product as a sum of $k$ rank-one matrices. A loop over the shared dimension $t$ is expected; a loop over rows or columns of the result is not. The same prohibitions apply.
-
-**11. `add_intercept`, `predict`, `gram`.**
-Implement the three functions from [section 7](02_matrices.md#7-the-design-matrix) of the theory. These may use `@` freely. Match the shapes and the error conditions in the docstrings exactly.
-
-**12. Cost of the grouping.**
-Write a short script (not part of the shipped module) that, for $X \in \mathbb{R}^{n \times d}$ with $n = 200{,}000$ and $d = 200$, times both groupings of $X^\top X \theta$:
-
-&nbsp;&nbsp;(a) $(X^\top X)\theta$ — form the Gram matrix first.
-
-&nbsp;&nbsp;(b) $X^\top (X\theta)$ — apply to the vector first.
-
-Confirm the two results agree to within floating-point tolerance, report both timings, and compare the ratio you measure against the ratio the operation counts in [section 8.2](02_matrices.md#82-grouping-changes-the-cost) predict. If they disagree, propose an explanation.
+**9. `matmul_outer`: a sum of outer products.**
+Implement the same product as a sum of $k$ outer products, as in [section 8.5](02_matrices.md#85-matmul_outer-reading-4). A loop over the shared index $t$ is expected; a loop over the rows or columns of the result is not. The same functions are not allowed.
 
 ---
 
-## C. Conceptual
+## D. Conceptual
 
-**13. The orientation of the design matrix.**
-This program fixes $X \in \mathbb{R}^{n \times d}$ with examples as rows. In two or three sentences each:
+**10. The memory cost of the broadcast product.**
+Your `matmul` holds an array of shape $(m, k, p)$ in memory while it works.
 
-&nbsp;&nbsp;(a) Give one concrete reason to prefer this orientation over $d \times n$.
+&nbsp;&nbsp;(a) For $m = 2{,}000$, $k = 500$, $p = 2{,}000$ and `float64`, how many bytes is that array? How does that compare with the memory for $A$, $B$ and the result together?
 
-&nbsp;&nbsp;(b) Describe a specific bug that arises from mixing the two conventions in one codebase, and explain why testing on square data would fail to catch it.
+&nbsp;&nbsp;(b) How much memory does `matmul_outer` need beyond its inputs, for the same sizes?
 
-**14. When forming $X^\top X$ is the wrong move.**
-[Section 8.2](02_matrices.md#82-grouping-changes-the-cost) shows that computing $X^\top(X\theta)$ beats $(X^\top X)\theta$ for a single evaluation. Give a situation in which forming $X^\top X$ explicitly is nevertheless the right choice, and one further situation — beyond raw operation count — in which it is a bad idea even though you will reuse it. Name the resource that runs out in each case.
+&nbsp;&nbsp;(c) What does `matmul_outer` give up to use less memory?
 
-**15. The memory cost of the broadcast product.**
-Your `matmul` materializes an intermediate array of shape $(m, k, p)$.
+**11. Order and shape.**
+In a few sentences each:
 
-&nbsp;&nbsp;(a) For $m = k = p = 1{,}000$ and `float64`, how many bytes is that intermediate?
+&nbsp;&nbsp;(a) A colleague writes `Q @ P` where `P @ Q` was meant, and all of the tests pass. What does that tell you about the matrices used in the tests? What would you change?
 
-&nbsp;&nbsp;(b) A production BLAS routine computes the same product in fixed extra memory. Explain what it does differently.
-
-&nbsp;&nbsp;(c) `matmul_outer` uses $O(mp){}$ extra memory rather than $O(mkp){}$. What did it give up to get that?
+&nbsp;&nbsp;(b) In the house example, why is $AB{}$ defined and $BA{}$ not? Answer in terms of what the rows and columns stand for, not only in terms of numbers.

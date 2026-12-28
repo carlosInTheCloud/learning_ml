@@ -1,11 +1,11 @@
-"""Vectors and matrices — your implementation.
+"""Matrices — your implementation.
 
 Fill in each body. The signatures, shapes, and error conditions are already
 fixed; nothing but the algorithm is left to write.
 
 `matmul` and `matmul_outer` must not use `@`, `np.dot`, `np.matmul`, or
-`np.einsum`. Build the product from elementwise multiplication and summation —
-that is the whole exercise. The later functions may use `@` freely.
+`np.einsum`. Build the product from elementwise multiplication and summation;
+that is the whole exercise.
 
 Run the tests with:
 
@@ -39,8 +39,8 @@ def matmul(A: np.ndarray, B: np.ndarray) -> np.ndarray:
 def matmul_outer(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     """Multiply two matrices as a sum of outer products.
 
-    Column t of A and row t of B form a rank-one matrix. Sum those k rank-one
-    matrices. Looping over t (the shared dimension) is expected here; looping
+    Column t of A times row t of B is an outer product, an (m, p) matrix. Sum
+    those k matrices. Looping over t (the shared dimension) is expected here; looping
     over rows or columns of the result is not.
 
     Args:
@@ -52,47 +52,5 @@ def matmul_outer(A: np.ndarray, B: np.ndarray) -> np.ndarray:
 
     Raises:
         ValueError: if the inner dimensions do not agree.
-    """
-    raise NotImplementedError
-
-
-def add_intercept(X: np.ndarray) -> np.ndarray:
-    """Prepend a column of ones so the intercept is carried inside x.
-
-    Args:
-        X: (n, d - 1) raw features, one example per row.
-
-    Returns:
-        (n, d) design matrix whose first column is all ones.
-    """
-    raise NotImplementedError
-
-
-def predict(X: np.ndarray, theta: np.ndarray) -> np.ndarray:
-    """Evaluate the linear model at every example at once.
-
-    Entry i of the result is theta^T x^(i).
-
-    Args:
-        X: (n, d) design matrix, one example per row.
-        theta: (d,) parameters.
-
-    Returns:
-        (n,) vector of predictions.
-
-    Raises:
-        ValueError: if the shapes do not conform.
-    """
-    raise NotImplementedError
-
-
-def gram(X: np.ndarray) -> np.ndarray:
-    """Compute the Gram matrix X^T X.
-
-    Args:
-        X: (n, d) design matrix.
-
-    Returns:
-        (d, d) Gram matrix.
     """
     raise NotImplementedError

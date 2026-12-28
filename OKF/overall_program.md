@@ -20,12 +20,13 @@ Prerequisites for everything that follows. Covered only where later parts consum
    1. Linear Algebra
       1. Vectors
       2. Matrices
-      3. Matrix operations and norms
-      4. Projections and subspaces
-      5. Quadratic forms and positive definiteness
-      6. Eigenvalues and eigenvectors
-      7. Singular value decomposition
-      8. Matrix factorization — *extension*
+      3. The design matrix
+      4. Matrix operations and norms
+      5. Projections and subspaces
+      6. Quadratic forms and positive definiteness
+      7. Eigenvalues and eigenvectors
+      8. Singular value decomposition
+      9. Matrix factorization — *extension*
    2. Calculus
       1. Partial derivatives
       2. Gradients and directional derivatives
