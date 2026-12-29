@@ -21,6 +21,7 @@
   - [2.7 Rows, columns and the transpose](#27-rows-columns-and-the-transpose)
   - [2.8 The inner product](#28-the-inner-product)
   - [2.9 Symmetry and linearity](#29-symmetry-and-linearity)
+  - [2.10 The Hadamard product](#210-the-hadamard-product)
   - [Recap: pricing the house](#recap-pricing-the-house)
 - [3. Check yourself](#3-check-yourself)
 - [4. What comes next](#4-what-comes-next)
@@ -51,6 +52,7 @@ Every symbol used below, how to say it, and what to call it out loud. Skim it no
 | $x^\top$ | "x transpose" | $x$ written as a row instead of a column |
 | $x, z \in \mathbb{R}^{d}$ | "x and z are both in are dee" | shorthand for $x \in \mathbb{R}^{d}$ and $z \in \mathbb{R}^{d}$ |
 | $x^\top z$ | "x transpose z" | the inner product of $x$ and $z$ — a single number |
+| $x \odot z$ | "x Hadamard z" | $x$ and $z$ multiplied entry by entry — a vector |
 | $\sum_{j=1}^{d}$ | "sum from j equals one to dee" | add up over all $d$ entries |
 
 ---
@@ -163,7 +165,7 @@ So far there has been one vector: one house. Most of linear algebra works with s
 
 First, the vectors must agree on what each slot means. Slot 2 has to hold the bedroom count in every house, or comparing and combining them gives nonsense. This is the third requirement, and [section 2.3 of 1.1.3](../03_design_matrix/03_design_matrix.md#23-the-same-feature-in-the-same-slot) states it precisely once the houses are stacked into a table.
 
-Second, vectors can be combined, and linear algebra defines exactly two ways to do it. Both have standard names, and it is worth using them.
+Second, vectors can be combined. Linear algebra is built on two ways to do it. Both have standard names, and it is worth using them.
 
 **Vector addition**, written $x + z$ — add the two vectors entry by entry:
 
@@ -205,7 +207,7 @@ $$
 x - z = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} - \begin{bmatrix} 250 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1{,}600 \\ 2 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` and `*` on arrays are exactly these two operations, and "elementwise" is how their behavior is described in every error message and manual page you will read.
+Both operations are **componentwise**, also called **elementwise**: the rule is applied to each position independently, and entries at different positions never interact. Keep that word — NumPy's `+` between two arrays and `*` between a number and an array are exactly these two operations, and "elementwise" is how their behavior is described in every error message and manual page you will read.
 
 ### 2.5 Vector space axioms
 
@@ -238,7 +240,7 @@ These eight rules are called the **vector space axioms**, and any set carrying t
 
 Many vectors are built from a few others. The house after two extensions, for example, is the original house plus twice the extension. This section names that pattern, and then asks which vectors can be built from a given few and which cannot. The question matters in machine learning because a model also builds its predictions from a limited set of vectors, so the answer says what the model can and cannot produce.
 
-Everything else in linear algebra is built from the two operations, vector addition and scalar multiplication. Combining them gives the **linear combination**:
+Most of linear algebra is built from the two operations of [section 2.4](#24-vector-operations), vector addition and scalar multiplication. Combining them gives the **linear combination**:
 
 $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k
@@ -424,6 +426,47 @@ $$
 
 The third line is the step that does the work: a sum whose every term has two pieces equals two separate sums, one for each piece, added. That is linearity in the second argument; linearity in the first then follows from symmetry.
 
+### 2.10 The Hadamard product
+
+The inner product of the house and the price list gives one number, 290,700. That number hides something you may want to see: how much of the price comes from each feature. To keep the four amounts, do the same multiplications and leave out the adding:
+
+$$
+x \odot \theta = \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} \odot \begin{bmatrix} 100 \\ 5{,}000 \\ 50 \\ -10{,}000 \end{bmatrix}
+= \begin{bmatrix} 1{,}850 \cdot 100 \\ 3 \cdot 5{,}000 \\ 1974 \cdot 50 \\ 0.8 \cdot (-10{,}000) \end{bmatrix}
+= \begin{bmatrix} 185{,}000 \\ 15{,}000 \\ 98{,}700 \\ -8{,}000 \end{bmatrix}
+$$
+
+Floor area adds \$185,000 to the price, bedrooms add \$15,000, the year adds \$98,700, and the distance to the school takes away \$8,000. Adding the four entries gives 290,700 again, the inner product.
+
+Multiplying two vectors entry by entry is called the **Hadamard product**, after the mathematician Jacques Hadamard, or the **elementwise product**. It is written $x \odot z$, said "*x Hadamard z*". For $x, z \in \mathbb{R}^{d}$, the result is a vector in $\mathbb{R}^{d}$ with entries
+
+$$
+\left(x \odot z\right)_j = x_j z_j
+$$
+
+In the example, $z$ is the price list $\theta$, and entry 2 is $x_2 \theta_2 = 3 \cdot 5{,}000 = 15{,}000$.
+
+The Hadamard product is also the way to give each entry of a vector its own adjustment. A square foot is about 0.0929 square meters. To convert the floor area of the house and leave the other features alone, put one multiplier per feature in a vector $c$:
+
+$$
+c \odot x = \begin{bmatrix} 0.0929 \\ 1 \\ 1 \\ 1 \end{bmatrix} \odot \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}
+= \begin{bmatrix} 0.0929 \cdot 1{,}850 \\ 1 \cdot 3 \\ 1 \cdot 1974 \\ 1 \cdot 0.8 \end{bmatrix}
+= \begin{bmatrix} 171.865 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}
+$$
+
+Here $c$ is a vector, with a separate multiplier for each entry. In scalar multiplication, from [section 2.4](#24-vector-operations), $c$ was a single number that multiplied every entry.
+
+There are now four operations that combine numbers and vectors, and they are easy to mix up:
+
+| Operation | Written | Goes in | Comes out |
+|---|---|---|---|
+| vector addition | $x + z$ | two vectors | a vector |
+| scalar multiplication | $c\,x$ | a number and a vector | a vector |
+| inner product | $x^\top z$ | two vectors | one number |
+| Hadamard product | $x \odot z$ | two vectors | a vector |
+
+In NumPy the Hadamard product of two vectors of the same length is `x * z`.
+
 ### Recap: pricing the house
 
 | Step | Do | Get | Term |
@@ -434,8 +477,9 @@ The third line is the step that does the work: a sum whose every term has two pi
 | 4 | Try column times column | $(4 \times 1)(4 \times 1)$ — inner numbers 1 and 4 do not match | not defined |
 | 5 | Swap the order | $\theta^\top x = 290{,}700$ — the same | **symmetric** |
 | 6 | Combine two price lists first | $x^\top (1 \cdot \theta + 2 \cdot w) = 327{,}700$, the same as $1 \cdot 290{,}700 + 2 \cdot 18{,}500$ | **linear** in each argument |
+| 7 | Multiply pair by pair, without adding | $x \odot \theta = [185000,\; 15000,\; 98700,\; -8000]$ | **Hadamard product** — a vector |
 
-Every product in this recap uses one rule, a row times a column, and one shape check that says when the rule applies.
+Steps 3 to 6 use one rule, a row times a column, and one shape check that says when the rule applies. Step 7 does not follow that rule. It pairs two columns of the same length, entry by entry.
 
 ---
 
@@ -449,7 +493,8 @@ Answer without looking back. If a question sends you back to the text, reread th
 4. Is $[500,\; 2,\; 0,\; 0]$ in the span of $z = [250,\; 1,\; 0,\; 0]$? Is $[500,\; 1,\; 0,\; 0]$? Say why in each case.
 5. What kind of object does a linear combination produce, and what kind does an inner product produce? Say why they differ, even though the two formulas look alike.
 6. The sum $\sum_j x_j z_j$ needs no transpose. Why is the inner product still written $x^\top z$?
-7. What does $(1 \times d)\,(d \times 1) \to 1 \times 1$ record, and where do the two 1s on the right come from?
+7. $x^\top z$ and $x \odot z$ use the same multiplications. How do their results differ, and how do you get the first from the second?
+8. What does $(1 \times d)\,(d \times 1) \to 1 \times 1$ record, and where do the two 1s on the right come from?
 
 ---
 

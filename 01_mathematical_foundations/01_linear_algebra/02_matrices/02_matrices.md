@@ -81,6 +81,7 @@ Every symbol used below, how to say it, and what to call it out loud. The ones f
 | $\sum_{t=1}^{k}$ | "sum from t equals one to kay" | add up over the $k$ entries that a row and a column share |
 | $u v^\top$ | "u v transpose" | the outer product, a column times a row — a matrix |
 | $A^\top$ | "A transpose" | $A$ with its rows turned into columns |
+| $D_c$ | "D c" | the diagonal matrix with the entries of the vector $c$ on its diagonal |
 | $I$, $I_n$ | "the identity", "I en" | the matrix that changes nothing, of size $n$ |
 | $D$, $S$, $Q$ | "D", "S", "Q" | three small example matrices: double, swap, and one undone by its transpose |
 
@@ -782,7 +783,19 @@ AB = \begin{bmatrix} 290{,}700 & 18{,}500 \\ 204{,}500 & 12{,}000 \\ 348{,}250 &
 \left(AB\right)^\top = \begin{bmatrix} 290{,}700 & 204{,}500 & 348{,}250 \\ 18{,}500 & 12{,}000 & 24{,}000 \end{bmatrix}
 $$
 
-Can this be computed from $A^\top$ and $B^\top$ directly? The shapes decide the order. $A^\top$ is $4 \times 3$ and $B^\top$ is $2 \times 4$. The product $A^\top B^\top$ would be $(4 \times 3)\,(2 \times 4)$, which is not defined, because 3 and 2 do not match. The other order is $(2 \times 4)\,(4 \times 3) \to 2 \times 3$, the right shape:
+Can this be computed from $A^\top$ and $B^\top$ directly? Here are the two transposes, with the shape under each. In $A^\top$ each column is a house, and in $B^\top$ each row is a list:
+
+$$
+A^\top = \underset{4 \times 3}{\begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \\ 1974 & 1990 & 2005 \\ 0.8 & 2.5 & 1.2 \end{bmatrix}}, \qquad
+B^\top = \underset{2 \times 4}{\begin{bmatrix} 100 & 5{,}000 & 50 & -10{,}000 \\ 10 & 0 & 0 & 0 \end{bmatrix}}
+$$
+
+The shapes decide the order in which they can be multiplied:
+
+- **$A^\top B^\top$ is not defined.** The shapes are $(4 \times 3)\,(2 \times 4)$, and the inner numbers, 3 and 2, do not match. A row of $A^\top$ has 3 entries, one per house, and a column of $B^\top$ has 2, one per list.
+- **$B^\top A^\top$ is defined.** The shapes are $(2 \times 4)\,(4 \times 3) \to 2 \times 3$. A row of $B^\top$ and a column of $A^\top$ both have 4 entries, one per feature. The result has the shape of $\left(AB\right)^\top$.
+
+So the product to try is
 
 $$
 B^\top A^\top = \begin{bmatrix} 100 & 5{,}000 & 50 & -10{,}000 \\ 10 & 0 & 0 & 0 \end{bmatrix}
@@ -829,13 +842,23 @@ The case where $A$ is a matrix and $B$ is a single vector $\theta$ comes up most
 
 With most matrices, you have to do the whole multiplication to find out what it does. A few kinds have a pattern that tells you the effect, or offers a shortcut, before any arithmetic. Recognizing one saves work, and often explains why a calculation came out the way it did.
 
-Four kinds of square matrix have names of their own. A **square** matrix has as many rows as columns. The positions where the row number equals the column number, $(1, 1)$, $(2, 2)$ and onward to the last row, form its **diagonal**.
+This section covers four of these kinds, one at a time, from [section 7.1](#71-the-identity-matrix) to [section 7.4](#74-orthogonal-matrices). Two words are needed to describe them.
+
+A **square** matrix has as many rows as columns. The house table is $3 \times 4$, so it is not square. This $3 \times 3$ matrix is:
+
+$$
+\begin{bmatrix} \mathbf{7} & 1 & 4 \\ 2 & \mathbf{5} & 8 \\ 6 & 3 & \mathbf{9} \end{bmatrix}
+$$
+
+The entries in bold, from the top left corner to the bottom right, form the **diagonal** of the matrix. The 7 is in row 1, column 1, the 5 is in row 2, column 2, and the 9 is in row 3, column 3. In general, the diagonal is every position where the row number equals the column number. Every other entry is off the diagonal, such as the 8 in row 2, column 3.
+
+All four kinds are square matrices.
 
 ### 7.1 The identity matrix
 
-A matrix that changes nothing may sound useless, but formulas need a way to say “nothing changed”. For ordinary numbers that is the job of 1: $2 \cdot 0.5 = 1$ says that halving undoes doubling.
+Multiplying a number by 1 leaves it as it was. That sounds useless, but it gives you a way to say that two steps cancel out. If you double a price and then halve it, you have multiplied it by $2 \cdot 0.5 = 1$, so the price is back where it started.
 
-Multiplying a number by 1 leaves it as it was. The matrix that does the same to a vector has 1 at every position on the diagonal and 0 everywhere else. For a list of 4 weights it is $4 \times 4$:
+For vectors, one particular matrix does the job of the number 1. Multiplying any vector by this matrix leaves the vector unchanged. The matrix has 1 at every position on the diagonal and 0 everywhere else. For a list of 4 weights it is $4 \times 4$:
 
 $$
 \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
@@ -847,28 +870,76 @@ Row 1 picks out the first entry, row 2 the second, and so does each row after th
 
 ### 7.2 Diagonal matrices
 
-Sometimes each entry of a vector needs its own adjustment, such as converting a floor area from square feet to square meters while leaving the bedroom count alone. A diagonal matrix does this, with only one multiplication per entry.
-
-The matrix $D$ of [section 5.3](#53-the-order-does-matter) doubled the first entry of a vector and left the second alone:
+Sometimes each entry of a vector needs its own adjustment. [Section 2.10 of 1.1.1](../01_vectors/01_vectors.md#210-the-hadamard-product) did this with the Hadamard product. It converted the floor area of house 1 to square meters, with one multiplier per feature:
 
 $$
-\begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 5 \\ 7 \end{bmatrix} = \begin{bmatrix} 2 \cdot 5 + 0 \cdot 7 \\ 0 \cdot 5 + 1 \cdot 7 \end{bmatrix} = \begin{bmatrix} 10 \\ 7 \end{bmatrix}
+c \odot x = \begin{bmatrix} 0.0929 \\ 1 \\ 1 \\ 1 \end{bmatrix} \odot \begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix} = \begin{bmatrix} 171.865 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}
 $$
 
-A matrix that is 0 everywhere off the diagonal is called a **diagonal matrix**. Multiplying a vector by it multiplies each entry by its own number, the one on the diagonal in that row. The identity is the diagonal matrix whose numbers are all 1.
+A matrix can do the same job. Put the four multipliers on the diagonal, and 0 everywhere else:
+
+$$
+\begin{bmatrix} 0.0929 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 1{,}850 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}
+= \begin{bmatrix} 0.0929 \cdot 1{,}850 + 0 \cdot 3 + 0 \cdot 1974 + 0 \cdot 0.8 \\ 0 \cdot 1{,}850 + 1 \cdot 3 + 0 \cdot 1974 + 0 \cdot 0.8 \\ 0 \cdot 1{,}850 + 0 \cdot 3 + 1 \cdot 1974 + 0 \cdot 0.8 \\ 0 \cdot 1{,}850 + 0 \cdot 3 + 0 \cdot 1974 + 1 \cdot 0.8 \end{bmatrix}
+= \begin{bmatrix} 171.865 \\ 3 \\ 1974 \\ 0.8 \end{bmatrix}
+$$
+
+The zeros remove every product except one in each row, so each entry is multiplied only by its own number.
+
+A square matrix that is 0 everywhere off the diagonal is called a **diagonal matrix**. Write $D_c$ for the diagonal matrix with the entries of a vector $c$ on its diagonal. For any $c, x \in \mathbb{R}^{n}$,
+
+$$
+D_c\,x = c \odot x
+$$
+
+You have already met two diagonal matrices. The matrix $D$ of [section 5.3](#53-the-order-does-matter), which doubled the first entry of a vector and left the second alone, has 2 and 1 on its diagonal. The identity has 1 in every position on its diagonal.
+
+The two sides of the formula give the same vector, so which one should you use?
+
+| | Use | Why |
+|---|---|---|
+| **To calculate a result** | $c \odot x$ | It takes one multiplication per entry, 4 for the house. The matrix product takes 16, and 12 of them multiply by 0. The matrix also has to store those zeros. |
+| **To work with a formula** | $D_c\,x$ | It is an ordinary matrix product, so the rules of [section 5](#5-rules-of-the-matrix-product) apply to it. |
+
+For example, $A D_c$ converts the floor area of all three houses, because it multiplies each column of $A$ by its own number. The associative rule then says
+
+$$
+\left(A D_c\right)\theta = A\left(D_c\,\theta\right)
+$$
+
+On the left, every floor area is multiplied by 0.0929 before the houses are priced. On the right, the houses stay as they are and the floor-area weight is multiplied by 0.0929 instead. Both give the same prices, and writing the adjustment as a matrix is what lets the rule show it.
 
 ### 7.3 Symmetric matrices
 
 Some tables compare things in pairs, such as the distances between towns. The distance from the first town to the second equals the distance from the second to the first, so half of the table repeats the other half and does not have to be calculated. This section names matrices with that pattern.
 
-Transpose the swap matrix $S$ of [section 5.3](#53-the-order-does-matter), or the second matrix here, and nothing changes:
+Take three towns. The first and second are 5 miles apart, the first and third are 9 miles apart, and the second and third are 7 miles apart. Put the distances in a matrix $M$, with one row and one column per town, and write its transpose beside it:
 
 $$
-S = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}, \qquad
-\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}
+M = \begin{bmatrix} 0 & 5 & 9 \\ 5 & 0 & 7 \\ 9 & 7 & 0 \end{bmatrix}, \qquad
+M^\top = \begin{bmatrix} 0 & 5 & 9 \\ 5 & 0 & 7 \\ 9 & 7 & 0 \end{bmatrix}
 $$
 
-In the second matrix, the entry in row 1, column 2 equals the entry in row 2, column 1. Both are 2. A matrix that equals its own transpose, $A^\top = A$, is called **symmetric**. In terms of entries, $A_{ij} = A_{ji}$ for every $i$ and $j$. Every diagonal matrix is symmetric, because the entries that trade places are all 0.
+The transpose turns row 1 of $M$, which is 0, 5, 9, into column 1 of $M^\top$. But column 1 of $M$ was already 0, 5, 9. The same is true of the other two rows, so the transpose changes nothing: $M^\top = M$.
+
+A matrix that equals its own transpose, $A^\top = A$, is called **symmetric**. In terms of entries, $A_{ij} = A_{ji}$ for every $i$ and $j$. In the example, $M_{12} = 5$ is the distance from town 1 to town 2, and $M_{21} = 5$ is the distance from town 2 to town 1.
+
+Most square matrices are not symmetric. The product $SD{}$ of [section 5.3](#53-the-order-does-matter) is not, because its transpose is a different matrix:
+
+$$
+SD = \begin{bmatrix} 0 & 1 \\ 2 & 0 \end{bmatrix}, \qquad
+\left(SD\right)^\top = \begin{bmatrix} 0 & 2 \\ 1 & 0 \end{bmatrix}
+$$
+
+The two matrices that made that product, the double matrix $D$ and the swap matrix $S$, are both symmetric:
+
+$$
+D = D^\top = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}, \qquad
+S = S^\top = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+$$
+
+Every diagonal matrix is symmetric, as $D$ is, because the entries that trade places are all 0.
 
 The word was used in [section 2.9 of 1.1.1](../01_vectors/01_vectors.md#29-symmetry-and-linearity) for the inner product, where it meant that $x^\top z = z^\top x$. In both uses, exchanging two things changes nothing. There the two things are vectors, and here they are the row and column numbers.
 
@@ -911,7 +982,7 @@ Each entry of $Q^\top Q$ is the inner product of two columns of $Q$. So the cond
 
 ## 8. Implementation
 
-NumPy already has a matrix product, so why write one? Writing it shows you whether you can follow every index and shape, and that is what you need when a longer program gives a wrong answer. You will build the product twice, in `matrices.py`: `matmul` from reading 1 and `matmul_outer` from reading 4. Both use NumPy, the Python library for arrays of numbers. This section first teaches the parts of NumPy they need, on the house table.
+NumPy already has a matrix product, so why write one? Writing it shows you whether you can follow every index and shape, and that is what you need when a longer program gives a wrong answer. You will build the product yourself in two ways, using NumPy, the Python library for arrays of numbers. This section first teaches the parts of NumPy you need, on the house table.
 
 ### 8.1 Arrays, shapes and indices
 
@@ -946,7 +1017,7 @@ The colon means "everything along this axis", as it does in the mathematics.
 
 ### 8.2 Multiplying entry by entry, and adding along an axis
 
-In NumPy, `*` does **not** compute the matrix product. It multiplies entries that are in the same position. With `A` and `theta` it produces the table of 12 products from [section 3](#3-the-matrixvector-product):
+In NumPy, `*` does **not** compute the matrix product. It multiplies entries that are in the same position, which for two vectors is the Hadamard product of [section 2.10 of 1.1.1](../01_vectors/01_vectors.md#210-the-hadamard-product). With `A` and `theta` it produces the table of 12 products from [section 3](#3-the-matrixvector-product):
 
 ```python
 products = A * theta
@@ -980,6 +1051,8 @@ A[:, 0, None].shape  # (3, 1): the floor areas as a column
 
 ### 8.4 `matmul`: reading 1
 
+The first of the two functions is `matmul`. Every entry of its result is a row of $A$ times a column of $B$, as in [section 4.2](#42-reading-1-one-entry-at-a-time). You will write it in the file `matrices.py`.
+
 Every entry of $AB{}$ is a sum over the features of $A_{it} B_{tj}$. For house 2 under list 1, the four products are 120,000, 10,000, 99,500 and −25,000, and they add to 204,500. `matmul` first computes all of those products at once, for every house $i$, feature $t$ and list $j$, and then adds over the features.
 
 That needs a number for every combination of three things, so the array that holds them has three axes. Picture 3 tables, one per house, each with 4 rows for the features and 2 columns for the lists. The shape is `(3, 4, 2)`: axis 0 is the house, axis 1 is the feature, and axis 2 is the list. An entry is picked with three indices, and `sum(axis=1)` now adds over the features:
@@ -1003,7 +1076,7 @@ The cost of this approach is memory. The product in the middle holds $m \times k
 
 ### 8.5 `matmul_outer`: reading 4
 
-`matmul_outer` starts from a matrix of zeros and adds one outer product per feature:
+The second function, `matmul_outer`, goes in the same file and follows [section 4.7](#47-reading-4-a-sum-of-outer-products). It starts from a matrix of zeros and adds one outer product per feature:
 
 ```python
 m, k = A.shape

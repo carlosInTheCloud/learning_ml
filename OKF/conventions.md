@@ -70,6 +70,7 @@ A reader who cannot say a symbol cannot hold it in their head. These are the spo
 | $A_{ij}$ | "A i jay" — the entry in row $i$, column $j$ |
 | $A_{:,j}$ | "A, all rows, column jay" — often just "column jay of A" |
 | $A^\top$ | "A transpose" |
+| $x \odot z$ | "x Hadamard z" — entry-by-entry multiplication |
 | $A^{-1}$ | "A inverse" |
 | $\hat{\theta}$ | "theta hat" |
 | $\bar{x}$ | "x bar" |
