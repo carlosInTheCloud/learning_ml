@@ -1,5 +1,8 @@
-numpy
-matplotlib
-scikit-learn
-xgboost
-pytest
+# Exact versions, so that every install behaves the same.
+# These need Python 3.12 or newer. If that changes, update MIN_MINOR in setup.sh.
+# A package added here is also added to the check in step 5 of setup.sh.
+numpy==2.6.0
+matplotlib==3.11.2
+scikit-learn==1.10.0
+xgboost==3.5.0
+pytest==9.2.0

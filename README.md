@@ -18,6 +18,34 @@ The standing rules for this repository live in [`OKF/`](OKF/):
 
 ---
 
+## Setup
+
+You need zsh, and Python 3.12 or newer, available as `python`. From the root of the repository, run:
+
+```bash
+./setup.sh
+```
+
+The script prepares everything the exercises need, in five steps:
+
+1. It checks that `python` exists and is version 3.12 or a newer 3.x.
+2. It creates a virtual environment in `.venv`, a private folder for this project's packages. If `.venv` already exists, the script reuses it.
+3. It checks that `pip`, the package installer, works inside that environment.
+4. It installs the exact package versions listed in [requirements.txt](requirements.txt).
+5. It checks that the packages fit together and that each one loads.
+
+Each step has to succeed before the next one starts. If one fails, the script says what went wrong and stops. It is safe to run again, and you should run it again whenever `requirements.txt` changes.
+
+Then turn the environment on. Do this once in every new terminal, before running any code or tests:
+
+```bash
+source .venv/bin/activate
+```
+
+To turn it off, run `deactivate`.
+
+---
+
 ## Progress
 
 **3 / 145 core** subtopics complete &nbsp;·&nbsp; **0 / 35 extension** &nbsp;·&nbsp; 180 total

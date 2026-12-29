@@ -33,6 +33,7 @@ Defining the subtopic as the leaf keeps the rule uniform across a ragged tree. W
 ## 2. Directory layout
 
 ```
+setup.sh                        # creates .venv and installs requirements.txt
 conftest.py                     # empty; puts the repo root on sys.path for tests
 mlfs/                           # shared package — see section 5
 tools/                          # repo checks, e.g. check_math.py — see conventions.md section 2
@@ -74,7 +75,7 @@ A subtopic may include any additional file that serves the goal in [goal.md](goa
 Rules for supporting files:
 
 - Prefer `.py` modules with tests over notebooks. Notebooks diff poorly and hide execution order; use one only when the subtopic is genuinely about interactive exploration.
-- All code must run under the repo's `requirements.txt`. Add a dependency there when a subtopic needs it, and say so.
+- All code must run under the repo's `requirements.txt`. Add a dependency there when a subtopic needs it, with its exact version, and say so. Add its import name to the check in step 5 of `setup.sh` in the same change.
 - A subtopic is not complete until its tests pass **against the solution file**. The agent verifies this before shipping; what the reader receives is a suite that fails until they do the work.
 - The stub and the solution share a signature exactly. A test written against one must run unchanged against the other.
 

@@ -79,7 +79,13 @@ A third list charges \$20,000 per bedroom and nothing for the other features: $g
 
 ## C. Implementation
 
-Work in `matrices.py`. Run the suite with:
+Work in `matrices.py`. If you have not set up Python for this project yet, follow [Setup in the README](../../../README.md#setup) first. From the root of the repository, turn the environment on, once per terminal:
+
+```bash
+source .venv/bin/activate
+```
+
+Then run the suite with:
 
 ```bash
 pytest 01_mathematical_foundations/01_linear_algebra/02_matrices

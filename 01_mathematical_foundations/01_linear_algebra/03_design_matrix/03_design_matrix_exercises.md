@@ -68,7 +68,13 @@ A model has a base rent of \$300, plus \$350 per room, plus \$50 per floor.
 
 ## C. Implementation
 
-Work in `design_matrix.py`. Run the suite with:
+Work in `design_matrix.py`. If you have not set up Python for this project yet, follow [Setup in the README](../../../README.md#setup) first. From the root of the repository, turn the environment on, once per terminal:
+
+```bash
+source .venv/bin/activate
+```
+
+Then run the suite with:
 
 ```bash
 pytest 01_mathematical_foundations/01_linear_algebra/03_design_matrix
