@@ -440,7 +440,7 @@ Matrices of different shapes cannot be added, because some entries would have no
 
 ### 4.6 The outer product
 
-**What does one feature contribute to every number in $AB{}$?** Take floor area. The three houses have 1,850, 1,200 and 2,400 square feet, which is column 1 of $A$. The two lists charge 100 and 10 per square foot, which is row 1 of $B$. Multiply every floor area by every charge:
+**What does one feature contribute to every number in $AB{}$?** Take floor area. The three houses have 1,850, 1,200 and 2,400 square feet, which is column 1 of [$A$](#4-the-matrixmatrix-product). The two lists charge 100 and 10 per square foot, which is row 1 of [$B$](#4-the-matrixmatrix-product). Multiply every floor area by every charge:
 
 $$
 \begin{bmatrix} 1{,}850 \\ 1{,}200 \\ 2{,}400 \end{bmatrix} \begin{bmatrix} 100 & 10 \end{bmatrix}
@@ -480,7 +480,7 @@ AB &= \begin{bmatrix} 1{,}850 \\ 1{,}200 \\ 2{,}400 \end{bmatrix} \begin{bmatrix
 \end{aligned}
 $$
 
-The four matrices in the second line are the contributions of floor area, bedrooms, year and distance. In general, $AB{}$ is the sum of each column of $A$ times the matching row of $B$:
+The four matrices in the second line are the contributions of floor area, bedrooms, year and distance. In general, $AB{}$ is the sum of each column of [$A$](#4-the-matrixmatrix-product) times the matching row of [$B$](#4-the-matrixmatrix-product):
 
 $$
 AB = \sum_{t=1}^{k} A_{:,t}\,B_{t,:}
@@ -510,7 +510,7 @@ Start with the floor-area matrix from [section 4.6](#46-the-outer-product). All 
 
 The row $[100 \;\; 10]$ is not itself a row of the matrix. It is the building row that the other three are made from. One building row is enough here, so the count is 1.
 
-Now try the full product $AB{}$, which also has three rows. Its first row is $[290{,}700 \;\; 18{,}500]$, where the first number is about 15.7 times the second. Its second row is $[204{,}500 \;\; 12{,}000]$, where the first number is about 17.0 times the second. Multiplying one building row by different numbers never changes that ratio, so no single row can build both. Two building rows are enough: the floor-area charges $[100 \;\; 10]$ and the bedroom charges $[5{,}000 \;\; 0]$. Each row of $AB{}$ is a multiple of the first plus a multiple of the second:
+Now try the full product [$AB{}$](#4-the-matrixmatrix-product), which also has three rows. Its first row is $[290{,}700 \;\; 18{,}500]$, where the first number is about 15.7 times the second. Its second row is $[204{,}500 \;\; 12{,}000]$, where the first number is about 17.0 times the second. Multiplying one building row by different numbers never changes that ratio, so no single row can build both. Two building rows are enough: the floor-area charges $[100 \;\; 10]$ and the bedroom charges $[5{,}000 \;\; 0]$. Each row of $AB{}$ is a multiple of the first plus a multiple of the second:
 
 $$
 \begin{aligned}
