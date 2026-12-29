@@ -986,7 +986,7 @@ NumPy already has a matrix product, so why write one? Writing it shows you wheth
 
 ### 8.1 Arrays, shapes and indices
 
-A NumPy **array** holds a vector or a matrix. `np.array` makes one from Python lists, one inner list per row:
+A NumPy **array** holds a vector or a matrix. `np.array` makes one from Python lists. A vector is a list of numbers. A matrix is a list of rows, and each row is itself a list:
 
 ```python
 import numpy as np
@@ -1003,6 +1003,17 @@ A.T.shape    # (4, 3): .T is the transpose
 ```
 
 Each direction of an array is called an **axis**. $A$ has two: axis 0 runs down the rows, and axis 1 runs across the columns. `theta` has only one axis, so it is neither a row nor a column.
+
+Every row must have the same number of entries. If one number is missing from house 2, NumPy stops with an error:
+
+```python
+np.array([[1850, 3, 1974, 0.8],
+          [1200, 2, 1990],         # only 3 numbers
+          [2400, 4, 2005, 1.2]])
+# ValueError: ... The requested array has an inhomogeneous shape ...
+```
+
+"Inhomogeneous" means "not all the same", and here it says that the rows have different lengths. NumPy checks only the lengths. If a row has all 4 numbers but two of them are swapped, there is no error.
 
 An entry is picked with square brackets. **Python counts from 0 and the mathematics counts from 1**, so every index is one lower in code:
 
