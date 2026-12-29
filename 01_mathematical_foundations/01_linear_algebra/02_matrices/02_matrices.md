@@ -223,7 +223,7 @@ $$
 
 There are two ways to price the three houses with this combination:
 
-- **Combine first, then multiply.** Multiplying the house table $A$ by the combined list gives
+- **Combine first, then multiply.** Multiplying the house table [$A$](#2-matrices) by the combined list gives
 
 $$
 A\left(1 \cdot \theta + 2 \cdot w\right) = \begin{bmatrix}
@@ -373,11 +373,11 @@ The numbers in $AB{}$ can be collected in four ways: by entry, by column, by row
 
 ### 4.2 Reading 1: one entry at a time
 
-**What is the price of one house under one list?** It is one entry of $AB{}$. Entry $\left(AB\right)_{ij}$ is row $i$ of $A$ times column $j$ of $B$, which is the definition read directly. The price of house 2 under $\theta$ is $\left(AB\right)_{21}$, row 2 of $A$ times column 1 of $B$, which is 204,500.
+**What is the price of one house under one list?** It is one entry of $AB{}$. Entry $\left(AB\right)_{ij}$ is row $i$ of $A$ times column $j$ of $B$, which is the definition read directly. The price of house 2 under $\theta$ is $\left(AB\right)_{21}$, row 2 of [$A$](#4-the-matrixmatrix-product) times column 1 of [$B$](#4-the-matrixmatrix-product), which is 204,500.
 
 ### 4.3 Reading 2: one column at a time
 
-**What does one list say about all the houses?** It is one column of $AB{}$. Column 1 holds the three prices under $\theta$, and it is $A$ times column 1 of $B$:
+**What does one list say about all the houses?** It is one column of $AB{}$. Column 1 holds the three prices under $\theta$, and it is [$A$](#4-the-matrixmatrix-product) times column 1 of [$B$](#4-the-matrixmatrix-product):
 
 $$
 A\,B_{:,1} = A\theta = \begin{bmatrix} 290{,}700 \\ 204{,}500 \\ 348{,}250 \end{bmatrix}
@@ -580,7 +580,7 @@ A\left(Bv\right) &= \begin{bmatrix} 1{,}850 & 3 & 1974 & 0.8 \\ 1{,}200 & 2 & 19
 \end{aligned}
 $$
 
-**Price with both lists first.** Compute $AB{}$, then multiply by $v$:
+**Price with both lists first.** Compute [$AB{}$](#4-the-matrixmatrix-product), then multiply by $v$:
 
 $$
 \left(AB\right)v = \begin{bmatrix} 290{,}700 & 18{,}500 \\ 204{,}500 & 12{,}000 \\ 348{,}250 & 24{,}000 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \end{bmatrix}
@@ -631,7 +631,7 @@ This is the rule to be most careful with, because swapping the order is a habit 
 
 For ordinary numbers, $3 \cdot 5$ and $5 \cdot 3$ are the same. A multiplication with this property is called **commutative**. The matrix product is not commutative.
 
-The houses show this at once: $AB{}$ is defined and $BA{}$ is not. To compare two orders that are both defined, use two matrices with 2 rows and 2 columns each, the smallest that can show it:
+The houses show this at once: $AB{}$ is defined and [$BA{}$](#41-the-shape-rule) is not. To compare two orders that are both defined, use two matrices with 2 rows and 2 columns each, the smallest that can show it:
 
 $$
 D = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -672,7 +672,7 @@ So $AB{}$ and $BA{}$ must be treated as two different products. For some particu
 
 Return to the houses, and to the price change $C$ of [section 4.5](#45-adding-matrices-and-multiplying-them-by-a-number). There are two ways to price the houses under the changed lists $B + C$.
 
-**Add the lists first.** Add $B$ and $C$, and then multiply $A$ by the sum:
+**Add the lists first.** Add $B$ and $C$, and then multiply [$A$](#4-the-matrixmatrix-product) by the sum:
 
 $$
 B + C = \begin{bmatrix} 100 & 10 \\ 5{,}000 & 0 \\ 50 & 0 \\ -10{,}000 & 0 \end{bmatrix} + \begin{bmatrix} 10 & 0 \\ 0 & 5{,}000 \\ 0 & 0 \\ 0 & 0 \end{bmatrix} = \begin{bmatrix} 110 & 10 \\ 5{,}000 & 5{,}000 \\ 50 & 0 \\ -10{,}000 & 0 \end{bmatrix}
@@ -902,7 +902,7 @@ The two sides of the formula give the same vector, so which one should you use?
 | **To calculate a result** | $c \odot x$ | It takes one multiplication per entry, 4 for the house. The matrix product takes 16, and 12 of them multiply by 0. The matrix also has to store those zeros. |
 | **To work with a formula** | $D_c\,x$ | It is an ordinary matrix product, so the rules of [section 5](#5-rules-of-the-matrix-product) apply to it. |
 
-For example, $A D_c$ converts the floor area of all three houses, because it multiplies each column of $A$ by its own number. The associative rule then says
+For example, $A D_c$ converts the floor area of all three houses, because it multiplies each column of [$A$](#2-matrices) by its own number. The associative rule then says
 
 $$
 \left(A D_c\right)\theta = A\left(D_c\,\theta\right)
@@ -967,15 +967,15 @@ $$
 
 so $Q^\top \left(Qv\right) = \left(Q^\top Q\right)v = I v = v$, by the associative rule. A square matrix with $Q^\top Q = I$ is called **orthogonal**.
 
-Each entry of $Q^\top Q$ is the inner product of two columns of $Q$. So the condition says two things about the columns: each column has inner product 1 with itself, and any two different columns have inner product 0. The swap matrix $S$ is orthogonal too. It equals its own transpose, so $S^\top S = SS$, and swapping twice puts everything back.
+Each entry of $Q^\top Q$ is the inner product of two columns of $Q$. So the condition says two things about the columns: each column has inner product 1 with itself, and any two different columns have inner product 0. The swap matrix [$S$](#53-the-order-does-matter) is orthogonal too. It equals its own transpose, so $S^\top S = SS$, and swapping twice puts everything back.
 
 ### 7.5 Recap: the four special matrices
 
 | Name | Condition | Example | What multiplying by it does |
 |---|---|---|---|
 | **Identity** | 1 on the diagonal, 0 elsewhere | $I_4$ | changes nothing |
-| **Diagonal** | 0 everywhere off the diagonal | $D$, with 2 and 1 on the diagonal | multiplies each entry by its own number |
-| **Symmetric** | $A^\top = A$ | $S$, and every diagonal matrix | no single effect; the name describes the entries |
+| **Diagonal** | 0 everywhere off the diagonal | [$D$](#53-the-order-does-matter), with 2 and 1 on the diagonal | multiplies each entry by its own number |
+| **Symmetric** | $A^\top = A$ | [$S$](#53-the-order-does-matter), and every diagonal matrix | no single effect; the name describes the entries |
 | **Orthogonal** | $Q^\top Q = I$ | $Q$ and $S$ | can be undone by multiplying by $Q^\top$ |
 
 ---
@@ -1064,7 +1064,7 @@ A[:, 0, None].shape  # (3, 1): the floor areas as a column
 
 The first of the two functions is `matmul`. Every entry of its result is a row of $A$ times a column of $B$, as in [section 4.2](#42-reading-1-one-entry-at-a-time). You will write it in the file `matrices.py`.
 
-Every entry of $AB{}$ is a sum over the features of $A_{it} B_{tj}$. For house 2 under list 1, the four products are 120,000, 10,000, 99,500 and −25,000, and they add to 204,500. `matmul` first computes all of those products at once, for every house $i$, feature $t$ and list $j$, and then adds over the features.
+Every entry of [$AB{}$](#4-the-matrixmatrix-product) is a sum over the features of $A_{it} B_{tj}$. For house 2 under list 1, the four products are 120,000, 10,000, 99,500 and −25,000, and they add to 204,500. `matmul` first computes all of those products at once, for every house $i$, feature $t$ and list $j$, and then adds over the features.
 
 That needs a number for every combination of three things, so the array that holds them has three axes. Picture 3 tables, one per house, each with 4 rows for the features and 2 columns for the lists. The shape is `(3, 4, 2)`: axis 0 is the house, axis 1 is the feature, and axis 2 is the list. An entry is picked with three indices, and `sum(axis=1)` now adds over the features:
 
@@ -1072,7 +1072,7 @@ That needs a number for every combination of three things, so the array that hol
 return (A[:, :, None] * B[None, :, :]).sum(axis=1)
 ```
 
-Follow the shapes on the houses, with `B` the $4 \times 2$ array of the two lists:
+Follow the shapes on the houses, with [`B`](#4-the-matrixmatrix-product) the $4 \times 2$ array of the two lists:
 
 | Expression | Shape | What it holds |
 |---|---|---|
@@ -1109,7 +1109,7 @@ NumPy's own matrix product is written `A @ B`. It computes the same numbers as b
 ## 9. Where this breaks
 
 - **Using `*` when you meant `@`.** Both run without an error when the two matrices are square and of the same size, and they compute different things. For the matrices of [section 5.3](#53-the-order-does-matter), `S @ D` is the matrix $SD{}$ worked out there, while `S * D` is all zeros, because no position is nonzero in both.
-- **Multiplying in the wrong order.** For the houses, `B @ A` stops with an error, because the shapes do not match. For square matrices both orders run, so the mistake produces a wrong answer with no warning. Test your code on matrices that are not square, and with $m$, $k$ and $p$ all different, so that a wrong order fails.
+- **Multiplying in the wrong order.** For the houses, [`B @ A`](#41-the-shape-rule) stops with an error, because the shapes do not match. For square matrices both orders run, so the mistake produces a wrong answer with no warning. Test your code on matrices that are not square, and with $m$, $k$ and $p$ all different, so that a wrong order fails.
 - **Transposing a one-dimensional array.** `theta` has shape `(4,)`, a single axis, so there is nothing to swap, and `theta.T` returns the same array. To get a real row or column, add an axis: `theta[None, :]` has shape `(1, 4)` and `theta[:, None]` has shape `(4, 1)`.
 - **Indexing from 1 in code.** $A_{12}$ is `A[0, 1]`. Writing `A[1, 2]` runs, and returns 1990, the year of house 2.
 
