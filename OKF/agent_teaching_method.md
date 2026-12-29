@@ -107,6 +107,8 @@ Exercises mix three kinds:
 - **Implementation** — write the algorithm, make the gradient check pass, match the reference.
 - **Conceptual short-answer** — explain why a method behaves as it does, or where it breaks.
 
+**Exercises bring their own data.** An exercise that uses numbers uses a new example, not the running example of the theory, so the reader practices the method instead of recognizing numbers they have already seen. Each exercise can be done without scrolling: every table, vector and weight it needs is written out in it, or at the top of the same exercise file. When an exercise has a good reason to go back to the theory's data, it links to the section and repeats the values. 1.1.2 once had an exercise called "A third price list", which used two lists from the theory without saying so, and the reader went looking for the first and the second.
+
 Weighting shifts across the program: **derivation-heavy** through the mathematical foundations, settling to roughly **half derivation, half implementation** — with conceptual questions present throughout — once the material becomes algorithmic.
 
 ## 8. Authoring discipline

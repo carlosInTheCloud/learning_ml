@@ -174,41 +174,78 @@ $$
 
 $\blacksquare$
 
-**(c)** From [section 7.4](02_matrices.md#74-orthogonal-matrices), $Qv = [-2.6,\; 8.2]$. Then $\left(Qv\right)^\top \left(Qv\right) = 6.76 + 67.24 = 74$, and $v^\top v = 25 + 49 = 74$.
+**(c)** First, $Q$ is orthogonal:
+
+$$
+Q^\top Q = \begin{bmatrix} 0.8 \cdot 0.8 + 0.6 \cdot 0.6 & 0.8 \cdot (-0.6) + 0.6 \cdot 0.8 \\ -0.6 \cdot 0.8 + 0.8 \cdot 0.6 & -0.6 \cdot (-0.6) + 0.8 \cdot 0.8 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+$$
+
+Then
+
+$$
+Qv = \begin{bmatrix} 0.8 \cdot 10 - 0.6 \cdot 5 \\ 0.6 \cdot 10 + 0.8 \cdot 5 \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix}
+$$
+
+so $\left(Qv\right)^\top \left(Qv\right) = 25 + 100 = 125$, and $v^\top v = 100 + 25 = 125$.
 
 ---
 
 ## B. Computation
 
-### 7. A third price list
+### 7. Four smoothies
 
-**(a)** The shapes are $(3 \times 4)\,(4 \times 2) \to 3 \times 2$. Each row stands for a house and each column for a list, $\theta$ or $g$.
+**(a)** The shapes are $(4 \times 3)\,(3 \times 2) \to 4 \times 2$. Each row stands for a smoothie. Column 1 is its cost and column 2 is its calories.
 
-**(b)** Column 1 is $A\theta$, already known. Column 2 is $Ag{}$, which is 20,000 times each bedroom count:
-
-$$
-AG = \begin{bmatrix} 290{,}700 & 60{,}000 \\ 204{,}500 & 40{,}000 \\ 348{,}250 & 80{,}000 \end{bmatrix}
-$$
-
-**(c)** It is the bedroom column of $A$ times the bedroom row of $G$:
+**(b)**
 
 $$
-\begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} \begin{bmatrix} 5{,}000 & 20{,}000 \end{bmatrix} = \begin{bmatrix} 15{,}000 & 60{,}000 \\ 10{,}000 & 40{,}000 \\ 20{,}000 & 80{,}000 \end{bmatrix}
+\begin{aligned}
+RL &= \begin{bmatrix} 1 \cdot 0.30 + 1 \cdot 0.50 + 0 \cdot 0.20 & 1 \cdot 100 + 1 \cdot 150 + 0 \cdot 60 \\ 2 \cdot 0.30 + 1 \cdot 0.50 + 1 \cdot 0.20 & 2 \cdot 100 + 1 \cdot 150 + 1 \cdot 60 \\ 1 \cdot 0.30 + 2 \cdot 0.50 + 1 \cdot 0.20 & 1 \cdot 100 + 2 \cdot 150 + 1 \cdot 60 \\ 2 \cdot 0.30 + 1 \cdot 0.50 + 3 \cdot 0.20 & 2 \cdot 100 + 1 \cdot 150 + 3 \cdot 60 \end{bmatrix} \\
+&= \begin{bmatrix} 0.80 & 250 \\ 1.30 & 410 \\ 1.50 & 460 \\ 1.70 & 530 \end{bmatrix}
+\end{aligned}
 $$
 
-**(d)** Using $AG{}$ first, each house gets half of each of its two prices:
+Sweet costs the most to make, \$1.70, and it has 530 calories.
+
+**(c)** It is the honey column of $R$ times the honey row of $L$:
 
 $$
-\left(AG\right)v = \begin{bmatrix} 0.5 \cdot 290{,}700 + 0.5 \cdot 60{,}000 \\ 0.5 \cdot 204{,}500 + 0.5 \cdot 40{,}000 \\ 0.5 \cdot 348{,}250 + 0.5 \cdot 80{,}000 \end{bmatrix} = \begin{bmatrix} 175{,}350 \\ 122{,}250 \\ 214{,}125 \end{bmatrix}
+\begin{bmatrix} 0 \\ 1 \\ 1 \\ 3 \end{bmatrix} \begin{bmatrix} 0.20 & 60 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0.20 & 60 \\ 0.20 & 60 \\ 0.60 & 180 \end{bmatrix}
 $$
 
-Combining the lists first gives $Gv = [50,\; 12500,\; 25,\; -5000]$, and then
+**(d)** Using $RL{}$ first:
 
 $$
-A\left(Gv\right) = \begin{bmatrix} 1{,}850 \cdot 50 + 3 \cdot 12{,}500 + 1974 \cdot 25 - 0.8 \cdot 5{,}000 \\ 1{,}200 \cdot 50 + 2 \cdot 12{,}500 + 1990 \cdot 25 - 2.5 \cdot 5{,}000 \\ 2{,}400 \cdot 50 + 4 \cdot 12{,}500 + 2005 \cdot 25 - 1.2 \cdot 5{,}000 \end{bmatrix} = \begin{bmatrix} 175{,}350 \\ 122{,}250 \\ 214{,}125 \end{bmatrix}
+\begin{aligned}
+q^\top \left(RL\right) &= \begin{bmatrix} 10 & 5 & 4 & 6 \end{bmatrix} \begin{bmatrix} 0.80 & 250 \\ 1.30 & 410 \\ 1.50 & 460 \\ 1.70 & 530 \end{bmatrix} \\
+&= \begin{bmatrix} 8 + 6.50 + 6 + 10.20 & 2{,}500 + 2{,}050 + 1{,}840 + 3{,}180 \end{bmatrix} \\
+&= \begin{bmatrix} 30.70 & 9{,}570 \end{bmatrix}
+\end{aligned}
 $$
 
-They agree, as associativity says they must. This $v$ averages the two lists.
+Using $q^\top R$ first:
+
+$$
+\begin{aligned}
+q^\top R &= \begin{bmatrix} 10 & 5 & 4 & 6 \end{bmatrix} \begin{bmatrix} 1 & 1 & 0 \\ 2 & 1 & 1 \\ 1 & 2 & 1 \\ 2 & 1 & 3 \end{bmatrix} \\
+&= \begin{bmatrix} 10 + 10 + 4 + 12 & 10 + 5 + 8 + 6 & 0 + 5 + 4 + 18 \end{bmatrix} \\
+&= \begin{bmatrix} 36 & 29 & 27 \end{bmatrix}
+\end{aligned}
+$$
+
+and then
+
+$$
+\begin{aligned}
+\left(q^\top R\right) L &= \begin{bmatrix} 36 & 29 & 27 \end{bmatrix} \begin{bmatrix} 0.30 & 100 \\ 0.50 & 150 \\ 0.20 & 60 \end{bmatrix} \\
+&= \begin{bmatrix} 10.80 + 14.50 + 5.40 & 3{,}600 + 4{,}350 + 1{,}620 \end{bmatrix} \\
+&= \begin{bmatrix} 30.70 & 9{,}570 \end{bmatrix}
+\end{aligned}
+$$
+
+They agree, as associativity says they must. The day's smoothies cost \$30.70 to make and hold 9,570 calories in total.
+
+**(e)** $q^\top R$ is the shopping list for the day: 36 bananas, 29 cups of milk and 27 spoons of honey. $RL{}$ has already added the ingredients together, so the amounts can no longer be read from it. It shows the cost and the calories of each smoothie instead. Both routes give the same totals, and each one shows something different on the way.
 
 ---
 
@@ -261,4 +298,4 @@ return total
 
 **(a)** Both orders must have been defined and must have given results that passed. The matrices were probably square, and perhaps a pair that commutes, such as two diagonal matrices or one with the identity. Test with matrices that are not square, and with three different sizes $m$, $k$ and $p$. Then the wrong order raises an error, because its inner numbers do not match.
 
-**(b)** A row of $A$ lists the features of one house, and a column of $B$ lists one weight for each of the same features, so every entry has a partner. In $BA{}$, a row of $B$ holds the charges for one feature under the 2 lists, and a column of $A$ holds the values of one feature for the 3 houses. Lists would have to be paired with houses, and there is no such pairing.
+**(b)** A row of $R$ lists the amounts of the three ingredients in one smoothie, and a column of $L$ lists one number for each of the same three ingredients, so every entry has a partner. In $LR{}$, a row of $L$ holds the cost and the calories of one ingredient, and a column of $R$ holds the amounts of one ingredient in the 4 smoothies. Cost and calories would have to be paired with smoothies, and there is no such pairing.

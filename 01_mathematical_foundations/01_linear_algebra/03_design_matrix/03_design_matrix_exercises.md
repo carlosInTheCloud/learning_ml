@@ -101,9 +101,9 @@ This program stores examples as rows, so $X \in \mathbb{R}^{n \times d}$. In two
 
 &nbsp;&nbsp;(a) Give one concrete reason to prefer this layout over $d \times n$.
 
-&nbsp;&nbsp;(b) A function written for the other layout computes the Gram matrix as `X @ X.T`. You pass it 500 houses with 6 features, one house per row. What shape comes back, and what does its entry in row 1, column 2 hold?
+&nbsp;&nbsp;(b) A function written for the other layout computes the Gram matrix as `X @ X.T`. You pass it 500 patients with 6 features, one patient per row. What shape comes back, and what does its entry in row 1, column 2 hold?
 
-&nbsp;&nbsp;(c) The function's only test used 6 houses with 6 features and checked the shape of the result. Why did the test pass?
+&nbsp;&nbsp;(c) The function's only test used 6 patients with 6 features and checked the shape of the result. Why did the test pass?
 
 **8. When to form the Gram matrix.**
 [Section 6.2](03_design_matrix.md#62-the-grouping-changes-the-cost) shows that $X^\top(X\theta)$ takes less work than $(X^\top X)\theta$ for a single $\theta$.
@@ -113,10 +113,16 @@ This program stores examples as rows, so $X \in \mathbb{R}^{n \times d}$. In two
 &nbsp;&nbsp;(b) Suppose there are $d = 1{,}000{,}000$ features. How much memory does $X^\top X$ need in `float64`? What does that mean for the choice in (a)?
 
 **9. A record in the wrong order.**
-The table of [section 2.1](03_design_matrix.md#21-one-example-per-row) is extended with a fourth house, but its record lists the features in a different order: bedrooms, floor area, distance, year, as $[2,\; 1500,\; 3.0,\; 1985]$.
+A dealer keeps a table of used cars. Here it is with a column of ones, and the columns in this order: ones, mileage, age in years, number of doors.
 
-&nbsp;&nbsp;(a) If the record is added to $X$ as it is, what price does the model without an intercept predict, using $\theta = [100,\; 5000,\; 50,\; -10000]$? What should it have predicted?
+$$
+X = \begin{bmatrix} 1 & 40{,}000 & 5 & 4 \\ 1 & 90{,}000 & 10 & 2 \\ 1 & 15{,}000 & 2 & 4 \end{bmatrix}
+$$
+
+A model starts at \$25,000, takes off \$0.10 per mile and \$500 per year of age, and adds \$300 per door, so $\theta = [25000,\; -0.1,\; -500,\; 300]$. A fourth car is 6 years old, has 52,000 miles and has 4 doors. Its record was typed with the age before the mileage, as $[1,\; 6,\; 52000,\; 4]$.
+
+&nbsp;&nbsp;(a) If the record is added to $X$ as it is, what price does the model predict for the fourth car? What should it have predicted?
 
 &nbsp;&nbsp;(b) Would NumPy report a problem? Why or why not?
 
-&nbsp;&nbsp;(c) Suggest a check on the values of a column that could catch this kind of mistake.
+&nbsp;&nbsp;(c) Suggest a check on the values of a column that could catch this kind of mistake. Would your check work on the mileage column as well as on the age column?

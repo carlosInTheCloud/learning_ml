@@ -72,14 +72,14 @@ $$
 
 **3. Exactly what the span of $z$ contains.**
 
-The span of $z$ is the set of all $c\,z$, and $c\,z = [250c,\; c,\; 0,\; 0]$.
+The span of $z$ is the set of all $c\,z$, and $c\,z = [24c,\; 3c,\; 0,\; 0]$.
 
-(a) Take any $p$ in the span. Then $p = c\,z$ for some number $c$, so $p_1 = 250c$, $p_2 = c$, $p_3 = 0$ and $p_4 = 0$. The last two are two of the conditions. Substituting $c = p_2$ into $p_1 = 250c$ gives $p_1 = 250\,p_2$, the third.
+(a) Take any $p$ in the span. Then $p = c\,z$ for some number $c$, so $p_1 = 24c$, $p_2 = 3c$, $p_3 = 0$ and $p_4 = 0$. The last two are two of the conditions. For the first, $8\,p_2 = 8 \cdot 3c = 24c = p_1$.
 
-(b) Take any $p$ with $p_3 = 0$, $p_4 = 0$ and $p_1 = 250\,p_2$. Choose $c = p_2$. Then
+(b) Take any $p$ with $p_1 = 8\,p_2$, $p_3 = 0$ and $p_4 = 0$. Slot 2 of $c\,z$ is $3{}c$, so to match $p_2$ choose $c = p_2 / 3$. Then
 
 $$
-c\,z = [250\,p_2,\; p_2,\; 0,\; 0] = [p_1,\; p_2,\; p_3,\; p_4] = p
+c\,z = \left[24 \cdot \frac{p_2}{3},\; 3 \cdot \frac{p_2}{3},\; 0,\; 0\right] = [8\,p_2,\; p_2,\; 0,\; 0] = [p_1,\; p_2,\; p_3,\; p_4] = p
 $$
 
 so $p$ is in the span.
@@ -89,14 +89,14 @@ so $p$ is in the span.
 (a) A linear combination of $z$ and $u$ with coefficients $a$ and $b$ is
 
 $$
-a z + b u = [250a,\; a,\; 0,\; 0] + [0,\; 0,\; b,\; 0] = [250a,\; a,\; b,\; 0]
+a z + b u = [24a,\; 3a,\; 0,\; 0] + [0,\; 0,\; 5b,\; 0] = [24a,\; 3a,\; 5b,\; 0]
 $$
 
-so every linear combination has that form. Conversely, take any vector $[250a,\; a,\; b,\; 0]$. Using its $a$ and $b$ as the coefficients, the line above shows that $a z + b u$ equals it, so it is a linear combination of $z$ and $u$.
+so every linear combination has that form. Conversely, take any vector $[24a,\; 3a,\; 5b,\; 0]$. Using its $a$ and $b$ as the coefficients, the line above shows that $a z + b u$ equals it, so it is a linear combination of $z$ and $u$.
 
 (b) It is not in the span. By (a), every vector in the span has 0 in slot 4, and $[0,\; 0,\; 0,\; 1]$ has 1 there. No choice of $a$ and $b$ produces it.
 
-(c) The extension and the change of year can produce any change in floor area and bedrooms that keeps the fixed ratio of 250 square feet per bedroom, whether it adds them, removes them or leaves them alone, together with any change of year. They cannot produce any change in the distance to the school, and they cannot add floor area without adding bedrooms in that ratio.
+(c) Powder and oil can change the fat by any amount, and can change the protein and the carbohydrate together, as long as the protein changes by 8 times as much as the carbohydrate. They cannot change the fiber, and they cannot change the protein alone, the carbohydrate alone, or the two in any other ratio.
 
 **5. $\star$ The inner product of a vector with itself.**
 
@@ -120,29 +120,40 @@ Each term $x_j^2$ is the square of a real number, so it is at least 0. A sum of 
 
 ## B. Computation
 
-**6. Pricing a second house.**
+**6. The calories in two meals.**
 
 (a)
 
 $$
-h^\top \theta = 1{,}200 \cdot 100 + 2 \cdot 5{,}000 + 1990 \cdot 50 - 2.5 \cdot 10{,}000 = 120{,}000 + 10{,}000 + 99{,}500 - 25{,}000 = 204{,}500
+\begin{aligned}
+x^\top \theta &= 30 \cdot 4 + 60 \cdot 4 + 20 \cdot 9 + 8 \cdot 2 = 120 + 240 + 180 + 16 = 556 \\
+h^\top \theta &= 12 \cdot 4 + 45 \cdot 4 + 10 \cdot 9 + 5 \cdot 2 = 48 + 180 + 90 + 10 = 328
+\end{aligned}
 $$
 
 (b) The difference is
 
 $$
-x - h = [1850 - 1200,\; 3 - 2,\; 1974 - 1990,\; 0.8 - 2.5] = [650,\; 1,\; -16,\; -1.7]
+x - h = [30 - 12,\; 60 - 45,\; 20 - 10,\; 8 - 5] = [18,\; 15,\; 10,\; 3]
 $$
 
 and
 
 $$
-\left(x - h\right)^\top \theta = 650 \cdot 100 + 1 \cdot 5{,}000 - 16 \cdot 50 + 1.7 \cdot 10{,}000 = 65{,}000 + 5{,}000 - 800 + 17{,}000 = 86{,}200
+\left(x - h\right)^\top \theta = 18 \cdot 4 + 15 \cdot 4 + 10 \cdot 9 + 3 \cdot 2 = 72 + 60 + 90 + 6 = 228
 $$
 
-The difference of the two prices is $290{,}700 - 204{,}500 = 86{,}200$, the same number. This is linearity in the first argument (exercise 2), with $a = 1$ and $b = -1$: pricing the difference of two houses gives the difference of their prices.
+The difference of the two totals is $556 - 328 = 228$, the same number. This is linearity in the first argument (exercise 2), with $a = 1$ and $b = -1$: the calories in the difference of two meals are the difference of their calories.
 
-(c) It is meaningful. Slot 3 of $x - h$ is $-16$: house $x$ was built 16 years before house $h$. A difference of two years is a length of time, which means something; a sum of two years does not. Subtracting two houses gives the change that turns one into the other, which is why it is meaningful where adding them is not.
+(c)
+
+$$
+x \odot \theta = [30 \cdot 4,\; 60 \cdot 4,\; 20 \cdot 9,\; 8 \cdot 2] = [120,\; 240,\; 180,\; 16]
+$$
+
+Each entry is the number of calories that come from one nutrient. Carbohydrate gives the most, 240. The four entries add to 556, which is $x^\top \theta$.
+
+(d) It does. $x + h = [42,\; 105,\; 30,\; 13]$ is the number of grams of each nutrient in the two meals together. A gram count is an amount, and two amounts add up to a total amount. A construction year is a date, not an amount, so adding two of them gives a number that measures nothing. The arithmetic is the same in both cases, and only the meaning of the entries tells them apart.
 
 **7. Shape checks.**
 
@@ -152,7 +163,7 @@ The difference of the two prices is $290{,}700 - 204{,}500 = 86{,}200$, the same
 
 (c) Transposing twice gives back the column, $(x^\top)^\top = x$, so this is the same product as (b) and the rule does not apply.
 
-(d) The shapes are $(1 \times 4)\,(4 \times 1)$, so the result is $1 \times 1$. It is the sum of the squares of the house's entries.
+(d) The shapes are $(1 \times 4)\,(4 \times 1)$, so the result is $1 \times 1$. It is the sum of the squares of the meal's entries.
 
 **8. A linear combination by hand.**
 
@@ -172,7 +183,7 @@ $$
 
 **9. Name or value.**
 
-The first person means the values: the numbers this particular house takes. The second means the names: the properties that every house is measured on. A feature has both parts, and machine learning texts use the word "feature" for either one, as [section 2.3](01_vectors.md#23-vectors-as-data) warns. Both statements are correct; the reader has to work out from context which part is meant.
+The first person means the values: the numbers this particular meal takes. The second means the names: the properties that every meal is measured on. A feature has both parts, and machine learning texts use the word "feature" for either one, as [section 2.3](01_vectors.md#23-vectors-as-data) warns. Both statements are correct; the reader has to work out from context which part is meant.
 
 **10. What kind of object.**
 

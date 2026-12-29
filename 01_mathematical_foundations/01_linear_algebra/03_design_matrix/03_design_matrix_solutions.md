@@ -195,9 +195,9 @@ Operation counts tell you how the time grows as the data grows. They do not tell
 
 **(a)** pandas and scikit-learn expect examples as rows, so data can move between them and the formulas without a transpose that someone will eventually forget. New examples are also easy to add, as new rows at the bottom of the table.
 
-**(b)** The shapes are $(500 \times 6)\,(6 \times 500) \to 500 \times 500$. The entry in row 1, column 2 is row 1 of $X$ times row 2 of $X$, which is house 1 times house 2. The Gram matrix should have been $6 \times 6$, with feature 1 times feature 2 in that position. No error is raised, because $X X^\top$ is always defined.
+**(b)** The shapes are $(500 \times 6)\,(6 \times 500) \to 500 \times 500$. The entry in row 1, column 2 is row 1 of $X$ times row 2 of $X$, which is patient 1 times patient 2. The Gram matrix should have been $6 \times 6$, with feature 1 times feature 2 in that position. No error is raised, because $X X^\top$ is always defined.
 
-**(c)** With 6 houses and 6 features, $X X^\top$ and $X^\top X$ are both $6 \times 6$, so the shape is right even though the numbers are wrong. A test with $n \neq d$, or one that checks the values, would have failed.
+**(c)** With 6 patients and 6 features, $X X^\top$ and $X^\top X$ are both $6 \times 6$, so the shape is right even though the numbers are wrong. A test with $n \neq d$, or one that checks the values, would have failed.
 
 ### 8. When to form the Gram matrix
 
@@ -207,18 +207,21 @@ Operation counts tell you how the time grows as the data grows. They do not tell
 
 ### 9. A record in the wrong order
 
-**(a)** As written, the record gives
+**(a)** As typed, the record gives
 
 $$
-2 \cdot 100 + 1{,}500 \cdot 5{,}000 + 3.0 \cdot 50 - 1985 \cdot 10{,}000 = -12{,}349{,}650
+\begin{aligned}
+1 \cdot 25{,}000 + 6 \cdot (-0.1) + 52{,}000 \cdot (-500) + 4 \cdot 300 &= 25{,}000 - 0.6 - 26{,}000{,}000 + 1{,}200 \\
+&= -25{,}973{,}800.6
+\end{aligned}
 $$
 
-In the right order, $[1500,\; 2,\; 1985,\; 3.0]$, it gives
+In the right order, $[1,\; 52000,\; 6,\; 4]$, it gives
 
 $$
-1{,}500 \cdot 100 + 2 \cdot 5{,}000 + 1985 \cdot 50 - 3.0 \cdot 10{,}000 = 229{,}250
+1 \cdot 25{,}000 + 52{,}000 \cdot (-0.1) + 6 \cdot (-500) + 4 \cdot 300 = 25{,}000 - 5{,}200 - 3{,}000 + 1{,}200 = 18{,}000
 $$
 
 **(b)** It would not. The record has 4 numbers, so the table is still a matrix with 4 columns and every product is defined. NumPy checks shapes, not meanings.
 
-**(c)** Check that every value in a column falls in a sensible range for its feature. For example, the year column should hold values between about 1800 and today, and 3.0 fails that check at once.
+**(c)** Check that every value in a column falls in a sensible range for its feature. An age should be between 0 and about 100 years, and 52,000 fails that check at once. The same kind of check is weaker on the mileage column. The wrong value there is 6, and a new car can really have 6 miles on it. So it helps to check every column, because a mistake that looks reasonable in one may stand out in another.

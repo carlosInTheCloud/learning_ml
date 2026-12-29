@@ -2,7 +2,7 @@
 
 Attempt every problem before opening [the solutions](02_matrices_solutions.md). The exercises are practice in producing the work yourself; reading a solution first removes that practice.
 
-Notation follows the theory: vectors are columns, $A$ is the $3 \times 4$ house table, and $\theta$ is the price list $[100,\; 5000,\; 50,\; -10000]$, unless a problem says that a letter stands for any matrix or vector. If a symbol is unfamiliar, the [symbol table](02_matrices.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
+Vectors are columns, as in the theory. A letter such as $A$ or $B$ stands for any matrix that fits the problem, not for the house table or the lists of the theory. When a problem uses numbers, it gives all of them. If a symbol is unfamiliar, the [symbol table](02_matrices.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
 
 Problems marked $\star$ are harder than the rest. They are not optional, but they are worth more time.
 
@@ -58,22 +58,50 @@ Let $Q$ and $R$ be orthogonal matrices of the same size, so $Q^\top Q = I$ and $
 
 &nbsp;&nbsp;(b) Prove that $\left(Qv\right)^\top \left(Qv\right) = v^\top v$ for every vector $v$.
 
-&nbsp;&nbsp;(c) Check (b) on the matrix $Q$ and the vector $v = [5,\; 7]$ of [section 7.4](02_matrices.md#74-orthogonal-matrices).
+&nbsp;&nbsp;(c) Check that the matrix $Q$ below is orthogonal, and then check (b) on it with $v = [10,\; 5]$.
+
+$$
+Q = \begin{bmatrix} 0.8 & -0.6 \\ 0.6 & 0.8 \end{bmatrix}
+$$
 
 ---
 
 ## B. Computation
 
-**7. A third price list.**
-A third list charges \$20,000 per bedroom and nothing for the other features: $g = [0,\; 20000,\; 0,\; 0]$. Let $G$ be the $4 \times 2$ matrix whose columns are $\theta$ and $g$, and let $A$ be the house table.
+**7. Four smoothies.**
+A shop sells four smoothies made from three ingredients. This table gives the amount of each ingredient in one smoothie:
 
-&nbsp;&nbsp;(a) Before computing anything, state the shape of $AG{}$ and what its rows and columns stand for.
+| Smoothie | Bananas | Cups of milk | Spoons of honey |
+|---|---|---|---|
+| Small | 1 | 1 | 0 |
+| Classic | 2 | 1 | 1 |
+| Creamy | 1 | 2 | 1 |
+| Sweet | 2 | 1 | 3 |
 
-&nbsp;&nbsp;(b) Compute $AG{}$. You may reuse any number from the theory.
+This one gives the cost and the calories of one unit of each ingredient:
 
-&nbsp;&nbsp;(c) Write the bedroom contribution to $AG{}$ as an outer product, and compute it.
+| Ingredient | Cost in dollars | Calories |
+|---|---|---|
+| one banana | 0.30 | 100 |
+| one cup of milk | 0.50 | 150 |
+| one spoon of honey | 0.20 | 60 |
 
-&nbsp;&nbsp;(d) Let $v = [0.5,\; 0.5]$. Compute $\left(AG\right)v$ and $A\left(Gv\right)$, and check that they agree. What does this $v$ do to the two lists?
+Write the two tables as matrices, $R$ for the recipes and $L$ for the two lists, cost and calories:
+
+$$
+R = \begin{bmatrix} 1 & 1 & 0 \\ 2 & 1 & 1 \\ 1 & 2 & 1 \\ 2 & 1 & 3 \end{bmatrix}, \qquad
+L = \begin{bmatrix} 0.30 & 100 \\ 0.50 & 150 \\ 0.20 & 60 \end{bmatrix}
+$$
+
+&nbsp;&nbsp;(a) Before computing anything, state the shape of $RL{}$ and what its rows and columns stand for.
+
+&nbsp;&nbsp;(b) Compute $RL{}$. Which smoothie costs the most to make, and how many calories does it have?
+
+&nbsp;&nbsp;(c) Write the contribution of honey to $RL{}$ as an outer product, and compute it.
+
+&nbsp;&nbsp;(d) In one day the shop sells 10 Small, 5 Classic, 4 Creamy and 6 Sweet. Put these numbers in a vector $q = [10,\; 5,\; 4,\; 6]$. Compute $q^\top \left(RL\right)$ and $\left(q^\top R\right) L$, and check that they agree. What does the result tell the shop?
+
+&nbsp;&nbsp;(e) The two calculations in (d) pass through different numbers on the way. What does $q^\top R$ tell the shop that $RL{}$ does not?
 
 ---
 
@@ -115,4 +143,4 @@ In a few sentences each:
 
 &nbsp;&nbsp;(a) A colleague writes `Q @ P` where `P @ Q` was meant, and all of the tests pass. What does that tell you about the matrices used in the tests? What would you change?
 
-&nbsp;&nbsp;(b) In the house example, why is $AB{}$ defined and $BA{}$ not? Answer in terms of what the rows and columns stand for, not only in terms of numbers.
+&nbsp;&nbsp;(b) In exercise 7, why is $RL{}$ defined and $LR{}$ not? Answer in terms of what the rows and columns stand for, not only in terms of numbers.
