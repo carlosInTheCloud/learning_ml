@@ -32,6 +32,7 @@
 - [6. The cost of a product](#6-the-cost-of-a-product)
   - [6.1 Counting multiplications](#61-counting-multiplications)
   - [6.2 The grouping changes the cost](#62-the-grouping-changes-the-cost)
+  - [6.3 Reusing the Gram matrix](#63-reusing-the-gram-matrix)
 - [7. Implementation](#7-implementation)
   - [7.1 The NumPy you need](#71-the-numpy-you-need)
   - [7.2 The three functions](#72-the-three-functions)
@@ -244,13 +245,30 @@ Many books keep the intercept apart and write the model as $b + w^\top x$. There
 
 ## 5. The Gram matrix
 
-The predictions use the **rows** of $X$: each one is a row times $\theta$. Questions about the features use the **columns**. For example, what is the sum of the squared predictions for each of a thousand different price lists? Going back to every house for every list is slow. This section multiplies every column of $X$ by every column, itself included, and collects the answers in one small matrix. [Section 5.5](#55-the-sum-of-squared-predictions) then answers the question from that matrix alone. To keep the numbers readable, it uses only the first two measured features, floor area and bedrooms, with no column of ones:
+This section answers one question: **what is the sum of the squared predictions?** To keep the numbers readable, it uses only the first two measured features, floor area and bedrooms, with no column of ones:
 
 $$
 X = \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix}
 $$
 
-so $n = 3$ and $d = 2$ in this section.
+so $n = 3$ and $d = 2$ in this section. At \$100 per square foot and \$5,000 per bedroom, the three predicted prices are 200,000, 130,000 and 260,000. The question asks for one number:
+
+$$
+200{,}000^2 + 130{,}000^2 + 260{,}000^2 = 124{,}500{,}000{,}000
+$$
+
+Squaring and adding is a way to turn a whole list of numbers into one number that says how large they are. Done to the residuals of [section 3.2](#32-true-values-and-residuals), it says how far off a model is overall, and a prediction that is too high cannot cancel one that is too low, because no square is negative.
+
+There are two ways to calculate that number, and they differ in what is multiplied first:
+
+| | First | Then | Written as |
+|---|---|---|---|
+| **Direct** | the houses times the price list, $X\theta$ | the predictions times themselves | $\left(X\theta\right)^\top \left(X\theta\right)$ |
+| **With the Gram matrix** | the houses times themselves, $X^\top X$ | the price list on both sides | $\theta^\top \left(X^\top X\right) \theta$ |
+
+The direct way is the calculation above, and for one price list it is the shorter one. For a thousand price lists, it goes back to every house a thousand times. The second way uses the houses only once, to build the small matrix $X^\top X$, which is the **Gram matrix** of this section's title. No prices are involved in building it, so the same matrix works for every price list.
+
+The first four subsections build $X^\top X$ and look at its properties. [Section 5.5](#55-the-sum-of-squared-predictions) then calculates $\theta^\top \left(X^\top X\right) \theta$ and checks that it gives the same 124,500,000,000.
 
 ### 5.1 Every column times every column
 
@@ -267,7 +285,7 @@ $$
 X^\top X = \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \end{bmatrix} \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix} = \begin{bmatrix} 10{,}622{,}500 & 17{,}550 \\ 17{,}550 & 29 \end{bmatrix}
 $$
 
-This is called the **Gram matrix** of $X$, after the mathematician Jørgen Pedersen Gram. In general, entry $(j, l)$ of $X^\top X$ is column $j$ of $X$ times column $l$ of $X$:
+This is the Gram matrix of $X$, named after the mathematician Jørgen Pedersen Gram. In general, entry $(j, l)$ of $X^\top X$ is column $j$ of $X$ times column $l$ of $X$:
 
 $$
 \left(X^\top X\right)_{jl} = \left(X_{:,j}\right)^\top X_{:,l}
@@ -352,6 +370,24 @@ $$
 \end{aligned}
 $$
 
+Every entry of the Gram matrix is needed for this, not only the squares on its diagonal. To see why, take house 1. Its price has two parts, $185{,}000 + 15{,}000$, one from floor area and one from bedrooms. Squaring a sum of two parts gives three pieces, because $(p + q)^2 = p^2 + 2pq + q^2$:
+
+$$
+\left(185{,}000 + 15{,}000\right)^2 = 185{,}000^2 + 2 \cdot 185{,}000 \cdot 15{,}000 + 15{,}000^2
+$$
+
+The middle piece is floor area times bedrooms. Added over the three houses, the pieces are the entries of the Gram matrix, each multiplied by its two weights:
+
+| Entry of $X^\top X$ | Its two weights | Contribution |
+|---|---|---|
+| floor area with floor area: 10,622,500 | 100 × 100 | 106,225,000,000 |
+| floor area with bedrooms: 17,550 | 100 × 5,000 | 8,775,000,000 |
+| bedrooms with floor area: 17,550 | 5,000 × 100 | 8,775,000,000 |
+| bedrooms with bedrooms: 29 | 5,000 × 5,000 | 725,000,000 |
+| **total** | | **124,500,000,000** |
+
+The diagonal of $X^\top X$ holds squared features, and the goal is squared predictions. With the diagonal alone, the total would be 106,950,000,000, which is too small.
+
 So the Gram matrix holds everything about the data that this sum needs. For new weights $\theta$, only the small $2 \times 2$ product has to be repeated. In general, for any $X$ and any $\theta$, the rules in [section 6.3](../02_matrices/02_matrices.md#63-the-transpose-of-a-product) and [section 5.1](../02_matrices/02_matrices.md#51-the-grouping-does-not-matter) of 1.1.2 give
 
 $$
@@ -408,21 +444,92 @@ For large inputs, what matters is how the count grows. Doubling $m$ doubles $m \
 
 ### 6.2 The grouping changes the cost
 
-The product $X^\top X \theta$ can be grouped in two ways. It is a list with one number per feature: each column of $X$ times the vector of predictions. Associativity says both groupings give the same answer, but they do not take the same work. For the three houses with two features:
+The product $X^\top X \theta$ can be grouped in two ways. It is a list with one number per feature: each column of $X$ times the vector of predictions. Associativity says both groupings give the same answer, but they do not take the same work. Take the three houses with two features and $\theta = [100,\; 5000]$, as in [section 5.5](#55-the-sum-of-squared-predictions).
 
-- **Gram matrix first,** $\left(X^\top X\right)\theta$. Forming $X^\top X$ takes $2 \cdot 3 \cdot 2 = 12$ multiplications, and multiplying the $2 \times 2$ result by $\theta$ takes 4 more, for a total of 16.
-- **Predictions first,** $X^\top \left(X\theta\right)$. Forming $X\theta$ takes $3 \cdot 2 = 6$ multiplications, and multiplying $X^\top$ by the result takes 6 more, for a total of 12.
+**Gram matrix first,** $\left(X^\top X\right)\theta$. Multiply the houses by themselves, and then the result by $\theta$:
 
-The difference is small here, but it grows with the number of features. In general:
+$$
+\begin{aligned}
+X^\top X &= \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \end{bmatrix} \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix} = \begin{bmatrix} 10{,}622{,}500 & 17{,}550 \\ 17{,}550 & 29 \end{bmatrix} \\
+\left(X^\top X\right)\theta &= \begin{bmatrix} 10{,}622{,}500 & 17{,}550 \\ 17{,}550 & 29 \end{bmatrix} \begin{bmatrix} 100 \\ 5{,}000 \end{bmatrix} = \begin{bmatrix} 1{,}150{,}000{,}000 \\ 1{,}900{,}000 \end{bmatrix}
+\end{aligned}
+$$
 
-| Grouping | First product | Second product | Total | With $n = 1{,}000{,}000$ and $d = 100$ |
+**Predictions first,** $X^\top \left(X\theta\right)$. Multiply the houses by $\theta$, and then $X^\top$ by the predictions:
+
+$$
+\begin{aligned}
+X\theta &= \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix} \begin{bmatrix} 100 \\ 5{,}000 \end{bmatrix} = \begin{bmatrix} 200{,}000 \\ 130{,}000 \\ 260{,}000 \end{bmatrix} \\
+X^\top \left(X\theta\right) &= \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \end{bmatrix} \begin{bmatrix} 200{,}000 \\ 130{,}000 \\ 260{,}000 \end{bmatrix} = \begin{bmatrix} 1{,}150{,}000{,}000 \\ 1{,}900{,}000 \end{bmatrix}
+\end{aligned}
+$$
+
+The answers are the same. The shapes of each product give its number of multiplications, by the rule $m \cdot k \cdot p$ of [section 6.1](#61-counting-multiplications):
+
+| Grouping | Product | Shapes | Multiplications |
+|---|---|---|---|
+| Gram matrix first | $X^\top X$ | $(2 \times 3)\,(3 \times 2)$ | 2 · 3 · 2 = 12 |
+| | the result times $\theta$ | $(2 \times 2)\,(2 \times 1)$ | 2 · 2 · 1 = 4 |
+| | **total** | | **16** |
+| Predictions first | $X\theta$ | $(3 \times 2)\,(2 \times 1)$ | 3 · 2 · 1 = 6 |
+| | $X^\top$ times the result | $(2 \times 3)\,(3 \times 1)$ | 2 · 3 · 1 = 6 |
+| | **total** | | **12** |
+
+The difference is small here. To see how it grows, write $n$ for the 3 houses and $d$ for the 2 features, and then use a million examples and 100 features:
+
+| Grouping | Product | Shapes | Multiplications | With $n = 1{,}000{,}000$ and $d = 100$ |
 |---|---|---|---|---|
-| $\left(X^\top X\right)\theta$ | $n d^2$ | $d^2$ | $n d^2 + d^2$ | about 10,000,000,000 |
-| $X^\top \left(X\theta\right)$ | $n d{}$ | $n d{}$ | $2 n d{}$ | 200,000,000 |
+| Gram matrix first | $X^\top X$ | $(d \times n)\,(n \times d)$ | $d \cdot n \cdot d = n d^2$ | 100 · 1,000,000 · 100 = 10,000,000,000 |
+| | the result times $\theta$ | $(d \times d)\,(d \times 1)$ | $d \cdot d \cdot 1 = d^2$ | 100 · 100 · 1 = 10,000 |
+| | **total** | | $n d^2 + d^2$ | **10,000,010,000** |
+| Predictions first | $X\theta$ | $(n \times d)\,(d \times 1)$ | $n \cdot d \cdot 1 = n d$ | 1,000,000 · 100 · 1 = 100,000,000 |
+| | $X^\top$ times the result | $(d \times n)\,(n \times 1)$ | $d \cdot n \cdot 1 = n d$ | 100 · 1,000,000 · 1 = 100,000,000 |
+| | **total** | | $2 n d{}$ | **200,000,000** |
 
-The second grouping does 50 times less work for the same answer. In the example, $n = 3$ and $d = 2$ give the totals 16 and 12 found above.
+Predictions first does about 50 times less work for the same answer. The difference comes from one product. $X^\top X$ multiplies every feature by every feature, for every example, so $d$ is counted twice. Every product in the other grouping has a vector in it, so $d$ is counted once.
 
-The better grouping can change when the product is needed many times with the same $X$ and different $\theta$. The Gram matrix does not depend on $\theta$, so it is formed once and reused. For $r$ different vectors $\theta$, the totals are $n d^2 + r d^2$ and $2 r n d{}$. With $n = 1{,}000{,}000$, $d = 100$ and $r = 1{,}000$, they are about 10 billion and 200 billion, so now forming the Gram matrix first is 20 times cheaper.
+### 6.3 Reusing the Gram matrix
+
+The better grouping can change when the product is needed for many price lists. [Section 6.2](#62-the-grouping-changes-the-cost) calculated it for $\theta = [100,\; 5000]$. Now calculate it again for a second list, $\theta = [10,\; 0]$, which charges \$10 per square foot and nothing for bedrooms.
+
+**Gram matrix first.** The houses have not changed, so $X^\top X$ is the same matrix as before and does not have to be calculated again. Only the second product is new:
+
+$$
+\left(X^\top X\right)\theta = \begin{bmatrix} 10{,}622{,}500 & 17{,}550 \\ 17{,}550 & 29 \end{bmatrix} \begin{bmatrix} 10 \\ 0 \end{bmatrix} = \begin{bmatrix} 106{,}225{,}000 \\ 175{,}500 \end{bmatrix}
+$$
+
+This takes 2 · 2 · 1 = 4 multiplications.
+
+**Predictions first.** The predictions depend on $\theta$, so both products have to be calculated again:
+
+$$
+\begin{aligned}
+X\theta &= \begin{bmatrix} 1{,}850 & 3 \\ 1{,}200 & 2 \\ 2{,}400 & 4 \end{bmatrix} \begin{bmatrix} 10 \\ 0 \end{bmatrix} = \begin{bmatrix} 18{,}500 \\ 12{,}000 \\ 24{,}000 \end{bmatrix} \\
+X^\top \left(X\theta\right) &= \begin{bmatrix} 1{,}850 & 1{,}200 & 2{,}400 \\ 3 & 2 & 4 \end{bmatrix} \begin{bmatrix} 18{,}500 \\ 12{,}000 \\ 24{,}000 \end{bmatrix} = \begin{bmatrix} 106{,}225{,}000 \\ 175{,}500 \end{bmatrix}
+\end{aligned}
+$$
+
+This takes 6 + 6 = 12 multiplications, as many as the first list did. The answers are the same again, but the totals have changed places:
+
+| Grouping | Done once | List 1 | List 2 | Total for 1 list | Total for 2 lists |
+|---|---|---|---|---|---|
+| Gram matrix first | $X^\top X$: 12 | 4 | 4 | 12 + 4 = 16 | 12 + 4 + 4 = **20** |
+| Predictions first | nothing | 12 | 12 | **12** | 12 + 12 = 24 |
+
+For one list, predictions first is cheaper. For two lists, the Gram matrix is, because its 12 multiplications are paid only once.
+
+In general, write $r$ for the number of lists. The counts for each product are those of [section 6.2](#62-the-grouping-changes-the-cost). Here they are with the same large sizes and 1,000 lists:
+
+| Grouping | Part | Multiplications | With $n = 1{,}000{,}000$, $d = 100$ and $r = 1{,}000$ |
+|---|---|---|---|
+| Gram matrix first | $X^\top X$, once | $n d^2$ | 10,000,000,000 |
+| | the result times $\theta$, for each list | $r \cdot d^2$ | 1,000 · 10,000 = 10,000,000 |
+| | **total** | $n d^2 + r d^2$ | **10,010,000,000** |
+| Predictions first | $X\theta$, for each list | $r \cdot n d$ | 1,000 · 100,000,000 = 100,000,000,000 |
+| | $X^\top$ times the result, for each list | $r \cdot n d$ | 1,000 · 100,000,000 = 100,000,000,000 |
+| | **total** | $2 r n d{}$ | **200,000,000,000** |
+
+For one list, predictions first was about 50 times cheaper. For 1,000 lists, the Gram matrix is about 20 times cheaper. In the example with the houses, $n = 3$, $d = 2$ and $r = 2$ give the totals 20 and 24 found above.
 
 ---
 
