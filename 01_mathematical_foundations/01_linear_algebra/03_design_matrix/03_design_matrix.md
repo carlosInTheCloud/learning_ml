@@ -9,7 +9,7 @@
 ## Contents
 
 - [Symbols in this subtopic](#symbols-in-this-subtopic)
-- [1. Why a layout is needed](#1-why-a-layout-is-needed)
+- [1. The need for a layout](#1-the-need-for-a-layout)
 - [2. The design matrix](#2-the-design-matrix)
   - [2.1 One example per row](#21-one-example-per-row)
   - [2.2 Naming one example](#22-naming-one-example)
@@ -29,15 +29,15 @@
   - [5.5 The sum of squared predictions](#55-the-sum-of-squared-predictions)
   - [5.6 The quadratic form is never negative](#56-the-quadratic-form-is-never-negative)
   - [5.7 Recap: the Gram matrix of three houses](#57-recap-the-gram-matrix-of-three-houses)
-- [6. What a product costs](#6-what-a-product-costs)
+- [6. The cost of a product](#6-the-cost-of-a-product)
   - [6.1 Counting multiplications](#61-counting-multiplications)
   - [6.2 The grouping changes the cost](#62-the-grouping-changes-the-cost)
 - [7. Implementation](#7-implementation)
   - [7.1 The NumPy you need](#71-the-numpy-you-need)
   - [7.2 The three functions](#72-the-three-functions)
-- [8. Where this breaks](#8-where-this-breaks)
+- [8. Common mistakes](#8-common-mistakes)
 - [9. Check yourself](#9-check-yourself)
-- [10. What comes next](#10-what-comes-next)
+- [10. Next subtopic](#10-next-subtopic)
 
 ---
 
@@ -57,7 +57,8 @@ Every symbol used below, how to say it, and what to call it out loud. The table 
 | $y$ | "y" | the vector of labels, the true values |
 | $X\theta - y$ | "X theta minus y" | the vector of residuals |
 | $b$ | "bee" | the intercept — a single number |
-| $w$ | "double-u" | the weights of the measured features, without the intercept |
+| $\theta_0$ | "theta zero" | the first entry of $\theta$, which holds the intercept |
+| $w$ | "double-u" | another common name for the weights without the intercept, mentioned once in [section 4.2](#42-the-column-of-ones) |
 | $X^\top X$ | "X transpose X" | the Gram matrix |
 | $\sum_{i=1}^{n}$ | "sum from i equals one to en" | add up over all $n$ examples |
 | $\theta^\top M \theta$ | "theta transpose M theta" | the quadratic form of a square matrix $M$ — a single number |
@@ -65,7 +66,7 @@ Every symbol used below, how to say it, and what to call it out loud. The table 
 
 ---
 
-## 1. Why a layout is needed
+## 1. The need for a layout
 
 [1.1.2](../02_matrices/02_matrices.md) stored three houses in a table, one house per row, and priced all of them with one product. Nothing forced the houses to be rows. They could have been columns, and some books on this subject store them that way. Every formula and every line of code depends on which was chosen, so the choice has to be made once and kept.
 
@@ -187,17 +188,17 @@ $$
 20{,}000 + 290{,}700 = 310{,}700
 $$
 
-Write $b$ for the base price and $w$ for the list of weights, one per feature. Here $b = 20{,}000$ and $w = [100,\; 5000,\; 50,\; -10000]$. This $w$ is the list that has been called $\theta$ so far, not the \$10 premium that used the letter $w$ in earlier sections. The model is now
+Write $b$ for the base price, so $b = 20{,}000$. The price list is still $\theta = [100,\; 5000,\; 50,\; -10000]$, and the 290,700 is still $\theta^\top x$. The model is now
 
 $$
-b + w^\top x
+b + \theta^\top x
 $$
 
 The constant $b$ is called the **intercept**. It is also called the **bias**. In everyday use "bias" suggests unfairness, but here it means only a constant added to every prediction. A function of this form, a linear part plus a constant, is called **affine**.
 
 ### 4.2 The column of ones
 
-The base price can be put inside the inner product. Give every house one extra feature that is always 1, and give that feature the weight $b$. For house 1:
+The base price can be put inside the inner product. Give every house one extra feature that is always 1, and put $b$ at the front of $\theta$ as the weight of that feature. For house 1:
 
 $$
 \begin{bmatrix} 1 & 1{,}850 & 3 & 1974 & 0.8 \end{bmatrix}
@@ -215,17 +216,29 @@ Every prediction went up by the same \$20,000. The model is still a single produ
 
 Three things changed, and all stay changed for the rest of the program unless a passage says otherwise:
 
-- **$\theta$ now contains the intercept.** It is $b$ followed by the feature weights.
+- **$\theta$ now contains the intercept.** It is the base price $b$ followed by the price list, so it has 5 entries instead of 4.
 - **$d$ now counts the column of ones.** The houses have 4 measured features, so $d$ went from 4 to 5. In general, $d - 1$ measured features plus the ones make $d$ columns.
 - **Every example $x$ now starts with the 1**, and $X$ includes the column of ones.
 
-The extra feature is numbered 0, so the measured features keep their old numbers. For a house, $x_0 = 1$, $x_1$ is the floor area, $x_2$ the bedrooms, and so on through $x_4$, the distance. The columns of the matrix $X$ are still counted from 1, so feature $j$ sits in column $j + 1$: the floor area of house 1 is $x_1 = 1{,}850$ in the example, and $X_{12} = 1{,}850$ in the table. In general,
+The extra feature is numbered 0, and so is its weight, so the measured features and their weights keep their old numbers. For house 1:
+
+| Number | Feature | Value | Weight |
+|---|---|---|---|
+| 0 | the constant 1 | $x_0 = 1$ | $\theta_0 = 20{,}000$, the base price |
+| 1 | floor area | $x_1 = 1{,}850$ | $\theta_1 = 100$ |
+| 2 | bedrooms | $x_2 = 3$ | $\theta_2 = 5{,}000$ |
+| 3 | year | $x_3 = 1974$ | $\theta_3 = 50$ |
+| 4 | distance | $x_4 = 0.8$ | $\theta_4 = -10{,}000$ |
+
+The columns of the matrix $X$ are still counted from 1, so feature $j$ sits in column $j + 1$: the floor area of house 1 is $x_1 = 1{,}850$ in the example, and $X_{12} = 1{,}850$ in the table. In general,
 
 $$
-\theta^\top x = b \cdot 1 + w_1 x_1 + \cdots + w_{d-1} x_{d-1}
+\theta^\top x = \theta_0 x_0 + \theta_1 x_1 + \cdots + \theta_{d-1} x_{d-1}
 $$
 
-The letters match the example as follows: $b = 20{,}000$, $w_1 = 100$, $x_1 = 1{,}850$, and $d - 1 = 4$. The first term is the base price, and the others are the weights times the measured features.
+In the example $d - 1 = 4$, so the sum has five terms, one per row of the table. The first term, $\theta_0 x_0 = 20{,}000 \cdot 1$, is the base price, and the other four add to 290,700.
+
+Many books keep the intercept apart and write the model as $b + w^\top x$. There $w$ is the list of feature weights without the intercept, and $x$ does not start with a 1. It is the same model.
 
 ---
 
@@ -377,7 +390,7 @@ The value can be exactly 0. This happens when every prediction is 0, for example
 
 ---
 
-## 6. What a product costs
+## 6. The cost of a product
 
 On three houses, any method finishes instantly. On a million houses, one method may finish quickly and another may be too slow to use, even though both give the same answer. Counting the multiplications tells you which is which before you run anything.
 
@@ -455,7 +468,7 @@ np.hstack([np.ones((3, 1)), X])
 
 ---
 
-## 8. Where this breaks
+## 8. Common mistakes
 
 - **Subtracting vectors of different shapes.** The residuals need $\hat{y}$ and $y$ in the same shape. If the predictions have shape `(3,)` and the labels have shape `(3, 1)`, NumPy broadcasts instead of stopping ([section 8.3 of 1.1.2](../02_matrices/02_matrices.md#83-broadcasting)). The result is a $3 \times 3$ matrix of every prediction minus every label, not 3 residuals. With a million examples it would need a million times a million entries. Check that the result has shape `(n,)`.
 - **Mixing the two layouts.** Code written for examples as columns computes the Gram matrix as `X @ X.T`. Given a table with examples as rows, that runs without an error, because $X X^\top$ is always defined. For the houses it returns a $3 \times 3$ matrix, houses by houses, where a features-by-features matrix was wanted. A test with $n \neq d$ catches it by its shape. A test with $n = d$ does not.
@@ -479,6 +492,6 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ---
 
-## 10. What comes next
+## 10. Next subtopic
 
 **1.1.4 Matrix operations and norms** measures the length of a vector, called its **norm**. That turns the three residuals of [section 3.2](#32-true-values-and-residuals) into one number that says how far off the model is overall.

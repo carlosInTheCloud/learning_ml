@@ -24,7 +24,7 @@
   - [2.10 The Hadamard product](#210-the-hadamard-product)
   - [Recap: pricing the house](#recap-pricing-the-house)
 - [3. Check yourself](#3-check-yourself)
-- [4. What comes next](#4-what-comes-next)
+- [4. Next subtopic](#4-next-subtopic)
 
 ---
 
@@ -498,6 +498,6 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ---
 
-## 4. What comes next
+## 4. Next subtopic
 
 **[1.1.2 Matrices](../02_matrices/02_matrices.md)** stacks the house and two more into a table, called a matrix, and prices all three houses with one product. Every product there uses the row-times-column rule and the shape check of [section 2.8](#28-the-inner-product).

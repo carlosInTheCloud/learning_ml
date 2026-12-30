@@ -2,7 +2,7 @@
 
 Attempt every problem before opening [the solutions](03_design_matrix_solutions.md). The exercises are practice in producing the work yourself; reading a solution first removes that practice.
 
-Notation follows the theory: $X \in \mathbb{R}^{n \times d}$ has examples as rows, and $x^{(i)} \in \mathbb{R}^{d}$ is the $i$-th example, a column. Entries and columns are counted from 1 throughout, so with an intercept the column of ones is column 1. If a symbol is unfamiliar, the [symbol table](03_design_matrix.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
+Notation follows the theory: $X \in \mathbb{R}^{n \times d}$ has examples as rows, and $x^{(i)} \in \mathbb{R}^{d}$ is the $i$-th example, a column. The rows and columns of a matrix are counted from 1 throughout, so with an intercept the column of ones is column 1. If a symbol is unfamiliar, the [symbol table](03_design_matrix.md#symbols-in-this-subtopic) at the top of the theory gives it a name and a pronunciation.
 
 Problems marked $\star$ are harder than the rest. They are not optional, but they are worth more time.
 
@@ -19,10 +19,10 @@ $$
 
 by comparing entry $(j, l)$ of the two sides. Then say which of the four readings of the matrix product in [section 4 of 1.1.2](../02_matrices/02_matrices.md#4-the-matrixmatrix-product) this is, and what the shared index counts.
 
-**2. What the intercept column does.**
+**2. The effect of the intercept column.**
 Let $\tilde{X} \in \mathbb{R}^{n \times (d-1)}$ — say "*X tilde*" — hold the raw features, with rows $\tilde{x}^{(i)}$. Let $\mathbf{1} \in \mathbb{R}^{n}$ be the column of $n$ ones, and let $X = [\mathbf{1} \;\; \tilde{X}] \in \mathbb{R}^{n \times d}$ be $\tilde{X}$ with that column added on the left, as in [section 4.2](03_design_matrix.md#42-the-column-of-ones).
 
-&nbsp;&nbsp;(a) Show that for $\theta = [b,\; w_1,\; \ldots,\; w_{d-1}]$, the $i$-th entry of $X\theta$ equals $b + w^\top \tilde{x}^{(i)}$.
+&nbsp;&nbsp;(a) Number the entries of $\theta$ from 0, as in [section 4.2](03_design_matrix.md#42-the-column-of-ones), so $\theta_0$ is the intercept and $\theta_j$ is the weight of raw feature $j$. Show that the $i$-th entry of $X\theta$ equals $\theta_0 + \sum_{j=1}^{d-1} \theta_j\, \tilde{x}^{(i)}_j$.
 
 &nbsp;&nbsp;(b) Compute the entry $(X^\top X)_{11}$ (the top-left entry, for the column of ones with itself) in terms of $n$.
 
@@ -105,7 +105,7 @@ This program stores examples as rows, so $X \in \mathbb{R}^{n \times d}$. In two
 
 &nbsp;&nbsp;(c) The function's only test used 6 patients with 6 features and checked the shape of the result. Why did the test pass?
 
-**8. When to form the Gram matrix.**
+**8. Forming the Gram matrix first.**
 [Section 6.2](03_design_matrix.md#62-the-grouping-changes-the-cost) shows that $X^\top(X\theta)$ takes less work than $(X^\top X)\theta$ for a single $\theta$.
 
 &nbsp;&nbsp;(a) You have $n = 1{,}000{,}000$ examples and $d = 50$ features, and need the product for $r$ different vectors $\theta$. From what value of $r$ does forming $X^\top X$ first take fewer multiplications?

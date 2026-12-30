@@ -185,7 +185,7 @@ $$
 
 The first person means the values: the numbers this particular meal takes. The second means the names: the properties that every meal is measured on. A feature has both parts, and machine learning texts use the word "feature" for either one, as [section 2.3](01_vectors.md#23-vectors-as-data) warns. Both statements are correct; the reader has to work out from context which part is meant.
 
-**10. What kind of object.**
+**10. The kind of object.**
 
 (a) The result is a vector with 4 entries. $3{}x$ and $2{}z$ are each a number times a vector, so each is a vector with 4 entries, and adding two vectors gives a vector. This is a linear combination.
 
@@ -195,6 +195,6 @@ The first person means the values: the numbers this particular meal takes. The s
 
 (d) The result is a number. $3{}z$ is a vector, and the inner product of two vectors is a number. By linearity in the second argument, with $a = 3$ and $b = 0$, it equals $3\, x^\top z$.
 
-**11. Why write the transpose?**
+**11. The purpose of the transpose.**
 
 The sum $\sum_j x_j z_j$ is the whole calculation, and some texts write it $x \cdot z$ with no transpose. The program writes $x^\top z$ so that multiplying two vectors follows the same rule as every product of matrices in [1.1.2](../02_matrices/02_matrices.md): a row times a column. One rule and one shape check then cover every product. If $x$ were left as a column, the product would be $(d \times 1)\,(d \times 1)$; the inner numbers 1 and $d$ do not match, so the row-times-column rule has nothing to pair.

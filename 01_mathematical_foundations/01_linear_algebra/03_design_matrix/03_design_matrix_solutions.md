@@ -25,14 +25,14 @@ This is true for every $(j, l)$, so the two matrices are equal. $\blacksquare$
 
 This is **reading 4**, the sum of outer products. The shared index of $X^\top X$ is the one being added over, and here it counts the $n$ examples. Each example contributes one $d \times d$ matrix, and the Gram matrix is their total.
 
-### 2. What the intercept column does
+### 2. The effect of the intercept column
 
 Write $X = [\mathbf{1} \;\; \tilde{X}]$, so $X_{i1} = 1$ and $X_{ij} = \tilde{X}_{i,j-1}$ for $j > 1$.
 
-**(a)** Entry $i$ of $X\theta$ is row $i$ of $X$ times $\theta$. The first term is $1 \cdot b$, and the rest are the raw features times their weights:
+**(a)** Entry $i$ of $X\theta$ is row $i$ of $X$ times $\theta$. Column 1 of $X$, the ones, meets $\theta_0$. Column $j + 1$, which holds raw feature $j$, meets $\theta_j$:
 
 $$
-(X\theta)_i = 1 \cdot b + \sum_{j=2}^{d} \tilde{X}_{i,j-1} w_{j-1} = b + w^\top \tilde{x}^{(i)}
+(X\theta)_i = X_{i1}\,\theta_0 + \sum_{j=1}^{d-1} X_{i,j+1}\,\theta_j = 1 \cdot \theta_0 + \sum_{j=1}^{d-1} \tilde{X}_{ij}\,\theta_j = \theta_0 + \sum_{j=1}^{d-1} \theta_j\, \tilde{x}^{(i)}_j
 $$
 
 $\blacksquare$
@@ -199,7 +199,7 @@ Operation counts tell you how the time grows as the data grows. They do not tell
 
 **(c)** With 6 patients and 6 features, $X X^\top$ and $X^\top X$ are both $6 \times 6$, so the shape is right even though the numbers are wrong. A test with $n \neq d$, or one that checks the values, would have failed.
 
-### 8. When to form the Gram matrix
+### 8. Forming the Gram matrix first
 
 **(a)** Forming the Gram matrix first takes $n d^2 + r d^2$ multiplications, which is $2{,}500{,}000{,}000 + 2{,}500\,r$. Computing the predictions first takes $2 r n d{}$, which is $100{,}000{,}000\,r$. At $r = 25$ the second count is 2,500,000,000, still slightly below the first. From $r = 26$ on, forming the Gram matrix first is cheaper. In general the change happens at about $r = d/2$, when $n$ is much larger than $d$.
 

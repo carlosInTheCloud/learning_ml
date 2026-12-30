@@ -9,7 +9,7 @@
 ## Contents
 
 - [Symbols in this subtopic](#symbols-in-this-subtopic)
-- [1. Why matrices are needed](#1-why-matrices-are-needed)
+- [1. The need for matrices](#1-the-need-for-matrices)
 - [2. Matrices](#2-matrices)
 - [3. The matrix–vector product](#3-the-matrixvector-product)
   - [3.1 The row reading](#31-the-row-reading)
@@ -50,9 +50,9 @@
   - [8.4 `matmul`: reading 1](#84-matmul-reading-1)
   - [8.5 `matmul_outer`: reading 4](#85-matmul_outer-reading-4)
   - [8.6 The `@` operator](#86-the--operator)
-- [9. Where this breaks](#9-where-this-breaks)
+- [9. Common mistakes](#9-common-mistakes)
 - [10. Check yourself](#10-check-yourself)
-- [11. What comes next](#11-what-comes-next)
+- [11. Next subtopic](#11-next-subtopic)
 
 ---
 
@@ -87,7 +87,7 @@ Every symbol used below, how to say it, and what to call it out loud. The ones f
 
 ---
 
-## 1. Why matrices are needed
+## 1. The need for matrices
 
 In [1.1.1](../01_vectors/01_vectors.md) one house became a vector $x$, and a list of weights $\theta$ priced it with the inner product $x^\top \theta$: one number, \$290,700. A dataset holds many houses, and a model has to price all of them. Stacking the houses one per row gives a table of numbers, called a **matrix**, and pricing every house at once becomes a single product. If the table is called $A$, the product is written $A\theta$.
 
@@ -1106,7 +1106,7 @@ NumPy's own matrix product is written `A @ B`. It computes the same numbers as b
 
 ---
 
-## 9. Where this breaks
+## 9. Common mistakes
 
 - **Using `*` when you meant `@`.** Both run without an error when the two matrices are square and of the same size, and they compute different things. For the matrices of [section 5.3](#53-the-order-does-matter), `S @ D` is the matrix $SD{}$ worked out there, while `S * D` is all zeros, because no position is nonzero in both.
 - **Multiplying in the wrong order.** For the houses, [`B @ A`](#41-the-shape-rule) stops with an error, because the shapes do not match. For square matrices both orders run, so the mistake produces a wrong answer with no warning. Test your code on matrices that are not square, and with $m$, $k$ and $p$ all different, so that a wrong order fails.
@@ -1131,6 +1131,6 @@ Answer without looking back. If a question sends you back to the text, reread th
 
 ---
 
-## 11. What comes next
+## 11. Next subtopic
 
 **[1.1.3 The design matrix](../03_design_matrix/03_design_matrix.md)** turns the house table into the standard layout for a dataset. It adds the true prices, measures how far each prediction is from them, and gives the model a base price.

@@ -39,12 +39,12 @@ def test_add_intercept_handles_a_single_example_and_no_features():
 
 
 def test_intercept_makes_the_affine_model_linear():
-    """b + w^T x equals theta^T x once the ones column carries b as theta_0."""
+    """The base price plus the weighted features equals X theta once b is theta_0."""
     rng = np.random.default_rng(RNG_SEED)
     raw = rng.normal(size=(5, 2))
-    w, b = rng.normal(size=2), 1.7
-    theta = np.concatenate([[b], w])
-    assert np.allclose(predict(add_intercept(raw), theta), raw @ w + b, atol=TOL)
+    weights, b = rng.normal(size=2), 1.7
+    theta = np.concatenate([[b], weights])
+    assert np.allclose(predict(add_intercept(raw), theta), raw @ weights + b, atol=TOL)
 
 
 # --------------------------------------------------------------------------

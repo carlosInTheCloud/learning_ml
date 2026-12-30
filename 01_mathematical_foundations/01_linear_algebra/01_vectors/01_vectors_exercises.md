@@ -114,7 +114,7 @@ Let $v_1 = [1,\; 0,\; 2]$ and $v_2 = [0,\; 1,\; -1]$, both in $\mathbb{R}^{3}$.
 **9. Name or value.**
 One person says "the features of this meal are 30, 60, 20 and 8". Another says "the features of this meal are protein, carbohydrate, fat and fiber". Which part of a feature does each person mean? Why can both say "features" without being wrong?
 
-**10. What kind of object.**
+**10. The kind of object.**
 Let $x$ and $z$ be vectors with 4 entries each. For each expression, say whether the result is a number or a vector, and if a vector, how many entries it has. Give a reason for each, using the kinds of the pieces.
 
 &nbsp;&nbsp;(a) $3x + 2z$
@@ -125,5 +125,5 @@ Let $x$ and $z$ be vectors with 4 entries each. For each expression, say whether
 
 &nbsp;&nbsp;(d) $x^\top (3z)$
 
-**11. Why write the transpose?**
+**11. The purpose of the transpose.**
 The inner product of $x$ and $z$ is the sum $\sum_j x_j z_j$, and computing it needs no transpose. In a few sentences, say why the program writes it as $x^\top z$ anyway, and what would go wrong with the row-times-column rule if $x$ were left as a column.

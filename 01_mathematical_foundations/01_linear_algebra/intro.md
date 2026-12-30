@@ -38,7 +38,7 @@ Working Python. No earlier topic is needed: this topic opens the program.
 | 1.1.8 | Singular value decomposition | Core |
 | 1.1.9 | Matrix factorization | Extension |
 
-## Where it is used
+## Uses in later parts
 
 - **1.1.3** sets how a dataset is stored as a matrix — one row per example, one column per feature, called the design matrix — and every later subtopic uses that layout. It also introduces the Gram matrix $X^\top X$, which appears again in 4.1.1 in the equations that give the best-fitting line (the normal equations).
 - **1.1.5** shows that fitting a line by least squares amounts to dropping a perpendicular onto a flat surface (a projection). Linear regression in 4.1.1 uses that picture to explain what the fit is doing.

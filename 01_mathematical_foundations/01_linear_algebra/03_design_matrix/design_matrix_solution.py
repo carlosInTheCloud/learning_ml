@@ -10,7 +10,7 @@ import numpy as np
 def add_intercept(X: np.ndarray) -> np.ndarray:
     """Prepend a column of ones so the intercept is carried inside x.
 
-    With x_0 = 1 the affine model b + w^T x becomes theta^T x, and no separate
+    With x_0 = 1 the affine model b + theta^T x becomes theta^T x with b as theta_0, and no separate
     bias term is needed anywhere in the program before part 9.
 
     Args:
