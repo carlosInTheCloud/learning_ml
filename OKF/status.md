@@ -69,6 +69,12 @@ So do not infer from the polish of 1.1.1 that the rest is in the same condition.
 - **Every linear map is a matrix: stated nowhere yet.** 1.1.2 used to say, without a name, hypotheses or proof, that every linear function from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ is multiplication by some $m \times n$ matrix. It was cut in December 2026, at the reader's request, because nothing in 1.1.2 uses it. State it properly, with its name and conditions, in the first subtopic that needs it, and point back to 1.1.2, sections 3.3 and 3.4.
 - **1.1.1 has no code.** Mastery criterion 2 in [goal.md](goal.md) asks for an implementation with tests, and 1.1.1 has none: all five functions are about matrices, and are in 1.1.2 and 1.1.3. A natural pair is `inner_product` and `linear_combination`, built from elementwise products and sums. That would need the NumPy basics of 1.1.2, section 8, to be taught in 1.1.1 instead. Undecided.
 
+### Ideas for later subtopics
+
+Ideas from the reader's questions, kept for the subtopic that will use them. Read this list before genning a subtopic, and remove an idea once it has been used.
+
+- **4.1.1 Ordinary least squares: open with the line $y = mx + b$.** The reader noticed in December 2026 that $b + \theta x$ is the line they know from school, and found that it gives the algebra a purpose. Start with one feature, floor area: $\hat{y} = 100\,x + 20{,}000$. Match the slope $m$ to $\theta$ and the crossing point $b$ to the intercept, $\theta_0$, which also explains the name "intercept". Then ask which slope and intercept fit the houses best. Two features turn the line into a plane, and more features into a hyperplane, with one slope per feature.
+
 ---
 
 ## Open questions
